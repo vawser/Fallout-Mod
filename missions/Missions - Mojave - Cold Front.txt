@@ -1,0 +1,804 @@
+#--------------------------------------
+# Tree 2: Cold Front (stalemate). Both sides, mirrored.
+# Design: .Claude/Plans/Design - Mission Trees - NCR and Legion.md, section 10.6
+# Starts from 2310 when the Dam is still undecided and both sides are at peace
+# (fallout_mission_mojave.10 -> start_cold_front -> .22).
+# Flashpoints: house_influence, expose_network
+# Capstone "Break the Stalemate" calls decide_hoover_dam, which swaps both sides into
+# Pair A or Pair B and removes the Cold Front modifiers.
+#--------------------------------------
+
+#======================================
+# NCR: Cold Front
+#======================================
+
+#--------------------------------------
+# Column 1: Home Front
+#--------------------------------------
+fallout_ncr_cold_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_ncr_cold_front
+	}
+
+	has_country_shield = yes
+
+	# Choice event: cut the army or raise taxes
+	NCR_cf_war_weariness = {
+		icon = mission_ncr_trooper
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			NOT = { war_exhaustion = 3 }
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave.45 }
+		}
+	}
+
+	NCR_cf_election_year = {
+		icon = mission_government_ruins
+		position = 2
+
+		required_missions = {
+			NCR_cf_war_weariness
+		}
+
+		trigger = {
+			republican_tradition = 60
+		}
+
+		effect = {
+			add_adm_power = 100
+			add_republican_tradition = 5
+		}
+	}
+
+	NCR_cf_steady_hands = {
+		icon = mission_ncr_statue
+		position = 3
+
+		required_missions = {
+			NCR_cf_election_year
+		}
+
+		trigger = {
+			stability = 2
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_cf_steady_hands
+				duration = 10950
+			}
+		}
+	}
+
+	# Capstone: win the Dam. Swaps both sides into the outcome trees.
+	NCR_cf_break_the_stalemate = {
+		icon = mission_hoover_dam_patrol
+		position = 5
+
+		required_missions = {
+			NCR_cf_steady_hands
+		}
+
+		trigger = {
+			owns = 267
+			custom_trigger_tooltip = {
+				tooltip = MOJAVE_WON_WAR_TT
+				any_country = {
+					is_mojave_legion = yes
+					truce_with = ROOT
+				}
+			}
+			NOT = {
+				any_country = {
+					is_mojave_legion = yes
+					war_with = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			decide_hoover_dam = { WINNER = NCR EVENT = 20 }
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Proxy War
+#--------------------------------------
+fallout_ncr_cold_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_ncr_cold_front
+	}
+
+	has_country_shield = yes
+
+	NCR_cf_arm_the_towns = {
+		icon = mission_goodsprings
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			treasury = 200
+			OR = {
+				NOT = { any_country = { is_mojave_town = yes } }
+				any_country = {
+					is_mojave_town = yes
+					OR = {
+						alliance_with = ROOT
+						is_subject_of = ROOT
+						has_country_modifier = member_of_ncr
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_treasury = -100
+			set_global_flag = hook_towns_ncr_protected
+			every_country = {
+				limit = { is_mojave_legion = yes }
+				add_country_modifier = {
+					name = mission_cae_cf_towns_armed
+					duration = 3650
+				}
+			}
+		}
+	}
+
+	NCR_cf_fund_the_tribes = {
+		icon = mission_raider_2
+		position = 2
+
+		required_missions = {
+			NCR_cf_arm_the_towns
+		}
+
+		trigger = {
+			treasury = 200
+			any_country = {
+				is_mojave_legion = yes
+				ROOT = {
+					has_spy_network_in = {
+						who = PREV
+						value = 40
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_treasury = -100
+			every_country = {
+				limit = { is_mojave_legion = yes }
+				add_country_modifier = {
+					name = mission_cae_cf_tribal_unrest
+					duration = 3650
+				}
+			}
+		}
+	}
+
+	NCR_cf_ranger_raids = {
+		icon = mission_valley
+		position = 3
+
+		required_missions = {
+			NCR_cf_fund_the_tribes
+		}
+
+		trigger = {
+			army_tradition = 40
+		}
+
+		effect = {
+			add_army_tradition = 5
+			every_country = {
+				limit = { is_mojave_legion = yes }
+				add_country_modifier = {
+					name = mission_cae_cf_ranger_raids
+					duration = 3650
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The House Card
+#--------------------------------------
+fallout_ncr_cold_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_ncr_cold_front
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: house_influence. If the Legion won New Vegas first, take the Strip by force.
+	NCR_cf_the_house_card = {
+		icon = mission_lucky_38
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = house_influence TAG = CAE } }
+				1200 = { owned_by_root_or_subject = yes }
+			}
+			else = {
+				OR = {
+					1200 = { owned_by_root_or_subject = yes }
+					any_country = {
+						is_new_vegas_power = yes
+						OR = {
+							alliance_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1200
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = house_influence TAG = CAE } }
+				add_prestige = 20
+			}
+			else = {
+				set_flashpoint_winner = { NAME = house_influence TAG = NCR }
+				set_global_flag = hook_vegas_ncr_deal
+				add_dip_power = 75
+			}
+		}
+	}
+
+	NCR_cf_buy_the_strip = {
+		icon = mission_casino
+		position = 2
+
+		required_missions = {
+			NCR_cf_the_house_card
+		}
+
+		trigger = {
+			treasury = 500
+		}
+
+		effect = {
+			add_treasury = -250
+			add_country_modifier = {
+				name = mission_ncr_cf_strip_investments
+				duration = 10950
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Spy vs Spy
+#--------------------------------------
+fallout_ncr_cold_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_ncr_cold_front
+	}
+
+	has_country_shield = yes
+
+	NCR_cf_ranger_intelligence = {
+		icon = mission_comms_tower
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			any_country = {
+				is_mojave_legion = yes
+				ROOT = {
+					has_spy_network_in = {
+						who = PREV
+						value = 40
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_dip_power = 50
+		}
+	}
+
+	NCR_cf_turn_a_frumentarius = {
+		icon = mission_seedy_man
+		position = 2
+
+		required_missions = {
+			NCR_cf_ranger_intelligence
+		}
+
+		trigger = {
+			any_country = {
+				is_mojave_legion = yes
+				ROOT = {
+					has_spy_network_in = {
+						who = PREV
+						value = 70
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_counter_intelligence
+				duration = 10950
+			}
+		}
+	}
+
+	# Flashpoint: expose_network. Whoever finishes first wipes out the other's spy network.
+	NCR_cf_expose_the_network = {
+		icon = mission_jail
+		position = 3
+
+		required_missions = {
+			NCR_cf_turn_a_frumentarius
+		}
+
+		trigger = {
+			any_country = {
+				is_mojave_legion = yes
+				ROOT = {
+					has_spy_network_in = {
+						who = PREV
+						value = 90
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = expose_network TAG = CAE } }
+				add_dip_power = 50
+			}
+			else = {
+				set_flashpoint_winner = { NAME = expose_network TAG = NCR }
+				custom_tooltip = MOJAVE_EXPOSE_THE_NETWORK_TT
+				every_country = {
+					limit = { is_mojave_legion = yes }
+					add_spy_network_in = {
+						who = ROOT
+						value = -100
+					}
+					add_prestige = -10
+				}
+			}
+		}
+	}
+}
+
+#======================================
+# Caesar's Legion: Cold Front
+#======================================
+
+#--------------------------------------
+# Column 1: The Patient Caesar
+#--------------------------------------
+fallout_cae_cold_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_cae_cold_front
+	}
+
+	has_country_shield = yes
+
+	CAE_cf_restless_legions = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			army_size_percentage = 1
+		}
+
+		effect = {
+			add_government_power = {
+				mechanic_type = legion_bloodlust_mechanic
+				power_type = legion_bloodlust
+				value = 15
+			}
+		}
+	}
+
+	CAE_cf_games_of_mars = {
+		icon = mission_legion_fire
+		position = 2
+
+		required_missions = {
+			CAE_cf_restless_legions
+		}
+
+		trigger = {
+			legitimacy = 60
+		}
+
+		effect = {
+			add_prestige = 15
+			add_legitimacy = 10
+		}
+	}
+
+	CAE_cf_iron_discipline = {
+		icon = mission_legion_cross
+		position = 3
+
+		required_missions = {
+			CAE_cf_games_of_mars
+		}
+
+		trigger = {
+			army_tradition = 50
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_cae_cf_iron_discipline
+				duration = 10950
+			}
+		}
+	}
+
+	# Capstone: win the Dam. Swaps both sides into the outcome trees.
+	CAE_cf_break_the_stalemate = {
+		icon = mission_hoover_dam_patrol
+		position = 5
+
+		required_missions = {
+			CAE_cf_iron_discipline
+		}
+
+		trigger = {
+			owns = 267
+			custom_trigger_tooltip = {
+				tooltip = MOJAVE_WON_WAR_TT
+				any_country = {
+					is_mojave_ncr = yes
+					truce_with = ROOT
+				}
+			}
+			NOT = {
+				any_country = {
+					is_mojave_ncr = yes
+					war_with = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			decide_hoover_dam = { WINNER = CAE EVENT = 21 }
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Proxy War
+#--------------------------------------
+fallout_cae_cold_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_cae_cold_front
+	}
+
+	has_country_shield = yes
+
+	CAE_cf_arm_the_raiders = {
+		icon = mission_raider_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			treasury = 200
+		}
+
+		effect = {
+			add_treasury = -100
+			set_global_flag = hook_raiders_armed_by_legion
+			every_country = {
+				limit = { is_mojave_ncr = yes }
+				add_country_modifier = {
+					name = mission_ncr_cf_raiders_armed
+					duration = 3650
+				}
+			}
+		}
+	}
+
+	CAE_cf_raid_the_outpost = {
+		icon = mission_ncr_outpost
+		position = 2
+
+		required_missions = {
+			CAE_cf_arm_the_raiders
+		}
+
+		trigger = {
+			army_tradition = 40
+		}
+
+		effect = {
+			add_army_tradition = 5
+			every_country = {
+				limit = { is_mojave_ncr = yes }
+				add_country_modifier = {
+					name = mission_ncr_cf_outpost_raided
+					duration = 3650
+				}
+			}
+		}
+	}
+
+	CAE_cf_terror_on_the_long_15 = {
+		icon = mission_sacked_caravan
+		position = 3
+
+		required_missions = {
+			CAE_cf_raid_the_outpost
+		}
+
+		trigger = {
+			any_country = {
+				is_mojave_ncr = yes
+				ROOT = {
+					has_spy_network_in = {
+						who = PREV
+						value = 50
+					}
+				}
+			}
+		}
+
+		effect = {
+			every_country = {
+				limit = {
+					is_mojave_ncr = yes
+					NOT = { has_country_modifier = mission_ncr_long_15_raided }
+				}
+				add_country_modifier = {
+					name = mission_ncr_long_15_raided
+					duration = 3650
+				}
+			}
+			add_government_power = {
+				mechanic_type = legion_bloodlust_mechanic
+				power_type = legion_bloodlust
+				value = 10
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The House Card
+#--------------------------------------
+fallout_cae_cold_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_cae_cold_front
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: house_influence. If the NCR won New Vegas first, take the Strip by force.
+	CAE_cf_the_house_card = {
+		icon = mission_lucky_38
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = house_influence TAG = NCR } }
+				1200 = { owned_by_root_or_subject = yes }
+			}
+			else = {
+				OR = {
+					1200 = { owned_by_root_or_subject = yes }
+					any_country = {
+						is_new_vegas_power = yes
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1200
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = house_influence TAG = NCR } }
+				add_prestige = 20
+			}
+			else = {
+				set_flashpoint_winner = { NAME = house_influence TAG = CAE }
+				set_global_flag = hook_vegas_sacked_by_legion
+				add_legitimacy = 10
+			}
+		}
+	}
+
+	CAE_cf_strip_the_strip = {
+		icon = mission_slot_machine
+		position = 2
+
+		required_missions = {
+			CAE_cf_the_house_card
+		}
+
+		trigger = {
+			owns = 1200
+		}
+		provinces_to_highlight = {
+			province_id = 1200
+		}
+
+		effect = {
+			add_years_of_income = 1
+			add_government_power = {
+				mechanic_type = legion_bloodlust_mechanic
+				power_type = legion_bloodlust
+				value = 10
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Spy vs Spy
+#--------------------------------------
+fallout_cae_cold_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_cae_cold_front
+	}
+
+	has_country_shield = yes
+
+	CAE_cf_frumentarii_cells = {
+		icon = mission_seedy_man
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			any_country = {
+				is_mojave_ncr = yes
+				ROOT = {
+					has_spy_network_in = {
+						who = PREV
+						value = 40
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_dip_power = 50
+		}
+	}
+
+	CAE_cf_turn_a_ranger = {
+		icon = mission_prisoner_1
+		position = 2
+
+		required_missions = {
+			CAE_cf_frumentarii_cells
+		}
+
+		trigger = {
+			any_country = {
+				is_mojave_ncr = yes
+				ROOT = {
+					has_spy_network_in = {
+						who = PREV
+						value = 70
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_cae_frumentarii_cells
+				duration = 10950
+			}
+		}
+	}
+
+	# Flashpoint: expose_network. Whoever finishes first wipes out the other's spy network.
+	CAE_cf_expose_the_network = {
+		icon = mission_jail
+		position = 3
+
+		required_missions = {
+			CAE_cf_turn_a_ranger
+		}
+
+		trigger = {
+			any_country = {
+				is_mojave_ncr = yes
+				ROOT = {
+					has_spy_network_in = {
+						who = PREV
+						value = 90
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = expose_network TAG = NCR } }
+				add_dip_power = 50
+			}
+			else = {
+				set_flashpoint_winner = { NAME = expose_network TAG = CAE }
+				custom_tooltip = MOJAVE_EXPOSE_THE_NETWORK_TT
+				every_country = {
+					limit = { is_mojave_ncr = yes }
+					add_spy_network_in = {
+						who = ROOT
+						value = -100
+					}
+					add_prestige = -10
+				}
+			}
+		}
+	}
+}

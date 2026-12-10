@@ -59,3 +59,144 @@ trigger_mission_cooldown = {
         hidden = yes
     }
 }
+
+#--------------------------------------
+# Mojave War (NCR / Caesar's Legion)
+#--------------------------------------
+# Raises Mojave Tension by one tier (global flags mojave_tension_1..4) and
+# fires that tier's event for NCR and CAE. Tier 4 starts the Mojave campaign.
+raise_mojave_tension = {
+    custom_tooltip = MOJAVE_TENSION_RAISE_TT
+    hidden_effect = {
+        if = {
+            limit = { NOT = { has_global_flag = mojave_tension_1 } }
+            set_global_flag = mojave_tension_1
+            notify_mojave_tension = { ID = 1 }
+        }
+        else_if = {
+            limit = { NOT = { has_global_flag = mojave_tension_2 } }
+            set_global_flag = mojave_tension_2
+            notify_mojave_tension = { ID = 2 }
+        }
+        else_if = {
+            limit = { NOT = { has_global_flag = mojave_tension_3 } }
+            set_global_flag = mojave_tension_3
+            notify_mojave_tension = { ID = 3 }
+        }
+        else_if = {
+            limit = { NOT = { has_global_flag = mojave_tension_4 } }
+            start_mojave_campaign = yes
+        }
+    }
+}
+
+# Jumps straight to tier 4 (used when NCR and CAE go to war by other means).
+start_mojave_campaign = {
+    set_global_flag = mojave_tension_1
+    set_global_flag = mojave_tension_2
+    set_global_flag = mojave_tension_3
+    set_global_flag = mojave_tension_4
+    set_global_flag = mojave_campaign_started
+    notify_mojave_tension = { ID = 4 }
+}
+
+# Clears the tension track once Hoover Dam is decided.
+reset_mojave_tension = {
+    clr_global_flag = mojave_tension_1
+    clr_global_flag = mojave_tension_2
+    clr_global_flag = mojave_tension_3
+    clr_global_flag = mojave_tension_4
+    clr_global_flag = mojave_campaign_started
+}
+
+notify_mojave_tension = {
+    every_country = {
+        limit = {
+            OR = {
+                tag = NCR
+                tag = CAE
+            }
+        }
+        country_event = { id = fallout_mission_mojave.$ID$ }
+    }
+}
+
+# Marks TAG as the winner of a contested mission. NAME is the flashpoint name.
+set_flashpoint_winner = {
+    set_global_flag = flashpoint_$NAME$_$TAG$
+}
+
+# Hoover Dam decided: WINNER is NCR or CAE, EVENT is fallout_mission_mojave.20 (NCR) or .21 (CAE).
+decide_hoover_dam = {
+    set_flashpoint_winner = { NAME = hoover_dam TAG = $WINNER$ }
+    hidden_effect = {
+        set_global_flag = mojave_hoover_decided
+        reset_mojave_tension = yes
+    }
+    every_country = {
+        limit = {
+            OR = {
+                is_mojave_ncr = yes
+                is_mojave_legion = yes
+            }
+        }
+        country_event = { id = fallout_mission_mojave.$EVENT$ }
+    }
+}
+
+# Revanche (Tree 2): the loser's missions raise it. Reuses the mojave_tension_N flags,
+# which are cleared when the Dam is decided, but fires its own events (.31-.34).
+raise_revanche = {
+    custom_tooltip = REVANCHE_RAISE_TT
+    hidden_effect = {
+        if = {
+            limit = { NOT = { has_global_flag = mojave_tension_1 } }
+            set_global_flag = mojave_tension_1
+            notify_revanche = { ID = 31 }
+        }
+        else_if = {
+            limit = { NOT = { has_global_flag = mojave_tension_2 } }
+            set_global_flag = mojave_tension_2
+            notify_revanche = { ID = 32 }
+        }
+        else_if = {
+            limit = { NOT = { has_global_flag = mojave_tension_3 } }
+            set_global_flag = mojave_tension_3
+            notify_revanche = { ID = 33 }
+        }
+        else_if = {
+            limit = { NOT = { has_global_flag = mojave_tension_4 } }
+            set_global_flag = mojave_tension_4
+            set_global_flag = mojave_second_battle
+            notify_revanche = { ID = 34 }
+        }
+    }
+}
+
+notify_revanche = {
+    every_country = {
+        limit = {
+            OR = {
+                has_country_modifier = mission_ncr_bear_ascendant
+                has_country_modifier = mission_ncr_republic_in_peril
+                has_country_modifier = mission_cae_mars_triumphant
+                has_country_modifier = mission_cae_legion_in_retreat
+            }
+        }
+        country_event = { id = fallout_mission_mojave.$ID$ }
+    }
+}
+
+# Cold Front: both sides swap to the stalemate trees (fallout_mission_mojave.22).
+start_cold_front = {
+    set_global_flag = mojave_cold_front
+    every_country = {
+        limit = {
+            OR = {
+                is_mojave_ncr = yes
+                is_mojave_legion = yes
+            }
+        }
+        country_event = { id = fallout_mission_mojave.22 }
+    }
+}

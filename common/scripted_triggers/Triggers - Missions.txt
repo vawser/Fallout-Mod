@@ -180,3 +180,23 @@ is_canada = {
 not_in_mission_cooldown = {
     NOT = { has_country_modifier = mission_cooldown }
 }
+
+#--------------------------------------
+# Mojave War (NCR / Caesar's Legion)
+#--------------------------------------
+mojave_tension_at_least = {
+    has_global_flag = mojave_tension_$TIER$
+}
+
+# TAG has won the flashpoint NAME (see set_flashpoint_winner).
+has_flashpoint = {
+    has_global_flag = flashpoint_$NAME$_$TAG$
+}
+
+# Province scope: owned by ROOT or by one of ROOT's subjects.
+owned_by_root_or_subject = {
+    OR = {
+        owned_by = ROOT
+        owner = { is_subject_of = ROOT }
+    }
+}

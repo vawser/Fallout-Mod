@@ -1,0 +1,840 @@
+#--------------------------------------
+# NCR - Tree 2: Bear Ascendant (the NCR won Hoover Dam)
+# Design: .Claude/Plans/Design - Mission Trees - NCR and Legion.md, section 10.2
+# Paired with Missions - Caesar's Legion - Legion in Retreat.txt
+# Flashpoints: fortification_hill, flagstaff, arizona_tribes
+# Series are keyed to the outcome modifier (survives tag changes), not the tag.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Governing the Mojave
+#--------------------------------------
+fallout_ncr_bear_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_ncr_bear_ascendant
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	NCR_mojave_territories = {
+		icon = mission_ncr_outpost
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			owns = 267
+			num_of_owned_provinces_with = {
+				value = 8
+				region = nevada_region
+			}
+		}
+		provinces_to_highlight = {
+			region = nevada_region
+			NOT = { owned_by = ROOT }
+		}
+
+		effect = {
+			every_owned_province = {
+				limit = {
+					region = nevada_region
+					NOT = { is_core = ROOT }
+				}
+				add_core = ROOT
+			}
+		}
+	}
+
+	NCR_freeside_police_actions = {
+		icon = mission_freeside
+		position = 2
+
+		required_missions = {
+			NCR_mojave_territories
+		}
+
+		trigger = {
+			OR = {
+				1200 = { owned_by_root_or_subject = yes }
+				any_country = {
+					is_new_vegas_power = yes
+					OR = {
+						alliance_with = ROOT
+						is_subject_of = ROOT
+						has_country_modifier = member_of_ncr
+					}
+				}
+			}
+			NOT = { num_of_rebel_armies = 1 }
+		}
+		provinces_to_highlight = {
+			province_id = 1200
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_freeside_order
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_mojave_elections = {
+		icon = mission_government_ruins
+		position = 3
+
+		required_missions = {
+			NCR_freeside_police_actions
+		}
+
+		trigger = {
+			republican_tradition = 60
+			stability = 1
+		}
+
+		effect = {
+			add_republican_tradition = 10
+			add_adm_power = 75
+		}
+	}
+
+	NCR_statehood_for_the_mojave = {
+		icon = mission_usa_flag
+		position = 4
+
+		required_missions = {
+			NCR_mojave_elections
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 12
+				region = nevada_region
+				is_core = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			region = nevada_region
+			NOT = { owned_by = ROOT }
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_mojave_statehood
+				duration = -1
+			}
+		}
+	}
+
+	# Capstone. Dove: the Great Western Peace, the tree ends.
+	# Hawk: the New California Empire role, swap to Tree 3.
+	NCR_republic_of_the_west = {
+		icon = mission_ncr_statue
+		position = 6
+
+		required_missions = {
+			NCR_statehood_for_the_mojave
+			NCR_take_phoenix
+		}
+
+		trigger = {
+			879 = { owned_by_root_or_subject = yes }
+			130 = { owned_by_root_or_subject = yes }
+			stability = 1
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 879
+				province_id = 130
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_modifier = mission_ncr_oligarchic_focus }
+				custom_tooltip = NCR_REPUBLIC_OF_THE_WEST_HAWK_TT
+				add_prestige = 25
+				add_country_modifier = {
+					name = mission_role_new_california_empire
+					duration = -1
+				}
+				swap_non_generic_missions = yes
+			}
+			else = {
+				custom_tooltip = NCR_REPUBLIC_OF_THE_WEST_DOVE_TT
+				add_republican_tradition = 20
+				if = {
+					limit = { NOT = { has_country_modifier = the_great_western_peace } }
+					add_country_modifier = {
+						name = the_great_western_peace
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Across the Colorado
+#--------------------------------------
+fallout_ncr_bear_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_ncr_bear_ascendant
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: fortification_hill. If the Legion held the river first, hold the west bank instead.
+	NCR_drive_them_across_the_colorado = {
+		icon = mission_river
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = fortification_hill TAG = CAE } }
+				owns = 267
+				owns = 1209
+				army_size_percentage = 0.9
+			}
+			else = {
+				258 = { owned_by_root_or_subject = yes }
+				256 = { owned_by_root_or_subject = yes }
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 258
+				province_id = 256
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = fortification_hill TAG = CAE } }
+				add_army_tradition = 10
+				267 = { add_base_manpower = 1 }
+			}
+			else = {
+				set_flashpoint_winner = { NAME = fortification_hill TAG = NCR }
+				add_army_tradition = 15
+				add_mil_power = 50
+			}
+		}
+	}
+
+	NCR_the_arizona_strip = {
+		icon = mission_wasteland_2
+		position = 2
+
+		required_missions = {
+			NCR_drive_them_across_the_colorado
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 8
+				region = arizona_region
+			}
+		}
+		provinces_to_highlight = {
+			region = arizona_region
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			every_province = {
+				limit = {
+					region = arizona_region
+					owner = { is_mojave_legion = yes }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	NCR_burn_the_legion_camps = {
+		icon = mission_legion_fire
+		position = 3
+
+		required_missions = {
+			NCR_the_arizona_strip
+		}
+
+		trigger = {
+			army_tradition = 40
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 15
+				region = arizona_region
+			}
+		}
+
+		effect = {
+			add_mil_power = 75
+			every_country = {
+				limit = { is_mojave_legion = yes }
+				add_legitimacy = -5
+			}
+		}
+	}
+
+	# Flashpoint: flagstaff. If the Legion fortified it first, taking it needs a seasoned army.
+	NCR_flagstaff = {
+		icon = mission_rubble_1
+		position = 4
+
+		required_missions = {
+			NCR_burn_the_legion_camps
+		}
+
+		trigger = {
+			879 = { owned_by_root_or_subject = yes }
+			if = {
+				limit = { has_flashpoint = { NAME = flagstaff TAG = CAE } }
+				army_tradition = 50
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 879
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = flagstaff TAG = CAE } }
+				add_prestige = 25
+				add_army_tradition = 10
+			}
+			else = {
+				set_flashpoint_winner = { NAME = flagstaff TAG = NCR }
+				add_prestige = 15
+			}
+			set_global_flag = mojave_flagstaff_fallen
+			every_country = {
+				limit = { is_mojave_legion = yes }
+				add_legitimacy = -10
+			}
+		}
+	}
+
+	NCR_take_phoenix = {
+		icon = mission_wasteland_3
+		position = 5
+
+		required_missions = {
+			NCR_flagstaff
+		}
+
+		trigger = {
+			130 = { owned_by_root_or_subject = yes }
+		}
+		provinces_to_highlight = {
+			province_id = 130
+		}
+
+		effect = {
+			130 = {
+				if = {
+					limit = { owned_by = ROOT }
+					add_core = ROOT
+					add_base_tax = 2
+				}
+			}
+			add_dip_power = 50
+		}
+	}
+
+	NCR_santa_fe = {
+		icon = mission_street_2
+		position = 6
+
+		required_missions = {
+			NCR_take_phoenix
+		}
+
+		trigger = {
+			335 = { owned_by_root_or_subject = yes }
+		}
+		provinces_to_highlight = {
+			province_id = 335
+		}
+
+		effect = {
+			add_prestige = 25
+			new_mexico_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Power and Plenty
+#--------------------------------------
+fallout_ncr_bear_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_ncr_bear_ascendant
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	# Also repairs the Legion's sabotage (CAE_sabotage_the_dam)
+	NCR_power_grid_of_the_west = {
+		icon = mission_substation
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			owns = 267
+			controls = 267
+			treasury = 200
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_modifier = mission_ncr_dam_sabotaged }
+				remove_country_modifier = mission_ncr_dam_sabotaged
+			}
+			267 = { add_base_production = 2 }
+			add_country_modifier = {
+				name = mission_ncr_power_grid
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_rebuild_boulder_city = {
+		icon = mission_rubble_2
+		position = 2
+
+		required_missions = {
+			NCR_power_grid_of_the_west
+		}
+
+		trigger = {
+			owns = 260
+			treasury = 300
+		}
+		provinces_to_highlight = {
+			province_id = 260
+		}
+
+		effect = {
+			260 = {
+				add_base_tax = 2
+				add_base_production = 1
+				add_base_manpower = 1
+			}
+		}
+	}
+
+	NCR_extend_the_caravan_routes = {
+		icon = mission_road
+		position = 3
+
+		required_missions = {
+			NCR_rebuild_boulder_city
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				region = arizona_region
+			}
+			NOT = { has_country_modifier = mission_ncr_long_15_raided }
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_eastern_caravans
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_brahmin_baron_backlash = {
+		icon = mission_ranch_2
+		position = 4
+
+		required_missions = {
+			NCR_extend_the_caravan_routes
+		}
+
+		trigger = {
+			stability = 1
+			treasury = 300
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave.40 }
+		}
+	}
+
+	NCR_prosperity_dividend = {
+		icon = mission_shopkeeper
+		position = 5
+
+		required_missions = {
+			NCR_brahmin_baron_backlash
+		}
+
+		trigger = {
+			years_of_income = 2
+			stability = 2
+		}
+
+		effect = {
+			add_republican_tradition = 10
+			add_country_modifier = {
+				name = mission_ncr_prosperity_dividend
+				duration = 10950
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Securing the Peace
+#--------------------------------------
+fallout_ncr_bear_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_ncr_bear_ascendant
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	# Reaction: clears the Legion's guerrilla raids (CAE_guerrilla_raids)
+	NCR_hunt_the_remnants = {
+		icon = mission_jail
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			army_tradition = 30
+			NOT = { num_of_rebel_armies = 1 }
+			if = {
+				limit = { has_country_modifier = mission_ncr_guerrilla_raids }
+				army_size_percentage = 0.9
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_modifier = mission_ncr_guerrilla_raids }
+				remove_country_modifier = mission_ncr_guerrilla_raids
+				add_army_tradition = 10
+			}
+			add_mil_power = 50
+		}
+	}
+
+	# Reaction "Hold What We Won": if the Legion retook the Dam, take it back.
+	NCR_garrison_the_frontier = {
+		icon = mission_barbed_wall_2
+		position = 2
+
+		required_missions = {
+			NCR_hunt_the_remnants
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 3
+				has_fort_building = yes
+				OR = {
+					region = nevada_region
+					region = arizona_region
+				}
+			}
+			if = {
+				limit = { has_global_flag = mojave_dam_retaken_CAE }
+				owns = 267
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = mojave_dam_retaken_CAE }
+				clr_global_flag = mojave_dam_retaken_CAE
+				add_prestige = 20
+			}
+			add_country_modifier = {
+				name = mission_ncr_frontier_garrisons
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_ranger_outposts = {
+		icon = mission_valley
+		position = 3
+
+		required_missions = {
+			NCR_garrison_the_frontier
+		}
+
+		trigger = {
+			army_tradition = 40
+			num_of_owned_provinces_with = {
+				value = 5
+				region = arizona_region
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_ranger_outposts
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_demobilise_the_veterans = {
+		icon = mission_ncr_trooper
+		position = 4
+
+		required_missions = {
+			NCR_ranger_outposts
+		}
+
+		trigger = {
+			is_at_war = no
+			NOT = { war_exhaustion = 2 }
+		}
+
+		effect = {
+			add_stability = 1
+			add_yearly_manpower = 2
+			add_treasury = 200
+		}
+	}
+}
+
+#--------------------------------------
+# Column 5: Friends and Former Foes
+#--------------------------------------
+fallout_ncr_bear_column_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_ncr_bear_ascendant
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: arizona_tribes. If the Legion reclaimed them, keep them out of its hands instead.
+	NCR_free_the_tribes = {
+		icon = mission_raider_2
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = arizona_tribes TAG = CAE } }
+				NOT = {
+					any_country = {
+						is_arizona_tribe = yes
+						is_subject_of_type = tributary_state
+						overlord = { is_mojave_legion = yes }
+					}
+				}
+				num_of_provinces_owned_or_owned_by_subjects_with = {
+					value = 10
+					region = arizona_region
+				}
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_subjects_with = {
+					value = 12
+					region = arizona_region
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = arizona_tribes TAG = CAE } }
+				add_dip_power = 50
+			}
+			else = {
+				set_flashpoint_winner = { NAME = arizona_tribes TAG = NCR }
+				set_global_flag = hook_tribes_freed_by_ncr
+				custom_tooltip = NCR_FREE_THE_TRIBES_TT
+				hidden_effect = {
+					if = {
+						limit = {
+							NOT = { exists = BKF }
+							any_owned_province = { is_core = BKF }
+						}
+						release = BKF
+					}
+					if = {
+						limit = {
+							NOT = { exists = TWH }
+							any_owned_province = { is_core = TWH }
+						}
+						release = TWH
+					}
+					if = {
+						limit = {
+							NOT = { exists = FRE }
+							any_owned_province = { is_core = FRE }
+						}
+						release = FRE
+					}
+					if = {
+						limit = {
+							NOT = { exists = HAN }
+							any_owned_province = { is_core = HAN }
+						}
+						release = HAN
+					}
+					every_country = {
+						limit = {
+							is_arizona_tribe = yes
+							NOT = { has_country_modifier = member_of_ncr }
+							NOT = { is_subject_of_type = tributary_state }
+							NOT = { war_with = ROOT }
+						}
+						set_member_of_faction = { faction = ncr }
+					}
+				}
+			}
+		}
+	}
+
+	# Branches on Tree 1's Bitter Springs outcome
+	NCR_reconcile_with_the_khans = {
+		icon = mission_encampment
+		position = 2
+
+		required_missions = {
+			NCR_free_the_tribes
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NCR_RECONCILE_WITH_THE_KHANS_TT
+				NOT = {
+					any_country = {
+						is_great_khans = yes
+						OR = {
+							war_with = ROOT
+							any_ally = { is_mojave_legion = yes }
+							NOT = { has_opinion = { who = ROOT value = 0 } }
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = mojave_bitter_springs_massacre }
+				add_prestige = 20
+				add_stability = 1
+			}
+			else = {
+				add_dip_power = 75
+			}
+			every_country = {
+				limit = {
+					is_great_khans = yes
+					NOT = { has_country_modifier = member_of_ncr }
+				}
+				set_member_of_faction = { faction = ncr }
+			}
+		}
+	}
+
+	NCR_brotherhood_accord = {
+		icon = mission_bos_head_1
+		position = 3
+
+		required_missions = {
+			NCR_reconcile_with_the_khans
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NCR_BROTHERHOOD_QUESTION_TT
+				NOT = {
+					any_country = {
+						is_brotherhood_power = yes
+						NOT = { alliance_with = ROOT }
+						NOT = { truce_with = ROOT }
+						NOT = { is_subject_of = ROOT }
+					}
+				}
+			}
+		}
+
+		effect = {
+			set_global_flag = hook_bos_ncr_pact
+			if = {
+				limit = { NOT = { has_country_flag = schematic_t45_power_armor } }
+				set_country_flag = schematic_t45_power_armor
+			}
+			else = {
+				add_mil_power = 100
+			}
+		}
+	}
+
+	NCR_a_western_alliance = {
+		icon = mission_ncr_statue
+		position = 4
+
+		required_missions = {
+			NCR_brotherhood_accord
+		}
+
+		trigger = {
+			calc_true_if = {
+				all_country = {
+					has_country_modifier = member_of_ncr
+					NOT = { tag = ROOT }
+				}
+				amount = 6
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_western_alliance
+				duration = -1
+			}
+		}
+	}
+}

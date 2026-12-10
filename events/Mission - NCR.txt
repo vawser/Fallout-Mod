@@ -16,7 +16,8 @@ country_event = {
             name = mission_ncr_democratic_focus
             duration = -1
         }
-        
+        custom_tooltip = NCR_DOVE_PATH_TT
+
         ai_chance = {
             factor = 80
         }
@@ -30,9 +31,135 @@ country_event = {
         }
         
         custom_tooltip = OLIGARHIC_NCR_TT
+        custom_tooltip = NCR_HAWK_PATH_TT
         
         ai_chance = {
             factor = 20
         }
+	}
+}
+
+
+# "Bitter Springs"
+country_event = {
+	id = fallout_mission_ncr.2
+	title = fallout_mission_ncr.2.title
+	desc = fallout_mission_ncr.2.desc
+    picture = ENCAMPMENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_ncr.2" }
+        }
+	}
+
+    # Massacre: the flashpoint is not won, the Khans are driven toward the Legion
+	option = {
+		name = fallout_mission_ncr.2.option.a
+
+        set_global_flag = mojave_bitter_springs_massacre
+        custom_tooltip = NCR_BITTER_SPRINGS_MASSACRE_TT
+        add_army_tradition = 15
+        if = {
+            limit = { has_country_modifier = mission_ncr_democratic_focus }
+            add_stability = -1
+        }
+        set_global_flag = hook_khans_massacred
+        every_country = {
+            limit = { is_great_khans = yes }
+            hidden_effect = {
+                add_manpower = -2
+                add_opinion = {
+                    who = ROOT
+                    modifier = razed_province
+                }
+                add_casus_belli = {
+                    target = ROOT
+                    type = cb_retribution
+                    months = 300
+                }
+            }
+        }
+
+        ai_chance = {
+            factor = 20
+            modifier = {
+                factor = 3
+                has_country_modifier = mission_ncr_oligarchic_focus
+            }
+        }
+	}
+
+    # Treaty: the flashpoint is won, the Khans join the NCR Faction
+	option = {
+		name = fallout_mission_ncr.2.option.b
+
+        set_flashpoint_winner = { NAME = bitter_springs TAG = NCR }
+        add_treasury = -200
+        add_government_power = {
+            mechanic_type = ncr_authority_mechanic
+            power_type = ncr_authority
+            value = -10
+        }
+        set_global_flag = hook_khans_ncr_treaty
+        every_country = {
+            limit = {
+                is_great_khans = yes
+                war_with = ROOT
+            }
+            ROOT = { white_peace = PREV }
+        }
+        every_country = {
+            limit = { is_great_khans = yes }
+            set_member_of_faction = { faction = ncr }
+        }
+
+        ai_chance = {
+            factor = 20
+            modifier = {
+                factor = 3
+                has_country_modifier = mission_ncr_democratic_focus
+            }
+        }
+	}
+}
+
+# "The Gold Reserve Crisis"
+country_event = {
+	id = fallout_mission_ncr.3
+	title = fallout_mission_ncr.3.title
+	desc = fallout_mission_ncr.3.desc
+    picture = NCR_DESK_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_ncr.3" }
+        }
+	}
+
+    # Fiat currency
+	option = {
+		name = fallout_mission_ncr.3.option.a
+
+        add_years_of_income = 2
+        add_inflation = 5
+
+        ai_chance = { factor = 40 }
+	}
+
+    # Hard currency
+	option = {
+		name = fallout_mission_ncr.3.option.b
+
+        add_country_modifier = {
+            name = mission_ncr_hard_currency
+            duration = 10950
+        }
+
+        ai_chance = { factor = 60 }
 	}
 }

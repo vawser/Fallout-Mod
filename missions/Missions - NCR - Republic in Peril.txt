@@ -1,0 +1,671 @@
+#--------------------------------------
+# NCR - Tree 2: Republic in Peril (the Legion won Hoover Dam)
+# Design: .Claude/Plans/Design - Mission Trees - NCR and Legion.md, section 10.3
+# Paired with Missions - Caesar's Legion - Mars Triumphant.txt
+# Flashpoints: mojave_outpost, shady_sands, ncr_faction
+# Revanche (raise_revanche): Hold the Mojave Outpost, Conscription, Ranger Guerrillas,
+# Heavy Troopers Return. At the fourth tier the Second Battle of Hoover Dam begins.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Crisis
+#--------------------------------------
+fallout_ncr_peril_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_ncr_republic_in_peril
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	NCR_retreat_to_california = {
+		icon = mission_government_ruins
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			capital_scope = { region = california_region }
+			NOT = {
+				any_country = {
+					is_mojave_legion = yes
+					war_with = ROOT
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = NCR_RETREAT_TO_CALIFORNIA_TT
+			hidden_effect = {
+				every_province = {
+					limit = {
+						region = nevada_region
+						is_core = ROOT
+						NOT = { owned_by = ROOT }
+					}
+					remove_core = ROOT
+				}
+			}
+			add_stability = 1
+			add_war_exhaustion = -3
+		}
+	}
+
+	# Choice event: Martial Law or Rally the Republic (decides the capstone)
+	NCR_congress_in_uproar = {
+		icon = mission_usa_flag
+		position = 2
+
+		required_missions = {
+			NCR_retreat_to_california
+		}
+
+		trigger = {
+			stability = 0
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave.44 }
+		}
+	}
+
+	# Martial Law: Emergency Powers. Rally: National Unity.
+	NCR_emergency_powers = {
+		icon = mission_ncr_trooper
+		position = 3
+
+		required_missions = {
+			NCR_congress_in_uproar
+		}
+
+		trigger = {
+			if = {
+				limit = { has_country_flag = ncr_martial_law }
+				army_size_percentage = 1
+				NOT = { num_of_rebel_armies = 1 }
+			}
+			else = {
+				republican_tradition = 60
+				stability = 1
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = ncr_martial_law }
+				add_mil_power = 100
+				add_army_tradition = 10
+			}
+			else = {
+				add_adm_power = 100
+				add_republican_tradition = 10
+			}
+		}
+	}
+
+	# Capstone. Martial Law: the NCR State (swap to Tree 3). Rally: the Republic survives, the tree ends.
+	NCR_save_the_republic = {
+		icon = mission_ncr_statue
+		position = 4
+
+		required_missions = {
+			NCR_emergency_powers
+			NCR_shady_sands_holds
+		}
+
+		trigger = {
+			owns = 1202
+			stability = 1
+			NOT = {
+				any_country = {
+					is_mojave_legion = yes
+					war_with = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1202
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = ncr_martial_law }
+				custom_tooltip = NCR_SAVE_THE_REPUBLIC_STATE_TT
+				change_government_effect = {
+					TYPE = monarchy
+					REFORM = ncr_state_reform
+					LEGACY = ncr_state_legacy
+				}
+				add_country_modifier = {
+					name = mission_role_ncr_state
+					duration = -1
+				}
+				swap_non_generic_missions = yes
+			}
+			else = {
+				custom_tooltip = NCR_SAVE_THE_REPUBLIC_RALLY_TT
+				add_stability = 2
+				add_republican_tradition = 25
+				add_country_modifier = {
+					name = mission_ncr_republic_saved
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: The Last Line
+#--------------------------------------
+fallout_ncr_peril_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_ncr_republic_in_peril
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: mojave_outpost. If the Legion took it first, retake it.
+	NCR_hold_the_mojave_outpost = {
+		icon = mission_ncr_outpost
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			owns = 266
+			if = {
+				limit = { NOT = { has_flashpoint = { NAME = mojave_outpost TAG = CAE } } }
+				266 = { has_fort_building = yes }
+				army_size_percentage = 0.9
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 266
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = mojave_outpost TAG = CAE } }
+				add_prestige = 20
+				add_army_tradition = 10
+			}
+			else = {
+				set_flashpoint_winner = { NAME = mojave_outpost TAG = NCR }
+				266 = { add_base_manpower = 1 }
+			}
+			raise_revanche = yes
+		}
+	}
+
+	# Flashpoint: shady_sands. If the Legion took the capital first, this becomes the Fall of Shady Sands: retake it.
+	NCR_shady_sands_holds = {
+		icon = mission_barbed_wall
+		position = 2
+
+		required_missions = {
+			NCR_hold_the_mojave_outpost
+		}
+
+		trigger = {
+			owns = 1202
+			if = {
+				limit = { NOT = { has_flashpoint = { NAME = shady_sands TAG = CAE } } }
+				1202 = { has_fort_building = yes }
+				NOT = { num_of_rebel_armies = 1 }
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1202
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = shady_sands TAG = CAE } }
+				clr_global_flag = mojave_shady_sands_fallen
+				add_prestige = 30
+				add_stability = 2
+			}
+			else = {
+				set_flashpoint_winner = { NAME = shady_sands TAG = NCR }
+				add_country_modifier = {
+					name = mission_ncr_shady_sands_bastion
+					duration = 10950
+				}
+			}
+		}
+	}
+
+	# The winner's tree has no reaction yet; the flag is for later packs and Tree 3
+	NCR_retake_the_dam = {
+		icon = mission_hoover_dam_patrol
+		position = 3
+
+		required_missions = {
+			NCR_shady_sands_holds
+		}
+
+		trigger = {
+			owns = 267
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			set_global_flag = mojave_dam_retaken_NCR
+			add_prestige = 25
+			add_republican_tradition = 10
+			add_country_modifier = {
+				name = mission_ncr_dam_retaken
+				duration = 10950
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Refugees and Rations
+#--------------------------------------
+fallout_ncr_peril_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_ncr_republic_in_peril
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	NCR_mojave_refugees = {
+		icon = mission_shelters
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			owns = 1202
+		}
+
+		effect = {
+			capital_scope = {
+				add_base_manpower = 2
+				add_base_production = 1
+			}
+			add_yearly_manpower = 1
+		}
+	}
+
+	NCR_rationing = {
+		icon = mission_meat
+		position = 2
+
+		required_missions = {
+			NCR_mojave_refugees
+		}
+
+		trigger = {
+			stability = 0
+			NOT = { num_of_rebel_armies = 1 }
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_rationing
+				duration = 3650
+			}
+		}
+	}
+
+	NCR_rebuild_the_gold_reserve = {
+		icon = mission_shopkeeper
+		position = 3
+
+		required_missions = {
+			NCR_rationing
+		}
+
+		trigger = {
+			treasury = 500
+		}
+
+		effect = {
+			add_inflation = -3
+			add_country_modifier = {
+				name = mission_ncr_hard_currency
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_war_bonds = {
+		icon = mission_market
+		position = 4
+
+		required_missions = {
+			NCR_rebuild_the_gold_reserve
+		}
+
+		trigger = {
+			stability = 1
+			republican_tradition = 50
+		}
+
+		effect = {
+			add_years_of_income = 1
+			add_inflation = 1
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Rebuild the Army
+#--------------------------------------
+fallout_ncr_peril_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_ncr_republic_in_peril
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	NCR_conscription = {
+		icon = mission_army_barracks
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			manpower_percentage = 0.5
+		}
+
+		effect = {
+			add_yearly_manpower = 3
+			raise_revanche = yes
+		}
+	}
+
+	# Reaction: undoes the Legion's colonies (CAE_legion_colonies)
+	NCR_ranger_guerrillas = {
+		icon = mission_valley
+		position = 2
+
+		required_missions = {
+			NCR_conscription
+		}
+
+		trigger = {
+			army_tradition = 40
+			if = {
+				limit = { has_global_flag = mojave_cae_legion_colonies }
+				any_country = {
+					is_mojave_legion = yes
+					ROOT = {
+						has_spy_network_in = {
+							who = PREV
+							value = 40
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = mojave_cae_legion_colonies }
+				clr_global_flag = mojave_cae_legion_colonies
+				every_country = {
+					limit = { is_mojave_legion = yes }
+					add_country_modifier = {
+						name = mission_cae_colonies_raided
+						duration = 3650
+					}
+				}
+			}
+			add_army_tradition = 10
+			raise_revanche = yes
+		}
+	}
+
+	NCR_heavy_troopers_return = {
+		icon = mission_bos_power_armour
+		position = 3
+
+		required_missions = {
+			NCR_ranger_guerrillas
+		}
+
+		trigger = {
+			OR = {
+				has_country_flag = schematic_t45_power_armor
+				has_country_flag = schematic_t51_power_armor
+				has_country_flag = schematic_t60_power_armor
+				has_country_flag = schematic_t65_power_armor
+				has_country_flag = schematic_x01_power_armor
+				has_country_flag = schematic_hellfire_power_armor
+				has_country_flag = schematic_tesla_power_armor
+				any_country = {
+					is_brotherhood_power = yes
+					alliance_with = ROOT
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { NOT = { has_country_modifier = mission_ncr_heavy_troopers } }
+				add_country_modifier = {
+					name = mission_ncr_heavy_troopers
+					duration = 10950
+				}
+			}
+			else = {
+				add_mil_power = 100
+			}
+			raise_revanche = yes
+		}
+	}
+
+	NCR_the_second_battle = {
+		icon = mission_artillery
+		position = 4
+
+		required_missions = {
+			NCR_heavy_troopers_return
+		}
+
+		trigger = {
+			has_global_flag = mojave_second_battle
+			army_tradition = 50
+			NOT = {
+				any_country = {
+					is_mojave_legion = yes
+					war_with = ROOT
+				}
+			}
+		}
+
+		effect = {
+			add_army_tradition = 15
+			add_yearly_manpower = 2
+			add_prestige = 20
+		}
+	}
+}
+
+#--------------------------------------
+# Column 5: Hold the Faction Together
+#--------------------------------------
+fallout_ncr_peril_column_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_ncr_republic_in_peril
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: ncr_faction. If the Legion turned members first, win them back.
+	NCR_faction_loyalty = {
+		icon = mission_street_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			calc_true_if = {
+				all_country = {
+					has_country_modifier = member_of_ncr
+					NOT = { tag = ROOT }
+				}
+				amount = 3
+			}
+			if = {
+				limit = { NOT = { has_flashpoint = { NAME = ncr_faction TAG = CAE } } }
+				stability = 1
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = ncr_faction TAG = CAE } }
+				add_dip_power = 75
+				add_prestige = 15
+			}
+			else = {
+				set_flashpoint_winner = { NAME = ncr_faction TAG = NCR }
+				add_dip_power = 50
+			}
+		}
+	}
+
+	NCR_alliance_of_necessity = {
+		icon = mission_enclave
+		position = 2
+
+		required_missions = {
+			NCR_faction_loyalty
+		}
+
+		trigger = {
+			any_country = {
+				OR = {
+					is_brotherhood_power = yes
+					is_enclave_power = yes
+				}
+				alliance_with = ROOT
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					any_country = {
+						is_brotherhood_power = yes
+						alliance_with = ROOT
+					}
+				}
+				set_global_flag = hook_bos_ncr_pact
+			}
+			if = {
+				limit = {
+					any_country = {
+						is_enclave_power = yes
+						alliance_with = ROOT
+					}
+				}
+				set_global_flag = hook_enclave_ncr_deal
+			}
+			add_mil_power = 75
+		}
+	}
+
+	# Branches on Bitter Springs: call on the treaty, or keep the Khans away from the Legion
+	NCR_call_the_khans = {
+		icon = mission_encampment
+		position = 3
+
+		required_missions = {
+			NCR_alliance_of_necessity
+		}
+
+		trigger = {
+			if = {
+				limit = { has_global_flag = hook_khans_ncr_treaty }
+				NOT = {
+					any_country = {
+						is_great_khans = yes
+						NOT = { has_country_modifier = member_of_ncr }
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NCR_RECONCILE_WITH_THE_KHANS_TT
+					NOT = {
+						any_country = {
+							is_great_khans = yes
+							OR = {
+								war_with = ROOT
+								any_ally = { is_mojave_legion = yes }
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = hook_khans_ncr_treaty }
+				every_country = {
+					limit = { is_great_khans = yes }
+					add_manpower = 2
+				}
+				add_army_tradition = 10
+			}
+			else = {
+				add_dip_power = 50
+			}
+		}
+	}
+
+	NCR_every_settlement_counts = {
+		icon = mission_goodsprings
+		position = 4
+
+		required_missions = {
+			NCR_call_the_khans
+		}
+
+		trigger = {
+			num_of_cities = 35
+			stability = 1
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_every_settlement
+				duration = -1
+			}
+		}
+	}
+}

@@ -1,155 +1,981 @@
-# #--------------------------------------
-# # Name
-# #--------------------------------------
-# fallout_ncr_column_1 = {
-	# slot = 1
-	# generic = no
-	# ai = yes
-    
-	# potential = {
-		# tag = NCR
-	# }
-    
-	# has_country_shield = yes
-	
-	# fallout_mission = {
-		# icon = mission_big_mt_the_sink
-        # position = 1
-        
-		# required_missions = { }
-        
-		# trigger = {
-            
-		# }
-		# provinces_to_highlight = {
-            
-			# NOT = { owned_by = ROOT }
-		# }
-        
-		# effect = {
-			
-		# }
-	# }
-# }
+#--------------------------------------
+# NCR - Tree 1: The Mojave War
+# Design: .Claude/Plans/Design - Mission Trees - NCR and Legion.md
+# Linked with Missions - Caesar's Legion.txt through global flags:
+#   mojave_tension_1..4, mojave_campaign_started   (Effect - Missions.txt)
+#   flashpoint_<name>_<TAG>                         (contested missions)
+#   mojave_cae_*, mojave_ncr_*                      (reaction missions)
+# Contested missions branch inside the mission: if the Legion won the
+# flashpoint first, the goal and reward switch to a reaction version.
+#--------------------------------------
 
-# fallout_ncr_column_2 = {
-	# slot = 2
-	# generic = no
-	# ai = yes
-    
-	# potential = {
-		# tag = NCR
-	# }
-    
-	# has_country_shield = yes
-	
-	# fallout_mission = {
-		# icon = mission_big_mt_the_sink
-        # position = 1
-        
-		# required_missions = { }
-        
-		# trigger = {
-            
-		# }
-		# provinces_to_highlight = {
-            
-			# NOT = { owned_by = ROOT }
-		# }
-        
-		# effect = {
-			
-		# }
-	# }
-# }
+#--------------------------------------
+# Column 1: The Republic
+#--------------------------------------
+fallout_ncr_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
 
-# fallout_ncr_column_3 = {
-	# slot = 3
-	# generic = no
-	# ai = yes
-    
-	# potential = {
-		# tag = NCR
-	# }
-    
-	# has_country_shield = yes
-	
-	# fallout_ncr_democracy_in_crisis = {
-		# icon = mission_usa_flag
-        # position = 1
-        
-		# required_missions = { }
-        
-		# trigger = {
-            # not_in_mission_cooldown = yes
-		# }
-        
-		# effect = {
-			# trigger_mission_cooldown = yes
-            
-            # country_event = { id = fallout_mission_ncr.1 days = 30 }
-		# }
-	# }
-# }
+	potential = {
+		tag = NCR
+		NOT = { has_mojave_outcome = yes }
+	}
 
-# fallout_ncr_column_4 = {
-	# slot = 4
-	# generic = no
-	# ai = yes
-    
-	# potential = {
-		# tag = NCR
-	# }
-    
-	# has_country_shield = yes
-	
-	# fallout_mission = {
-		# icon = mission_big_mt_the_sink
-        # position = 1
-        
-		# required_missions = { }
-        
-		# trigger = {
-            
-		# }
-		# provinces_to_highlight = {
-            
-			# NOT = { owned_by = ROOT }
-		# }
-        
-		# effect = {
-			
-		# }
-	# }
-# }
+	has_country_shield = yes
 
-# fallout_ncr_column_5 = {
-	# slot = 5
-	# generic = no
-	# ai = yes
-    
-	# potential = {
-		# tag = NCR
-	# }
-    
-	# has_country_shield = yes
-	
-	# fallout_mission = {
-		# icon = mission_big_mt_the_sink
-        # position = 1
-        
-		# required_missions = { }
-        
-		# trigger = {
-            
-		# }
-		# provinces_to_highlight = {
-            
-			# NOT = { owned_by = ROOT }
-		# }
-        
-		# effect = {
-			
-		# }
-	# }
-# }
+	NCR_shady_sands_charter = {
+		icon = mission_ncr_statue
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			stability = 1
+			republican_tradition = 50
+		}
+
+		effect = {
+			add_republican_tradition = 10
+			add_country_modifier = {
+				name = mission_ncr_shady_sands_charter
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_hold_elections = {
+		icon = mission_government_ruins
+		position = 2
+
+		required_missions = {
+			NCR_shady_sands_charter
+		}
+
+		trigger = {
+			republican_tradition = 70
+			stability = 2
+		}
+
+		effect = {
+			add_adm_power = 100
+			add_prestige = 10
+		}
+	}
+
+	NCR_democracy_in_crisis = {
+		icon = mission_usa_flag
+		position = 3
+
+		required_missions = {
+			NCR_hold_elections
+		}
+
+		trigger = {
+			OR = {
+				is_year = 2295
+				has_global_flag = mojave_cae_killed_ncr_leader
+			}
+		}
+
+		effect = {
+			custom_tooltip = NCR_DEMOCRACY_IN_CRISIS_TT
+			country_event = { id = fallout_mission_ncr.1 }
+		}
+	}
+
+	NCR_nipton_outrage = {
+		icon = mission_skeleton_1
+		position = 4
+
+		required_missions = {
+			NCR_democracy_in_crisis
+		}
+
+		trigger = {
+			OR = {
+				has_global_flag = mojave_cae_nipton_lottery
+				mojave_tension_at_least = { TIER = 3 }
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { exists = CAE }
+				add_casus_belli = {
+					target = CAE
+					type = cb_retribution
+					months = 120
+				}
+			}
+			add_country_modifier = {
+				name = mission_ncr_nipton_outrage
+				duration = 3650
+			}
+		}
+	}
+
+	# Hawk (oligarchic focus) or Dove (democratic focus) from Democracy in Crisis
+	NCR_war_footing = {
+		icon = mission_ncr_trooper
+		position = 5
+
+		required_missions = {
+			NCR_nipton_outrage
+			NCR_ranger_veterans
+		}
+
+		trigger = {
+			if = {
+				limit = { has_country_modifier = mission_ncr_oligarchic_focus }
+				army_tradition = 50
+				army_size_percentage = 1
+			}
+			else = {
+				num_of_allies = 2
+				prestige = 50
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_modifier = mission_ncr_oligarchic_focus }
+				add_country_modifier = {
+					name = mission_ncr_war_footing
+					duration = 10950
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_ncr_peace_dividend
+					duration = 10950
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Economy
+#--------------------------------------
+fallout_ncr_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = NCR
+		NOT = { has_mojave_outcome = yes }
+	}
+
+	has_country_shield = yes
+
+	NCR_brahmin_barons = {
+		icon = mission_ranch
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			estate_loyalty = {
+				estate = estate_traders
+				loyalty = 60
+			}
+		}
+
+		effect = {
+			add_years_of_income = 0.5
+			add_country_modifier = {
+				name = mission_ncr_brahmin_barons
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_crimson_caravan_charter = {
+		icon = mission_market
+		position = 2
+
+		required_missions = {
+			NCR_brahmin_barons
+		}
+
+		trigger = {
+			trade_income_percentage = 0.25
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_crimson_caravan_charter
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_secure_the_long_15 = {
+		icon = mission_highway
+		position = 3
+
+		required_missions = {
+			NCR_crimson_caravan_charter
+			NCR_fortify_mojave_outpost
+		}
+
+		trigger = {
+			owns = 266
+			army_size_percentage = 0.8
+			num_of_owned_provinces_with = {
+				value = 3
+				has_fort_building = yes
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 266
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_modifier = mission_ncr_long_15_raided }
+				remove_country_modifier = mission_ncr_long_15_raided
+			}
+			add_country_modifier = {
+				name = mission_ncr_secure_long_15
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_gold_reserve_crisis = {
+		icon = mission_shopkeeper
+		position = 4
+
+		required_missions = {
+			NCR_secure_the_long_15
+		}
+
+		trigger = {
+			stability = 1
+			treasury = 300
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_ncr.3 }
+		}
+	}
+
+	NCR_power_for_the_republic = {
+		icon = mission_substation
+		position = 5
+
+		required_missions = {
+			NCR_gold_reserve_crisis
+		}
+
+		trigger = {
+			267 = {
+				OR = {
+					owned_by_root_or_subject = yes
+					owner = { has_country_modifier = member_of_ncr }
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_power_for_the_republic
+				duration = 10950
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The Mojave Front (mirrors CAE column 3)
+#--------------------------------------
+fallout_ncr_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = NCR
+		NOT = { has_mojave_outcome = yes }
+	}
+
+	has_country_shield = yes
+
+	NCR_fortify_mojave_outpost = {
+		icon = mission_ncr_outpost
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			owns = 266
+			266 = { has_fort_building = yes }
+		}
+		provinces_to_highlight = {
+			province_id = 266
+		}
+
+		effect = {
+			add_army_tradition = 5
+			266 = { add_base_manpower = 1 }
+			raise_mojave_tension = yes
+		}
+	}
+
+	# Flashpoint: mojave_towns (Goodsprings 117, Primm 118, Novac 251)
+	NCR_protect_the_towns = {
+		icon = mission_goodsprings
+		position = 2
+
+		required_missions = {
+			NCR_fortify_mojave_outpost
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = mojave_towns TAG = CAE } }
+				custom_trigger_tooltip = {
+					tooltip = NCR_PROTECT_THE_TOWNS_REACTION_TT
+					117 = {
+						NOT = { owned_by = CAE }
+						NOT = { owner = { is_subject_of = CAE } }
+					}
+					118 = {
+						NOT = { owned_by = CAE }
+						NOT = { owner = { is_subject_of = CAE } }
+					}
+					251 = {
+						NOT = { owned_by = CAE }
+						NOT = { owner = { is_subject_of = CAE } }
+					}
+				}
+			}
+			else = {
+				117 = {
+					OR = {
+						owned_by_root_or_subject = yes
+						owner = { has_country_modifier = member_of_ncr }
+					}
+				}
+				118 = {
+					OR = {
+						owned_by_root_or_subject = yes
+						owner = { has_country_modifier = member_of_ncr }
+					}
+				}
+				251 = {
+					OR = {
+						owned_by_root_or_subject = yes
+						owner = { has_country_modifier = member_of_ncr }
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 117
+				province_id = 118
+				province_id = 251
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = mojave_towns TAG = CAE } }
+				add_prestige = 15
+				add_dip_power = 50
+			}
+			else = {
+				set_flashpoint_winner = { NAME = mojave_towns TAG = NCR }
+				set_global_flag = hook_towns_ncr_protected
+				add_dip_power = 50
+				add_country_modifier = {
+					name = mission_ncr_protector_of_the_mojave
+					duration = 10950
+				}
+			}
+		}
+	}
+
+	NCR_camp_searchlight = {
+		icon = mission_ncr_camp
+		position = 3
+
+		required_missions = {
+			NCR_protect_the_towns
+		}
+
+		trigger = {
+			OR = {
+				119 = { owned_by_root_or_subject = yes }
+				num_of_provinces_owned_or_owned_by_subjects_with = {
+					value = 4
+					region = nevada_region
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = nevada_region
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			add_army_tradition = 10
+			raise_mojave_tension = yes
+		}
+	}
+
+	# Flashpoint: bitter_springs (Great Khans)
+	NCR_bitter_springs = {
+		icon = mission_encampment
+		position = 4
+
+		required_missions = {
+			NCR_camp_searchlight
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = bitter_springs TAG = CAE } }
+				custom_trigger_tooltip = {
+					tooltip = NCR_BITTER_SPRINGS_REACTION_TT
+					OR = {
+						NOT = { any_country = { is_great_khans = yes } }
+						any_country = { is_great_khans = yes is_subject_of = ROOT }
+					}
+				}
+			}
+			else = {
+				OR = {
+					NOT = { any_country = { is_great_khans = yes } }
+					any_country = { is_great_khans = yes is_neighbor_of = ROOT }
+					any_country = { is_great_khans = yes war_with = ROOT }
+					1209 = { owned_by_root_or_subject = yes }
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1209
+				owner = { is_great_khans = yes }
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = bitter_springs TAG = CAE } }
+				add_army_tradition = 10
+				add_prestige = 10
+			}
+			else_if = {
+				limit = { any_country = { is_great_khans = yes } }
+				custom_tooltip = NCR_BITTER_SPRINGS_CHOICE_TT
+				country_event = { id = fallout_mission_ncr.2 }
+			}
+			else = {
+				add_mil_power = 50
+			}
+		}
+	}
+
+	# Flashpoint: new_vegas (Mr. House)
+	NCR_house_question = {
+		icon = mission_lucky_38
+		position = 5
+
+		required_missions = {
+			NCR_bitter_springs
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = new_vegas TAG = CAE } }
+				custom_trigger_tooltip = {
+					tooltip = NCR_HOUSE_QUESTION_REACTION_TT
+					1200 = { owned_by_root_or_subject = yes }
+				}
+			}
+			else = {
+				OR = {
+					any_country = { is_new_vegas_power = yes alliance_with = ROOT }
+					any_country = { is_new_vegas_power = yes has_country_modifier = member_of_ncr }
+					any_country = { is_new_vegas_power = yes is_subject_of = ROOT }
+					AND = {
+						NOT = { any_country = { is_new_vegas_power = yes } }
+						1200 = { owned_by_root_or_subject = yes }
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1200
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = new_vegas TAG = CAE } }
+				add_prestige = 15
+				add_adm_power = 50
+			}
+			else = {
+				set_flashpoint_winner = { NAME = new_vegas TAG = NCR }
+				set_global_flag = hook_vegas_ncr_deal
+				add_country_modifier = {
+					name = mission_ncr_house_deal
+					duration = 10950
+				}
+			}
+		}
+	}
+
+	NCR_first_battle_of_hoover_dam = {
+		icon = mission_hoover_dam_patrol
+		position = 6
+
+		required_missions = {
+			NCR_house_question
+		}
+
+		trigger = {
+			# mojave_hoover_decided: the tension flags are cleared once the Dam is decided
+			OR = {
+				has_global_flag = mojave_campaign_started
+				has_global_flag = mojave_hoover_decided
+			}
+			267 = {
+				OR = {
+					owned_by_root_or_subject = yes
+					controlled_by = ROOT
+					owner = { alliance_with = ROOT }
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			add_army_tradition = 15
+			add_country_modifier = {
+				name = mission_ncr_first_battle
+				duration = 3650
+			}
+		}
+	}
+
+	# Flashpoint: hoover_dam. Winning it decides the Mojave War (outcome event to both sides).
+	NCR_hold_the_dam = {
+		icon = mission_river
+		position = 7
+
+		required_missions = {
+			NCR_first_battle_of_hoover_dam
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = hoover_dam TAG = CAE } }
+				custom_trigger_tooltip = {
+					tooltip = NCR_HOLD_THE_DAM_REACTION_TT
+					267 = { owned_by_root_or_subject = yes }
+					NOT = { war_with = CAE }
+				}
+			}
+			else = {
+				267 = { owned_by_root_or_subject = yes }
+				NOT = { war_with = CAE }
+				OR = {
+					truce_with = CAE
+					NOT = { exists = CAE }
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = hoover_dam TAG = CAE } }
+				add_prestige = 25
+				add_country_modifier = {
+					name = mission_ncr_dam_retaken
+					duration = 10950
+				}
+			}
+			else = {
+				add_prestige = 25
+				decide_hoover_dam = { WINNER = NCR EVENT = 20 }
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Military
+#--------------------------------------
+fallout_ncr_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = NCR
+		NOT = { has_mojave_outcome = yes }
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: desert_rangers (Yuma 88)
+	NCR_ranger_merger = {
+		icon = mission_valley
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = desert_rangers TAG = CAE } }
+				custom_trigger_tooltip = {
+					tooltip = NCR_RANGER_MERGER_REACTION_TT
+					88 = { owned_by_root_or_subject = yes }
+				}
+			}
+			else = {
+				OR = {
+					any_country = { is_desert_rangers = yes is_subject_of = ROOT }
+					AND = {
+						NOT = { any_country = { is_desert_rangers = yes } }
+						88 = { owned_by_root_or_subject = yes }
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 88
+				owner = { is_desert_rangers = yes }
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = desert_rangers TAG = CAE } }
+				add_army_tradition = 10
+			}
+			else = {
+				set_flashpoint_winner = { NAME = desert_rangers TAG = NCR }
+				add_country_modifier = {
+					name = mission_ncr_desert_rangers
+					duration = 10950
+				}
+			}
+		}
+	}
+
+	NCR_ranger_veterans = {
+		icon = mission_army_barracks
+		position = 2
+
+		required_missions = {
+			NCR_ranger_merger
+		}
+
+		trigger = {
+			army_tradition = 40
+			army_professionalism = 0.3
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_ranger_veterans
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_heavy_troopers = {
+		icon = mission_bos_power_armour
+		position = 3
+
+		required_missions = {
+			NCR_ranger_veterans
+		}
+
+		trigger = {
+			OR = {
+				has_country_flag = schematic_t45_power_armor
+				has_country_flag = schematic_t51_power_armor
+				has_country_flag = schematic_t60_power_armor
+				has_country_flag = schematic_t65_power_armor
+				has_country_flag = schematic_x01_power_armor
+				has_country_flag = schematic_hellfire_power_armor
+				has_country_flag = schematic_tesla_power_armor
+				any_country = {
+					is_brotherhood_power = yes
+					alliance_with = ROOT
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_heavy_troopers
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_hunt_the_frumentarii = {
+		icon = mission_jail
+		position = 4
+
+		required_missions = {
+			NCR_heavy_troopers
+		}
+
+		trigger = {
+			OR = {
+				NOT = { exists = CAE }
+				AND = {
+					OR = {
+						has_global_flag = mojave_cae_frumentarii
+						mojave_tension_at_least = { TIER = 3 }
+					}
+					has_spy_network_in = {
+						who = CAE
+						value = 30
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { exists = CAE }
+				CAE = {
+					add_spy_network_in = {
+						who = NCR
+						value = -100
+					}
+				}
+				add_spy_network_in = {
+					who = CAE
+					value = 50
+				}
+			}
+			add_country_modifier = {
+				name = mission_ncr_counter_intelligence
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_kill_caesar = {
+		icon = mission_dead_man
+		position = 5
+
+		required_missions = {
+			NCR_hunt_the_frumentarii
+		}
+
+		trigger = {
+			OR = {
+				has_global_flag = mojave_ncr_killed_caesar
+				NOT = { exists = CAE }
+				war_score_against = {
+					who = CAE
+					value = 50
+				}
+			}
+		}
+
+		effect = {
+			set_global_flag = mojave_caesar_fallen
+			add_prestige = 25
+			add_army_tradition = 10
+			if = {
+				limit = { exists = CAE }
+				CAE = {
+					add_legitimacy = -20
+					country_event = { id = legion_turmoil.1 }
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 5: Allies and Rivals
+#--------------------------------------
+fallout_ncr_column_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = NCR
+		NOT = { has_mojave_outcome = yes }
+	}
+
+	has_country_shield = yes
+
+	NCR_expand_the_faction = {
+		icon = mission_ncr_statue
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NCR_EXPAND_THE_FACTION_TT
+				calc_true_if = {
+					amount = 3
+					all_country = {
+						has_country_modifier = member_of_ncr
+						NOT = { tag = ROOT }
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_dip_power = 100
+			add_government_power = {
+				mechanic_type = ncr_authority_mechanic
+				power_type = ncr_authority
+				value = 20
+			}
+			add_country_modifier = {
+				name = mission_ncr_growing_republic
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_annex_the_states = {
+		icon = mission_street_1
+		position = 2
+
+		required_missions = {
+			NCR_expand_the_faction
+		}
+
+		trigger = {
+			num_of_cities = 50
+			stability = 1
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_united_california
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_brotherhood_question = {
+		icon = mission_bos_head_1
+		position = 3
+
+		required_missions = {
+			NCR_annex_the_states
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NCR_BROTHERHOOD_QUESTION_TT
+				NOT = {
+					any_country = {
+						is_brotherhood_power = yes
+						NOT = { alliance_with = ROOT }
+						NOT = { truce_with = ROOT }
+						NOT = { is_subject_of = ROOT }
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_brotherhood_settled
+				duration = 10950
+			}
+			if = {
+				limit = {
+					any_country = {
+						is_brotherhood_power = yes
+						alliance_with = ROOT
+					}
+				}
+				set_global_flag = hook_bos_ncr_pact
+			}
+		}
+	}
+
+	NCR_boomers_friendship = {
+		icon = mission_artillery
+		position = 4
+
+		required_missions = {
+			NCR_brotherhood_question
+		}
+
+		trigger = {
+			OR = {
+				any_country = { is_boomers = yes alliance_with = ROOT }
+				any_country = { is_boomers = yes has_country_modifier = member_of_ncr }
+				any_country = { is_boomers = yes is_subject_of = ROOT }
+				AND = {
+					NOT = { any_country = { is_boomers = yes } }
+					1212 = { owned_by_root_or_subject = yes }
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1212
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_boomer_artillery
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_defend_shady_sands = {
+		icon = mission_barbed_wall
+		position = 5
+
+		required_missions = {
+			NCR_boomers_friendship
+		}
+
+		trigger = {
+			owns = 1202
+			1202 = { fort_level = 2 }
+			if = {
+				limit = { has_global_flag = mojave_cae_march_on_california }
+				1202 = { controlled_by = ROOT }
+				NOT = { war_with = CAE }
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1202
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncr_shady_sands_bastion
+				duration = 10950
+			}
+		}
+	}
+}

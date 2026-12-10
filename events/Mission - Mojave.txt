@@ -1,0 +1,843 @@
+namespace = fallout_mission_mojave
+
+#--------------------------------------
+# Mojave Tension (shared by the NCR and Caesar's Legion mission trees)
+# Fired by raise_mojave_tension / start_mojave_campaign (Effect - Missions.txt)
+#--------------------------------------
+
+# "Skirmishes in the Mojave"
+country_event = {
+	id = fallout_mission_mojave.1
+	title = fallout_mission_mojave.1.title
+	desc = fallout_mission_mojave.1.desc
+    picture = WASTELAND_HILLS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.1" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_mojave.1.option.a
+
+        add_army_tradition = 5
+        add_country_modifier = {
+            name = mission_mojave_skirmishes
+            duration = 1825
+        }
+
+        ai_chance = { factor = 100 }
+	}
+}
+
+# "Open Hostility"
+country_event = {
+	id = fallout_mission_mojave.2
+	title = fallout_mission_mojave.2.title
+	desc = fallout_mission_mojave.2.desc
+    picture = ARMY_BLOCKADE_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.2" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_mojave.2.option.a
+
+        if = {
+            limit = {
+                tag = NCR
+                exists = CAE
+            }
+            add_casus_belli = {
+                target = CAE
+                type = cb_border_war
+                months = 60
+            }
+        }
+        else_if = {
+            limit = {
+                tag = CAE
+                exists = NCR
+            }
+            add_casus_belli = {
+                target = NCR
+                type = cb_border_war
+                months = 60
+            }
+        }
+
+        ai_chance = { factor = 100 }
+	}
+}
+
+# "The Brink of War"
+country_event = {
+	id = fallout_mission_mojave.3
+	title = fallout_mission_mojave.3.title
+	desc = fallout_mission_mojave.3.desc
+    picture = MILITARY_BUNKS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.3" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_mojave.3.option.a
+
+        add_country_modifier = {
+            name = mission_mojave_brink_of_war
+            duration = 3650
+        }
+
+        ai_chance = { factor = 100 }
+	}
+}
+
+# "The First Battle of Hoover Dam"
+country_event = {
+	id = fallout_mission_mojave.4
+	title = fallout_mission_mojave.4.title
+	desc = fallout_mission_mojave.4.desc
+    picture = HOOVER_DAM_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.4" }
+        }
+	}
+
+    # Legion: march on the Dam
+	option = {
+		name = fallout_mission_mojave.4.option.a
+        trigger = { tag = CAE }
+
+        add_country_modifier = {
+            name = mission_mojave_campaign
+            duration = 3650
+        }
+        if = {
+            limit = {
+                exists = NCR
+                NOT = { war_with = NCR }
+            }
+            add_casus_belli = {
+                target = NCR
+                type = cb_border_war
+                months = 12
+            }
+            declare_war_with_cb = {
+                who = NCR
+                casus_belli = cb_border_war
+            }
+        }
+
+        ai_chance = { factor = 100 }
+	}
+
+    # NCR: hold the line
+	option = {
+		name = fallout_mission_mojave.4.option.b
+        trigger = { NOT = { tag = CAE } }
+
+        add_country_modifier = {
+            name = mission_mojave_campaign
+            duration = 3650
+        }
+
+        ai_chance = { factor = 100 }
+	}
+}
+
+#--------------------------------------
+# Yearly check (hidden, on_yearly_pulse_5)
+# - Any war between NCR and CAE starts the campaign.
+# - From 2300, tension rises one tier per year until the campaign starts.
+# - From 2310, if the Dam is still undecided and both sides are at peace: Cold Front.
+#--------------------------------------
+country_event = {
+	id = fallout_mission_mojave.10
+	title = fallout_mission_mojave.10.title
+	desc = fallout_mission_mojave.10.desc
+    picture = TERMINAL_eventPicture
+
+    is_triggered_only = yes
+    hidden = yes
+
+    trigger = {
+        tag = NCR
+        NOT = { has_global_flag = mojave_hoover_decided }
+        NOT = { has_global_flag = mojave_cold_front }
+    }
+
+	immediate = {
+        if = {
+            limit = {
+                NOT = { has_global_flag = mojave_tension_4 }
+                exists = CAE
+                war_with = CAE
+            }
+            start_mojave_campaign = yes
+        }
+        else_if = {
+            limit = {
+                is_year = 2310
+                NOT = {
+                    any_country = {
+                        is_mojave_legion = yes
+                        war_with = ROOT
+                    }
+                }
+            }
+            start_cold_front = yes
+        }
+        else_if = {
+            limit = {
+                is_year = 2300
+                NOT = { has_global_flag = mojave_tension_4 }
+            }
+            raise_mojave_tension = yes
+        }
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.10" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_mojave.10.option.a
+	}
+}
+
+#--------------------------------------
+# Hoover Dam decided
+# Fired to both sides by decide_hoover_dam (NCR_hold_the_dam, CAE_take_the_dam,
+# or Break the Stalemate in the Cold Front trees). Each side gets its Tree 2
+# outcome modifier and swaps to the outcome tree.
+#--------------------------------------
+
+# "The Bear Holds the Dam"
+country_event = {
+	id = fallout_mission_mojave.20
+	title = fallout_mission_mojave.20.title
+	desc = fallout_mission_mojave.20.desc
+    picture = HOOVER_DAM_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            remove_country_modifier = mission_ncr_cold_front
+            remove_country_modifier = mission_cae_cold_front
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.20" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_mojave.20.option.a
+        trigger = { is_mojave_ncr = yes }
+
+        add_country_modifier = {
+            name = mission_ncr_bear_ascendant
+            duration = -1
+        }
+        add_prestige = 25
+        custom_tooltip = MOJAVE_NEW_TREE_TT
+
+        ai_chance = { factor = 100 }
+	}
+
+	option = {
+		name = fallout_mission_mojave.20.option.b
+        trigger = { NOT = { is_mojave_ncr = yes } }
+
+        add_country_modifier = {
+            name = mission_cae_legion_in_retreat
+            duration = -1
+        }
+        add_legitimacy = -10
+        custom_tooltip = MOJAVE_NEW_TREE_TT
+
+        ai_chance = { factor = 100 }
+	}
+
+    after = {
+        swap_non_generic_missions = yes
+    }
+}
+
+# "The Legion Holds the Dam"
+country_event = {
+	id = fallout_mission_mojave.21
+	title = fallout_mission_mojave.21.title
+	desc = fallout_mission_mojave.21.desc
+    picture = HOOVER_DAM_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            remove_country_modifier = mission_ncr_cold_front
+            remove_country_modifier = mission_cae_cold_front
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.21" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_mojave.21.option.a
+        trigger = { is_mojave_legion = yes }
+
+        add_country_modifier = {
+            name = mission_cae_mars_triumphant
+            duration = -1
+        }
+        add_prestige = 25
+        custom_tooltip = MOJAVE_NEW_TREE_TT
+
+        ai_chance = { factor = 100 }
+	}
+
+	option = {
+		name = fallout_mission_mojave.21.option.b
+        trigger = { NOT = { is_mojave_legion = yes } }
+
+        add_country_modifier = {
+            name = mission_ncr_republic_in_peril
+            duration = -1
+        }
+        add_stability = -1
+        custom_tooltip = MOJAVE_NEW_TREE_TT
+
+        ai_chance = { factor = 100 }
+	}
+
+    after = {
+        swap_non_generic_missions = yes
+    }
+}
+
+# "The Cold Front"
+country_event = {
+	id = fallout_mission_mojave.22
+	title = fallout_mission_mojave.22.title
+	desc = fallout_mission_mojave.22.desc
+    picture = BARBED_WALL_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.22" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_mojave.22.option.a
+        trigger = { is_mojave_ncr = yes }
+
+        add_country_modifier = {
+            name = mission_ncr_cold_front
+            duration = -1
+        }
+        custom_tooltip = MOJAVE_NEW_TREE_TT
+
+        ai_chance = { factor = 100 }
+	}
+
+	option = {
+		name = fallout_mission_mojave.22.option.b
+        trigger = { NOT = { is_mojave_ncr = yes } }
+
+        add_country_modifier = {
+            name = mission_cae_cold_front
+            duration = -1
+        }
+        custom_tooltip = MOJAVE_NEW_TREE_TT
+
+        ai_chance = { factor = 100 }
+	}
+
+    after = {
+        swap_non_generic_missions = yes
+    }
+}
+
+#--------------------------------------
+# Revanche (Tree 2), fired by raise_revanche to both outcome-tree countries
+#--------------------------------------
+
+# "Whispers of Revenge"
+country_event = {
+	id = fallout_mission_mojave.31
+	title = fallout_mission_mojave.31.title
+	desc = fallout_mission_mojave.31.desc
+    picture = CAESAR_TENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.31" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_mojave.31.option.a
+        trigger = { is_mojave_loser = yes }
+
+        add_army_tradition = 10
+
+        ai_chance = { factor = 100 }
+	}
+
+	option = {
+		name = fallout_mission_mojave.31.option.b
+        trigger = { NOT = { is_mojave_loser = yes } }
+
+        add_country_modifier = {
+            name = mission_mojave_vigilance
+            duration = 1825
+        }
+
+        ai_chance = { factor = 100 }
+	}
+}
+
+# "Border Provocations"
+country_event = {
+	id = fallout_mission_mojave.32
+	title = fallout_mission_mojave.32.title
+	desc = fallout_mission_mojave.32.desc
+    picture = ARMY_BLOCKADE_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.32" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_mojave.32.option.a
+        trigger = { is_mojave_loser = yes }
+
+        every_country = {
+            limit = {
+                OR = {
+                    has_country_modifier = mission_ncr_bear_ascendant
+                    has_country_modifier = mission_cae_mars_triumphant
+                }
+            }
+            ROOT = {
+                add_casus_belli = {
+                    target = PREV
+                    type = cb_border_war
+                    months = 60
+                }
+            }
+        }
+
+        ai_chance = { factor = 100 }
+	}
+
+	option = {
+		name = fallout_mission_mojave.32.option.b
+        trigger = { NOT = { is_mojave_loser = yes } }
+
+        add_army_tradition = 5
+
+        ai_chance = { factor = 100 }
+	}
+}
+
+# "Rearmament"
+country_event = {
+	id = fallout_mission_mojave.33
+	title = fallout_mission_mojave.33.title
+	desc = fallout_mission_mojave.33.desc
+    picture = MILITARY_BUNKS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.33" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_mojave.33.option.a
+        trigger = { is_mojave_loser = yes }
+
+        add_country_modifier = {
+            name = mission_mojave_rearmament
+            duration = 3650
+        }
+
+        ai_chance = { factor = 100 }
+	}
+
+	option = {
+		name = fallout_mission_mojave.33.option.b
+        trigger = { NOT = { is_mojave_loser = yes } }
+
+        if = {
+            limit = { owns = 267 }
+            267 = { add_base_manpower = 1 }
+        }
+        add_country_modifier = {
+            name = mission_mojave_vigilance
+            duration = 3650
+        }
+
+        ai_chance = { factor = 100 }
+	}
+}
+
+# "The Second Battle of Hoover Dam"
+country_event = {
+	id = fallout_mission_mojave.34
+	title = fallout_mission_mojave.34.title
+	desc = fallout_mission_mojave.34.desc
+    picture = HOOVER_DAM_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.34" }
+        }
+	}
+
+    # Loser: march on the Dam
+	option = {
+		name = fallout_mission_mojave.34.option.a
+        trigger = { is_mojave_loser = yes }
+
+        add_country_modifier = {
+            name = mission_mojave_campaign
+            duration = 3650
+        }
+        267 = {
+            owner = {
+                if = {
+                    limit = {
+                        NOT = { tag = ROOT }
+                        NOT = { war_with = ROOT }
+                        OR = {
+                            has_country_modifier = mission_ncr_bear_ascendant
+                            has_country_modifier = mission_cae_mars_triumphant
+                        }
+                    }
+                    ROOT = {
+                        add_casus_belli = {
+                            target = PREV
+                            type = cb_border_war
+                            months = 12
+                        }
+                        declare_war_with_cb = {
+                            who = PREV
+                            casus_belli = cb_border_war
+                        }
+                    }
+                }
+            }
+        }
+
+        ai_chance = { factor = 100 }
+	}
+
+    # Winner: hold the Dam
+	option = {
+		name = fallout_mission_mojave.34.option.b
+        trigger = { NOT = { is_mojave_loser = yes } }
+
+        add_country_modifier = {
+            name = mission_mojave_campaign
+            duration = 3650
+        }
+
+        ai_chance = { factor = 100 }
+	}
+}
+
+#--------------------------------------
+# Tree 2 choice events (fired by missions)
+#--------------------------------------
+
+# "The Brahmin Barons Push Back" (NCR_brahmin_baron_backlash)
+country_event = {
+	id = fallout_mission_mojave.40
+	title = fallout_mission_mojave.40.title
+	desc = fallout_mission_mojave.40.desc
+    picture = CRIMSON_CARAVAN_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.40" }
+        }
+	}
+
+    # Give the barons their concessions
+	option = {
+		name = fallout_mission_mojave.40.option.a
+
+        add_estate_loyalty = {
+            estate = estate_traders
+            loyalty = 10
+        }
+        add_country_modifier = {
+            name = mission_ncr_baron_concessions
+            duration = 10950
+        }
+
+        ai_chance = { factor = 60 }
+	}
+
+    # Break their hold on Congress
+	option = {
+		name = fallout_mission_mojave.40.option.b
+
+        add_estate_loyalty = {
+            estate = estate_traders
+            loyalty = -15
+        }
+        add_adm_power = 100
+        add_country_modifier = {
+            name = mission_ncr_barons_broken
+            duration = 10950
+        }
+
+        ai_chance = { factor = 40 }
+	}
+}
+
+# "Purge the Failures" (CAE_purge_the_failures)
+country_event = {
+	id = fallout_mission_mojave.41
+	title = fallout_mission_mojave.41.title
+	desc = fallout_mission_mojave.41.desc
+    picture = CAESAR_TENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.41" }
+        }
+	}
+
+    # Crucify the legates who lost the Dam
+	option = {
+		name = fallout_mission_mojave.41.option.a
+
+        add_stability = -1
+        add_army_tradition = 15
+        add_legitimacy = 10
+
+        ai_chance = { factor = 70 }
+	}
+
+    # Spare them; Caesar needs every officer
+	option = {
+		name = fallout_mission_mojave.41.option.b
+
+        add_stability = 1
+        add_army_tradition = -5
+
+        ai_chance = { factor = 30 }
+	}
+}
+
+# "Abandon the West?" (CAE_abandon_the_west)
+country_event = {
+	id = fallout_mission_mojave.42
+	title = fallout_mission_mojave.42.title
+	desc = fallout_mission_mojave.42.desc
+    picture = CAESAR_TENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.42" }
+        }
+	}
+
+    # Look east
+	option = {
+		name = fallout_mission_mojave.42.option.a
+
+        set_country_flag = cae_look_east
+        custom_tooltip = CAE_LOOK_EAST_TT
+        add_legitimacy = 5
+
+        ai_chance = { factor = 50 }
+	}
+
+    # The Mojave is ours by right
+	option = {
+		name = fallout_mission_mojave.42.option.b
+
+        set_country_flag = cae_keep_fighting
+        add_army_tradition = 10
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "Caesar's Health" (CAE_caesars_health)
+country_event = {
+	id = fallout_mission_mojave.43
+	title = fallout_mission_mojave.43.title
+	desc = fallout_mission_mojave.43.desc
+    picture = CAESAR_TENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.43" }
+        }
+	}
+
+    # Surgery: a wastelander doctor's knife
+	option = {
+		name = fallout_mission_mojave.43.option.a
+
+        random_list = {
+            60 = {
+                add_legitimacy = 20
+                add_country_modifier = {
+                    name = mission_cae_caesar_recovered
+                    duration = 3650
+                }
+            }
+            40 = {
+                kill_ruler = yes
+                country_event = { id = legion_turmoil.1 }
+            }
+        }
+
+        ai_chance = { factor = 50 }
+	}
+
+    # Faith: Caesar will not be touched by profligate medicine
+	option = {
+		name = fallout_mission_mojave.43.option.b
+
+        add_legitimacy = -10
+        add_country_modifier = {
+            name = mission_cae_ailing_caesar
+            duration = 3650
+        }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "Congress in Uproar" (NCR_congress_in_uproar)
+country_event = {
+	id = fallout_mission_mojave.44
+	title = fallout_mission_mojave.44.title
+	desc = fallout_mission_mojave.44.desc
+    picture = TERMINAL_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.44" }
+        }
+	}
+
+    # Martial Law (ends in the NCR State)
+	option = {
+		name = fallout_mission_mojave.44.option.a
+
+        set_country_flag = ncr_martial_law
+        custom_tooltip = NCR_MARTIAL_LAW_TT
+        add_republican_tradition = -20
+        add_mil_power = 50
+
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 2
+                has_country_modifier = mission_ncr_oligarchic_focus
+            }
+        }
+	}
+
+    # Rally the Republic (the Republic survives)
+	option = {
+		name = fallout_mission_mojave.44.option.b
+
+        set_country_flag = ncr_rally_the_republic
+        custom_tooltip = NCR_RALLY_THE_REPUBLIC_TT
+        add_republican_tradition = 10
+
+        ai_chance = {
+            factor = 60
+            modifier = {
+                factor = 2
+                has_country_modifier = mission_ncr_democratic_focus
+            }
+        }
+	}
+}
+
+# "War Weariness" (NCR_cf_war_weariness)
+country_event = {
+	id = fallout_mission_mojave.45
+	title = fallout_mission_mojave.45.title
+	desc = fallout_mission_mojave.45.desc
+    picture = MILITARY_BUNKS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.45" }
+        }
+	}
+
+    # Cut the army
+	option = {
+		name = fallout_mission_mojave.45.option.a
+
+        add_country_modifier = {
+            name = mission_ncr_cf_army_cuts
+            duration = 3650
+        }
+
+        ai_chance = { factor = 50 }
+	}
+
+    # Raise taxes to keep it
+	option = {
+		name = fallout_mission_mojave.45.option.b
+
+        add_country_modifier = {
+            name = mission_ncr_cf_war_taxes
+            duration = 3650
+        }
+
+        ai_chance = { factor = 50 }
+	}
+}

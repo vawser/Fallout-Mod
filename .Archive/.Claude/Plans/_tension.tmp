@@ -1,0 +1,33 @@
+**Decided: global flag tiers.** Tension is four cumulative global flags, `mojave_tension_1` to
+`mojave_tension_4` (reaching tier N means flags 1..N are set). Global flags exist whoever owns what
+and survive tag changes. Tension only goes up.
+
+Library (in `Effect - Missions.txt` / `Triggers - Missions.txt`):
+- `raise_mojave_tension = yes`: sets the next unset tier and fires that tier's event once, using an
+  `if` / `else_if` chain (tier 1 → 2 → 3 → 4; at tier 4 it does nothing). Bigger provocations call it
+  twice.
+- `mojave_tension_at_least = { TIER = n }` → `has_global_flag = mojave_tension_$TIER$`, for mission
+  triggers and AI weights.
+- A custom tooltip on each raising mission says the current and next tier ("Mojave Tension:
+  Skirmishes → Open Hostility").
+
+| Tier | Name | Event (namespace `fallout_mission_mojave`) |
+|---|---|---|
+| 1 | Skirmishes | Border skirmishes: both sides get a small army tradition / war exhaustion trade-off |
+| 2 | Open Hostility | Both get a temporary CB on each other; neutral Mojave towns must lean one way |
+| 3 | Brink of War | AI: both become more aggressive; NVG asks one of them for an alliance |
+| 4 | The Battle for the Dam | **The First Battle of Hoover Dam**: if not already at war, CAE declares on the Dam's owner (or on NCR). Sets `mojave_campaign_started` |
+
+Raising missions: NCR `NCR_fortify_mojave_outpost`, `NCR_camp_searchlight`; CAE
+`CAE_fortification_hill`, `CAE_nipton_lottery` (+2), `CAE_frumentarii_network`, `CAE_sow_dissent`.
+That is 7 raises for 4 tiers, so the war arrives after about half of them, whoever pushes.
+
+**Fallbacks**, so tier 6 (which needs `mojave_campaign_started`) can't stall if nobody provokes:
+- Any war between NCR and CAE sets tier 4 and `mojave_campaign_started` directly.
+- A yearly check: if tension hasn't reached tier 4 by 2300, raise it one tier per year after that.
+
+When the Dam is decided and both trees swap, the outcome event clears all four flags and
+`mojave_campaign_started`, so a stalemate (Cold Front) tree can reuse the track for a second round.
+
+This makes the war come from the missions both players take, and gives a human player as either side
+a visible clock.

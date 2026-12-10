@@ -12,6 +12,17 @@ country_event = {
 	option = {
 		name = fallout_assassination.1.option.a
         
+        # Mojave War missions: record NCR/CAE assassinating the other side's ruler
+        hidden_effect = {
+            if = {
+                limit = { tag = CAE FROM = { tag = NCR } }
+                set_global_flag = mojave_ncr_killed_caesar
+            }
+            else_if = {
+                limit = { tag = NCR FROM = { tag = CAE } }
+                set_global_flag = mojave_cae_killed_ncr_leader
+            }
+        }
         kill_ruler = yes
 	}
 }
@@ -28,6 +39,17 @@ country_event = {
 	option = {
 		name = fallout_assassination.2.option.a
         
+        # Mojave War missions: record NCR/CAE assassinating the other side's ruler
+        hidden_effect = {
+            if = {
+                limit = { tag = CAE FROM = { tag = NCR } }
+                set_global_flag = mojave_ncr_killed_caesar
+            }
+            else_if = {
+                limit = { tag = NCR FROM = { tag = CAE } }
+                set_global_flag = mojave_cae_killed_ncr_leader
+            }
+        }
         kill_ruler = yes
 	}
 }

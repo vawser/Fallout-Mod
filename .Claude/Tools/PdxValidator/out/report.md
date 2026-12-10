@@ -1,16 +1,15 @@
 # PdxValidator report
 
-Generated 2026-12-10 19:17 — mod `C:\Users\benja\Documents\Paradox Interactive\Europa Universalis IV\mod\fallout_wild_wasteland`
+Generated 2026-12-10 19:46 — mod `C:\Users\benja\Documents\Paradox Interactive\Europa Universalis IV\mod\fallout_wild_wasteland`
 
 ```
 check             errors   warns   infos
 encoding               0       0       1
 flag                   0       0      11
 gfx-texture            0       0      73
-modifier               0       0      14
 scripted-param         0       0     105
 tags                   0       2      40
-TOTAL                  0       2     244
+TOTAL                  0       2     230
 ```
 
 ## encoding (1)
@@ -21,7 +20,7 @@ TOTAL                  0       2     244
 
 - **INFO** `common/diplomatic_actions/00_diplomatic_actions.txt:91` — global flag 'enable_diplomacy_logging' is a debug switch, set from the console (set_global_flag) (checked 69×)
 - **INFO** `common/estate_crown_land/00_interactions.txt:17` — global flag 'enable_estate_interaction_logging' is a debug switch, set from the console (set_global_flag) (checked 12×)
-- **INFO** `common/on_actions/00_on_actions.txt:1609` — country flag 'refund_partial_corruption_on_banner_recruited_flag' is never set by the mod; it is a vanilla flag (leftover from a copied vanilla file), so the check is always false
+- **INFO** `common/on_actions/00_on_actions.txt:1613` — country flag 'refund_partial_corruption_on_banner_recruited_flag' is never set by the mod; it is a vanilla flag (leftover from a copied vanilla file), so the check is always false
 - **INFO** `common/rebel_types/Religion - Animism.txt:63` — country flag 'religious_turmoil' is never set by the mod; it is a vanilla flag (leftover from a copied vanilla file), so the check is always false (checked 23×)
 - **INFO** `common/scripted_effects/Effect - Advisors.txt:138` — country flag 'advisor_events_adm' is never set by the mod; it is a vanilla flag (leftover from a copied vanilla file), so the check is always false
 - **INFO** `common/scripted_effects/Effect - Advisors.txt:267` — country flag 'advisor_events_dip' is never set by the mod; it is a vanilla flag (leftover from a copied vanilla file), so the check is always false
@@ -29,7 +28,7 @@ TOTAL                  0       2     244
 - **INFO** `common/scripted_functions/00_scripted_functions.txt:77` — country flag 'permanently_left_hre_flag' is never set by the mod; it is a vanilla flag (leftover from a copied vanilla file), so the check is always false (checked 2×)
 - **INFO** `common/scripted_functions/00_scripted_functions.txt:215` — country flag 'no_colonial_nations' is never set by the mod; it is a vanilla flag (leftover from a copied vanilla file), so the check is always false
 - **INFO** `common/subject_types/00_subject_types.txt:697` — country flag 'allow_tributary_state' is checked but never set anywhere in the mod [known: tributaries switched off by design]
-- **INFO** `events/Flavour - Baja.txt:14` — global flag 'enable_event_logging' is a debug switch, set from the console (set_global_flag) (checked 293×)
+- **INFO** `events/Flavour - Baja.txt:14` — global flag 'enable_event_logging' is a debug switch, set from the console (set_global_flag) (checked 302×)
 
 ## gfx-texture (73)
 
@@ -106,23 +105,6 @@ TOTAL                  0       2     244
 - **INFO** `interface/z_fallout_religion.gfx:23` — Sprite 'GFX_province_view_religion' texture 'gfx//interface//religion//province_view_religion.tga' only exists as 'province_view_religion.dds' (engine falls back to the other extension; fix the path to be explicit)
 - **INFO** `interface/z_fallout_tradegoods.gfx:5` — Sprite 'GFX_resource_icon' texture 'gfx//interface//resources//resources.tga' only exists as 'resources.dds' (engine falls back to the other extension; fix the path to be explicit)
 - **INFO** `interface/z_fallout_tradegoods.gfx:12` — Sprite 'GFX_resource_icon_transparent' texture 'gfx//interface//resources//resources.tga' only exists as 'resources.dds' (engine falls back to the other extension; fix the path to be explicit)
-
-## modifier (14)
-
-- **INFO** `common/new_diplomatic_actions/01_alliance.txt:33` — Modifier 'recent_faction_interaction' has no English loc (shows its raw key)
-- **INFO** `common/new_diplomatic_actions/01_alliance.txt:41` — Modifier 'recent_faction_interaction' has no English loc (shows its raw key)
-- **INFO** `common/new_diplomatic_actions/01_alliance.txt:224` — Modifier 'recent_faction_interaction' has no English loc (shows its raw key)
-- **INFO** `common/new_diplomatic_actions/01_alliance.txt:230` — Modifier 'recent_faction_interaction' has no English loc (shows its raw key)
-- **INFO** `common/new_diplomatic_actions/01_alliance.txt:556` — Modifier 'recent_faction_interaction' has no English loc (shows its raw key)
-- **INFO** `common/new_diplomatic_actions/01_alliance.txt:587` — Modifier 'recent_faction_interaction' has no English loc (shows its raw key)
-- **INFO** `common/new_diplomatic_actions/01_alliance.txt:719` — Modifier 'recent_faction_interaction' has no English loc (shows its raw key)
-- **INFO** `common/new_diplomatic_actions/01_alliance.txt:750` — Modifier 'recent_faction_interaction' has no English loc (shows its raw key)
-- **INFO** `common/rebel_types/Wasteland - Slaves.txt:143` — Modifier 'slave_superiority' has no English loc (shows its raw key)
-- **INFO** `events/Flavour - Great Khans.txt:29` — Modifier 'gkh_chances_map' has no English loc (shows its raw key)
-- **INFO** `events/Flavour - New Vegas.txt:630` — Modifier 'nvg_street_vendor_hike' has no English loc (shows its raw key)
-- **INFO** `events/Flavour - New Vegas.txt:640` — Modifier 'nvg_street_vendor_lower' has no English loc (shows its raw key)
-- **INFO** `events/Flavour - New Vegas.txt:721` — Modifier 'nvg_shady_profit' has no English loc (shows its raw key)
-- **INFO** `events/Flavour - Shi.txt:650` — Modifier 'ncr_training' has no English loc (shows its raw key)
 
 ## scripted-param (105)
 

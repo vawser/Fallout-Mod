@@ -1,0 +1,178 @@
+#--------------------------------------
+# Mission hooks: "is <faction>" checks (country scope)
+# Design: .Claude/Plans/Design - Mission Trees - NCR and Legion.md, section 12
+#
+# Mission trees ask "any_country = { is_<faction> = yes ... }" instead of naming tags.
+# Today each trigger falls back to tags. When a faction's own pack is built, add its
+# role modifiers here; every tree that uses the hook picks them up.
+#--------------------------------------
+
+is_great_khans = {
+    OR = {
+        tag = GRK
+    }
+}
+
+is_new_vegas_power = {
+    OR = {
+        tag = NVG
+    }
+}
+
+is_mojave_town = {
+    OR = {
+        tag = PRI
+        tag = GDS
+        tag = NOV
+    }
+}
+
+is_desert_rangers = {
+    OR = {
+        tag = DRG
+    }
+}
+
+is_boomers = {
+    OR = {
+        tag = BOO
+    }
+}
+
+is_brotherhood_power = {
+    OR = {
+        tag = BOS
+        tag = MCT
+        tag = X05
+    }
+}
+
+# The Enclave already has roles from its own trees
+is_enclave_power = {
+    OR = {
+        has_country_modifier = mission_purist_ideology
+        has_country_modifier = mission_reformist_ideology
+        tag = ENC
+        tag = X04
+        tag = NAV
+    }
+}
+
+is_shi_power = {
+    OR = {
+        tag = SHI
+        tag = X02
+    }
+}
+
+is_zion_tribe = {
+    OR = {
+        tag = DED
+        tag = SOR
+        tag = WLS
+        tag = X06
+        tag = X09
+    }
+}
+
+is_white_legs = {
+    OR = {
+        tag = WLS
+    }
+}
+
+is_arizona_tribe = {
+    OR = {
+        tag = BKF
+        tag = TWH
+        tag = FRE
+        tag = HAN
+        tag = KAI
+        tag = RID
+        tag = SUN
+    }
+}
+
+is_free_city = {
+    OR = {
+        tag = VAU
+        tag = NRN
+        tag = RED
+        tag = TUB
+    }
+}
+
+is_mexico_power = {
+    OR = {
+        tag = MEX
+        tag = X07
+    }
+}
+
+is_mojave_raider = {
+    OR = {
+        tag = FIE
+        tag = POW
+    }
+}
+
+#--------------------------------------
+# Mojave War roles (country modifiers survive tag changes)
+#--------------------------------------
+# Any Tree 2 outcome or Cold Front modifier: the country has left Tree 1.
+has_mojave_outcome = {
+    OR = {
+        has_country_modifier = mission_ncr_bear_ascendant
+        has_country_modifier = mission_ncr_republic_in_peril
+        has_country_modifier = mission_cae_mars_triumphant
+        has_country_modifier = mission_cae_legion_in_retreat
+        has_country_modifier = mission_ncr_cold_front
+        has_country_modifier = mission_cae_cold_front
+    }
+}
+
+# The NCR side of the Mojave War, whatever its tag or tree
+is_mojave_ncr = {
+    OR = {
+        tag = NCR
+        has_country_modifier = mission_ncr_bear_ascendant
+        has_country_modifier = mission_ncr_republic_in_peril
+        has_country_modifier = mission_ncr_cold_front
+    }
+}
+
+# The Legion side of the Mojave War, whatever its tag or tree
+is_mojave_legion = {
+    OR = {
+        tag = CAE
+        has_country_modifier = mission_cae_mars_triumphant
+        has_country_modifier = mission_cae_legion_in_retreat
+        has_country_modifier = mission_cae_cold_front
+    }
+}
+
+# The side that lost the Dam (raises Revanche)
+is_mojave_loser = {
+    OR = {
+        has_country_modifier = mission_ncr_republic_in_peril
+        has_country_modifier = mission_cae_legion_in_retreat
+    }
+}
+
+# Any Tree 3 role: the country has moved on from its Tree 2 outcome tree.
+has_mojave_follow_on = {
+    OR = {
+        has_country_modifier = mission_role_new_california_empire
+        has_country_modifier = mission_role_ncr_state
+        has_country_modifier = mission_role_legion_reborn
+        has_country_modifier = mission_role_empire_of_the_legion
+    }
+}
+
+# The side that won the Dam
+is_mojave_winner = {
+    OR = {
+        has_country_modifier = mission_ncr_bear_ascendant
+        has_country_modifier = mission_cae_mars_triumphant
+    }
+}

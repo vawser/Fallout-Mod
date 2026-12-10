@@ -213,8 +213,16 @@ report, see 3.4):
 - **Generic as fallback**: give the generic series `potential = { has_unique_mission_tree = no }`, a
   scripted trigger that lists every tag with its own tree. Released and formed tags without a tree
   still get something.
-- **Formables and tag switches**: `Effect - Country Switch.txt` already swaps missions. Regional tags
-  and formables need trees too: count them in the coverage report.
+- **Cross-pack hooks**: one `is_<faction>` trigger per faction in
+  `Triggers - Mission Hooks.txt` (role modifiers, falling back to tags), `hook_<faction>_<what>`
+  global flags as outbound signals, and offer events (`fallout_mission_hooks`) for requests between
+  trees. New packs connect by filling these in, never by editing finished trees. Defined in the
+  NCR/Legion design §12.
+- **Formables and tag switches**: `Effect - Country Switch.txt` has a mission swap
+  (`apply_tag_switch_effect`), but every formable decision has it commented out. Rule: a tree that
+  can outlive a tag change keys its `potential` to a permanent **role modifier**, not a tag, and
+  cross-tree checks find rivals by role (see the NCR/Legion design §11.2). Regional tags and
+  formables need trees too: count them in the coverage report.
 - **Icons**: a small shared icon set per theme (war, trade, tech, tribe, vault) so new trees don't
   wait on art.
 
@@ -237,7 +245,7 @@ These no longer stand in for unique trees. They become regional columns or inspi
 
 ## 4. Suggested order
 
-1. **Mojave War pack (NCR + CAE)**, building the shared library, flag convention and act swaps as
+1. **Mojave War pack (NCR + CAE)**: Tree 1 and Tree 2 (outcome pairs + Cold Front) scripted; Tree 3 (follow-ons) designed. Built with the shared library, flag convention and act swaps as
    part of it.
 2. **Coverage report tool**, to fix the pack lists and classes.
 3. **Generic fallback** wired to `has_unique_mission_tree`.

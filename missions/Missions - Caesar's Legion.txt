@@ -1,316 +1,1000 @@
-# #--------------------------------------
-# # Name
-# #--------------------------------------
-# fallout_caesars_legion_column_1 = {
-	# slot = 1
-	# generic = no
-	# ai = yes
-    
-	# potential = {
-		# tag = CAE
-	# }
-    
-	# has_country_shield = yes
-	
-	# # Reinforcement in the Mojave
-    # CAE_reinforcement_in_the_mojave = {
-		# icon = mission_usa_flag
-        # position = 3
-        
-		# required_missions = { 
-            # CAE_home_of_the_legion
-        # }
-        
-		# trigger = {
-            # num_of_provinces_owned_or_owned_by_subjects_with = {
-                # value = 10
-                
-                # region = nevada_region
-                
-                # OR = {
-                    # has_fort_building = yes
-                    # has_building = fbs_military_camp
-                    # has_building = fbs_barracks
-                # }
-            # }
-		# }
-		# provinces_to_highlight = {
-            # region = nevada_region
-            # country_or_subject_holds = ROOT
-		# }
-        
-		# effect = {
-			
-		# }
-	# }
-# }
+#--------------------------------------
+# Caesar's Legion - Tree 1: The Mojave War
+# Design: .Claude/Plans/Design - Mission Trees - NCR and Legion.md
+# Linked with Missions - NCR.txt through global flags:
+#   mojave_tension_1..4, mojave_campaign_started   (Effect - Missions.txt)
+#   flashpoint_<name>_<TAG>                         (contested missions)
+#   mojave_cae_*, mojave_ncr_*                      (reaction missions)
+# Contested missions branch inside the mission: if the NCR won the
+# flashpoint first, the goal and reward switch to a reaction version.
+# The old commented draft is in .Archive/missions/.
+#--------------------------------------
 
-# fallout_caesars_legion_column_2 = {
-	# slot = 2
-	# generic = no
-	# ai = yes
-    
-	# potential = {
-		# tag = CAE
-	# }
-    
-	# has_country_shield = yes
-	
-	# # Oust the Scum
-    # CAE_oust_the_scum = {
-		# icon = mission_usa_flag
-        # position = 3
-        
-		# required_missions = { 
-            # CAE_home_of_the_legion
-        # }
-        
-		# trigger = {
-            # palo_verde_area = {
-                # type = all
-                
-                # country_or_subject_holds = ROOT
-            # }
-            # bloomfield_area = {
-                # type = all
-                
-                # country_or_subject_holds = ROOT
-            # }
-            # goffs_area = {
-                # type = all
-                
-                # country_or_subject_holds = ROOT
-            # }
-		# }
-		# provinces_to_highlight = {
-            # OR = {
-                # area = palo_verde_area
-                # area = bloomfield_area
-                # area = goffs_area
-            # }
-			# NOT = { country_or_subject_holds = ROOT }
-		# }
-        
-		# effect = {
-			
-		# }
-	# }
-    
-    # # 
-# }
+#--------------------------------------
+# Column 1: Caesar
+#--------------------------------------
+fallout_caesars_legion_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
 
-# fallout_caesars_legion_column_3 = {
-	# slot = 3
-	# generic = no
-	# ai = yes
-    
-	# potential = {
-		# tag = CAE
-	# }
-    
-	# has_country_shield = yes
-	
-    # # Prepare the Legionnaires
-	# CAE_prepare_the_legionnaires = {
-		# icon = mission_legion_camp
-        # position = 1
-        
-		# required_missions = { }
-        
-		# trigger = {
-            # army_size_percentage = 0.9
-            # manpower_percentage = 0.9
-		# }
-        
-		# effect = {
-			# add_mil_power = 100
-		# }
-	# }
-    
-    # # Home of the Legion
-    # CAE_home_of_the_legion = {
-		# icon = mission_usa_flag
-        # position = 2
-        
-		# required_missions = { 
-            # CAE_prepare_the_legions
-        # }
-        
-		# trigger = {
-            # arizona_region = {
-                # type = all
-                
-                # country_or_subject_holds = ROOT
-            # }
-		# }
-		# provinces_to_highlight = {
-            # region = arizona_region
-			# NOT = { country_or_subject_holds = ROOT }
-		# }
-        
-		# effect = {
-			
-		# }
-	# }
-    
-    # # Assault on New Vegas
-    # CAE_assault_on_new_vegas = {
-		# icon = mission_usa_flag
-        # position = 3
-        
-		# required_missions = { 
-            # CAE_home_of_the_legion
-        # }
-        
-		# trigger = {
-            # if = {
-                # limit = {
-                    # exists = NVG
-                # }
-                # war_with = NVG
-            # }
-            # else = {
-                # new_vegas_area = {
-                    # type = all
-                    # country_or_subject_holds = ROOT
-                # }
-            # }
-		# }
-		# provinces_to_highlight = {
-            # if = {
-                # limit = {
-                    # exists = NVG
-                # }
-                # all_province = {
-                    # owned_by = NVG
-                # }
-            # }
-            # else = {
-                # area = new_vegas_area
-                # NOT = { country_or_subject_holds = ROOT }
-            # }
-		# }
-        
-		# effect = {
-			
-		# }
-	# }
-    
-    # # Exploit Hoover Dam
-    # CAE_exploit_hoover_dam = {
-		# icon = mission_usa_flag
-        # position = 4
-        
-		# required_missions = { 
-            # CAE_assault_on_new_vegas
-        # }
-        
-		# trigger = {
-            # 267 = {
-                # owned_by = ROOT
-            # }
-		# }
-		# provinces_to_highlight = {
-            # province_id = 267
-            # NOT = { country_or_subject_holds = ROOT }
-		# }
-        
-		# effect = {
-			
-		# }
-	# }
-    
-    
-# }
+	potential = {
+		tag = CAE
+		NOT = { has_mojave_outcome = yes }
+	}
 
-# fallout_caesars_legion_column_4 = {
-	# slot = 4
-	# generic = no
-	# ai = yes
-    
-	# potential = {
-		# tag = CAE
-	# }
-    
-	# has_country_shield = yes
-	
-	# # Secure the South
-    # CAE_secure_the_south = {
-		# icon = mission_usa_flag
-        # position = 3
-        
-		# required_missions = { 
-            # CAE_home_of_the_legion
-        # }
-        
-		# trigger = {
-            # el_medio_area = {
-                # type = all
-                
-                # country_or_subject_holds = ROOT
-            # }
-            # caborca_area = {
-                # type = all
-                
-                # country_or_subject_holds = ROOT
-            # }
-		# }
-		# provinces_to_highlight = {
-            # OR = {
-                # area = el_medio_area
-                # area = caborca_area
-            # }
-			# NOT = { country_or_subject_holds = ROOT }
-		# }
-        
-		# effect = {
-			
-		# }
-	# }
-# }
+	has_country_shield = yes
 
-# fallout_caesars_legion_column_5 = {
-	# slot = 5
-	# generic = no
-	# ai = yes
-    
-	# potential = {
-		# tag = CAE
-	# }
-    
-	# has_country_shield = yes
-	
-	# # Bolster the Eastern Flank
-    # CAE_bolster_the_eastern_flank = {
-		# icon = mission_usa_flag
-        # position = 3
-        
-		# required_missions = { 
-            # CAE_home_of_the_legion
-        # }
-        
-		# trigger = {
-            # num_of_provinces_owned_or_owned_by_subjects_with = {
-                # value = 5
-                
-                # OR = {
-                    # region = new_mexico_region
-                    # region = colorado_region
-                # }
-                
-                # has_fort_building = yes
-            # }
-		# }
-		# provinces_to_highlight = {
-            # OR = {
-                # region = new_mexico_region
-                # region = colorado_region
-            # }
-            # country_or_subject_holds = ROOT
-		# }
-        
-		# effect = {
-			
-		# }
-	# }
-# }
+	CAE_prepare_the_legionnaires = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			army_size_percentage = 0.9
+			manpower_percentage = 0.9
+		}
+
+		effect = {
+			add_mil_power = 100
+		}
+	}
+
+	CAE_name_an_heir = {
+		icon = mission_legion_cross
+		position = 2
+
+		required_missions = {
+			CAE_prepare_the_legionnaires
+		}
+
+		trigger = {
+			legitimacy = 75
+			has_heir = yes
+		}
+
+		effect = {
+			set_country_flag = CAE_heir_named
+			add_legitimacy = 10
+			add_country_modifier = {
+				name = mission_cae_named_heir
+				duration = 10950
+			}
+		}
+	}
+
+	CAE_mars_day = {
+		icon = mission_legion_fire
+		position = 3
+
+		required_missions = {
+			CAE_name_an_heir
+		}
+
+		trigger = {
+			religious_unity = 0.9
+			stability = 1
+		}
+
+		effect = {
+			add_government_power = {
+				mechanic_type = legion_bloodlust_mechanic
+				power_type = legion_bloodlust
+				value = 25
+			}
+			add_country_modifier = {
+				name = mission_cae_mars_day
+				duration = 10950
+			}
+		}
+	}
+
+	# Reaction: Caesar has fallen (NCR_kill_caesar) or a new ruler sits on the throne
+	CAE_the_succession = {
+		icon = mission_legion_skeleton
+		position = 4
+
+		required_missions = {
+			CAE_mars_day
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = CAE_THE_SUCCESSION_TT
+				OR = {
+					has_global_flag = mojave_caesar_fallen
+					NOT = { has_ruler = "Edward" }
+				}
+			}
+			legitimacy = 50
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = CAE_heir_named }
+				add_legitimacy = 20
+				add_stability = 1
+			}
+			add_country_modifier = {
+				name = mission_cae_lanius_succession
+				duration = 10950
+			}
+		}
+	}
+
+	CAE_son_of_mars = {
+		icon = mission_legion_cross
+		position = 5
+
+		required_missions = {
+			CAE_mars_day
+			CAE_bolster_the_eastern_flank
+		}
+
+		trigger = {
+			arizona_region = {
+				type = all
+				country_or_subject_holds = ROOT
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				region = nevada_region
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = arizona_region
+				region = nevada_region
+			}
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			add_prestige = 50
+			add_country_modifier = {
+				name = mission_cae_son_of_mars
+				duration = 10950
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: The 86 Tribes
+#--------------------------------------
+fallout_caesars_legion_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = CAE
+		NOT = { has_mojave_outcome = yes }
+	}
+
+	has_country_shield = yes
+
+	CAE_home_of_the_legion = {
+		icon = mission_wasteland_2
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 30
+				region = arizona_region
+			}
+		}
+		provinces_to_highlight = {
+			region = arizona_region
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			add_legitimacy = 10
+			add_mil_power = 50
+		}
+	}
+
+	# The four tribes are also the pretender tags of Legion Turmoil
+	CAE_absorb_the_tribes = {
+		icon = mission_raider_2
+		position = 2
+
+		required_missions = {
+			CAE_home_of_the_legion
+		}
+
+		trigger = {
+			NOT = { exists = BKF }
+			NOT = { exists = TWH }
+			NOT = { exists = FRE }
+			NOT = { exists = HAN }
+		}
+		provinces_to_highlight = {
+			OR = {
+				owned_by = BKF
+				owned_by = TWH
+				owned_by = FRE
+				owned_by = HAN
+			}
+		}
+
+		effect = {
+			add_legitimacy = 10
+			custom_tooltip = CAE_ABSORB_THE_TRIBES_TT
+			hidden_effect = {
+				every_owned_province = {
+					limit = { region = arizona_region }
+					upgrade_pop = { TYPE = legion }
+				}
+			}
+		}
+	}
+
+	CAE_secure_the_south = {
+		icon = mission_wasteland_3
+		position = 3
+
+		required_missions = {
+			CAE_absorb_the_tribes
+		}
+
+		trigger = {
+			el_medio_area = {
+				type = all
+				country_or_subject_holds = ROOT
+			}
+			caborca_area = {
+				type = all
+				country_or_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = el_medio_area
+				area = caborca_area
+			}
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_cae_southern_frontier
+				duration = 10950
+			}
+		}
+	}
+
+	CAE_bolster_the_eastern_flank = {
+		icon = mission_barbed_wall_2
+		position = 4
+
+		required_missions = {
+			CAE_secure_the_south
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 5
+				OR = {
+					region = new_mexico_region
+					region = colorado_region
+				}
+				has_fort_building = yes
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = new_mexico_region
+				region = colorado_region
+			}
+			owned_by_root_or_subject = yes
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_cae_eastern_flank
+				duration = 10950
+			}
+		}
+	}
+
+	CAE_denver = {
+		icon = mission_rubble_1
+		position = 5
+
+		required_missions = {
+			CAE_bolster_the_eastern_flank
+		}
+
+		trigger = {
+			1251 = { owned_by_root_or_subject = yes }
+		}
+		provinces_to_highlight = {
+			province_id = 1251
+		}
+
+		effect = {
+			1251 = { add_base_manpower = 2 }
+			add_country_modifier = {
+				name = mission_cae_denver
+				duration = 10950
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The Mojave Front (mirrors NCR column 3)
+#--------------------------------------
+fallout_caesars_legion_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = CAE
+		NOT = { has_mojave_outcome = yes }
+	}
+
+	has_country_shield = yes
+
+	CAE_fortification_hill = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			owns = 258
+			258 = { has_fort_building = yes }
+		}
+		provinces_to_highlight = {
+			province_id = 258
+		}
+
+		effect = {
+			add_army_tradition = 5
+			raise_mojave_tension = yes
+		}
+	}
+
+	CAE_nipton_lottery = {
+		icon = mission_skeletons_on_pew
+		position = 2
+
+		required_missions = {
+			CAE_fortification_hill
+		}
+
+		trigger = {
+			owns = 1131
+		}
+		provinces_to_highlight = {
+			province_id = 1131
+		}
+
+		effect = {
+			set_global_flag = mojave_cae_nipton_lottery
+			custom_tooltip = CAE_NIPTON_LOTTERY_TT
+			add_legitimacy = 5
+			add_country_modifier = {
+				name = mission_cae_reign_of_terror
+				duration = 3650
+			}
+			1131 = { add_devastation = 20 }
+			raise_mojave_tension = yes
+			raise_mojave_tension = yes
+		}
+	}
+
+	# Flashpoint: mojave_towns (Goodsprings 117, Primm 118, Novac 251)
+	CAE_tribute_of_fear = {
+		icon = mission_prisoner_1
+		position = 3
+
+		required_missions = {
+			CAE_nipton_lottery
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = mojave_towns TAG = NCR } }
+				custom_trigger_tooltip = {
+					tooltip = CAE_TRIBUTE_OF_FEAR_REACTION_TT
+					calc_true_if = {
+						amount = 2
+						117 = { owned_by_root_or_subject = yes }
+						118 = { owned_by_root_or_subject = yes }
+						251 = { owned_by_root_or_subject = yes }
+					}
+				}
+			}
+			else = {
+				117 = { owned_by_root_or_subject = yes }
+				118 = { owned_by_root_or_subject = yes }
+				251 = { owned_by_root_or_subject = yes }
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 117
+				province_id = 118
+				province_id = 251
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = mojave_towns TAG = NCR } }
+				add_prestige = 10
+				add_mil_power = 50
+			}
+			else = {
+				set_flashpoint_winner = { NAME = mojave_towns TAG = CAE }
+				set_global_flag = hook_towns_legion_tribute
+				add_country_modifier = {
+					name = mission_cae_tribute_of_fear
+					duration = 10950
+				}
+			}
+		}
+	}
+
+	CAE_oust_the_scum = {
+		icon = mission_sacked_caravan
+		position = 4
+
+		required_missions = {
+			CAE_tribute_of_fear
+		}
+
+		trigger = {
+			palo_verde_area = {
+				type = all
+				country_or_subject_holds = ROOT
+			}
+			bloomfield_area = {
+				type = all
+				country_or_subject_holds = ROOT
+			}
+			goffs_area = {
+				type = all
+				country_or_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = palo_verde_area
+				area = bloomfield_area
+				area = goffs_area
+			}
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			add_army_tradition = 10
+			add_mil_power = 100
+		}
+	}
+
+	CAE_reinforcement_in_the_mojave = {
+		icon = mission_encampment
+		position = 5
+
+		required_missions = {
+			CAE_oust_the_scum
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 6
+				region = nevada_region
+				OR = {
+					has_fort_building = yes
+					has_building = fbs_military_camp
+					has_building = fbs_barracks
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = nevada_region
+			owned_by_root_or_subject = yes
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_cae_mojave_legions
+				duration = 10950
+			}
+		}
+	}
+
+	# Flashpoint: new_vegas (Mr. House)
+	CAE_assault_on_new_vegas = {
+		icon = mission_freeside
+		position = 6
+
+		required_missions = {
+			CAE_reinforcement_in_the_mojave
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = new_vegas TAG = NCR } }
+				custom_trigger_tooltip = {
+					tooltip = CAE_ASSAULT_ON_NEW_VEGAS_REACTION_TT
+					controls = 1200
+				}
+			}
+			else = {
+				OR = {
+					NOT = { any_country = { is_new_vegas_power = yes } }
+					any_country = { is_new_vegas_power = yes is_subject_of = ROOT }
+				}
+				1200 = { owned_by_root_or_subject = yes }
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1200
+				owner = { is_new_vegas_power = yes }
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = new_vegas TAG = NCR } }
+				add_years_of_income = 1
+				add_army_tradition = 10
+			}
+			else = {
+				set_flashpoint_winner = { NAME = new_vegas TAG = CAE }
+				set_global_flag = hook_vegas_sacked_by_legion
+				add_country_modifier = {
+					name = mission_cae_spoils_of_the_strip
+					duration = 10950
+				}
+			}
+		}
+	}
+
+	# Flashpoint: hoover_dam. Winning it decides the Mojave War (outcome event to both sides).
+	CAE_take_the_dam = {
+		icon = mission_hoover_dam_patrol
+		position = 7
+
+		required_missions = {
+			CAE_assault_on_new_vegas
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = hoover_dam TAG = NCR } }
+				custom_trigger_tooltip = {
+					tooltip = CAE_TAKE_THE_DAM_REACTION_TT
+					267 = { owned_by_root_or_subject = yes }
+					NOT = { war_with = NCR }
+				}
+			}
+			else = {
+				has_global_flag = mojave_campaign_started
+				267 = { owned_by_root_or_subject = yes }
+				NOT = { war_with = NCR }
+				OR = {
+					truce_with = NCR
+					NOT = { exists = NCR }
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = hoover_dam TAG = NCR } }
+				add_prestige = 25
+				add_country_modifier = {
+					name = mission_cae_dam_retaken
+					duration = 10950
+				}
+			}
+			else = {
+				add_prestige = 25
+				decide_hoover_dam = { WINNER = CAE EVENT = 21 }
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Frumentarii
+#--------------------------------------
+fallout_caesars_legion_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = CAE
+		NOT = { has_mojave_outcome = yes }
+	}
+
+	has_country_shield = yes
+
+	CAE_frumentarii_network = {
+		icon = mission_seedy_man
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			OR = {
+				NOT = { exists = NCR }
+				has_spy_network_in = {
+					who = NCR
+					value = 50
+				}
+			}
+		}
+
+		effect = {
+			set_global_flag = mojave_cae_frumentarii
+			add_dip_power = 50
+			raise_mojave_tension = yes
+		}
+	}
+
+	CAE_raid_the_long_15 = {
+		icon = mission_sacked_caravan
+		position = 2
+
+		required_missions = {
+			CAE_frumentarii_network
+		}
+
+		trigger = {
+			OR = {
+				NOT = { exists = NCR }
+				controls = 266
+				has_spy_network_in = {
+					who = NCR
+					value = 75
+				}
+			}
+		}
+
+		effect = {
+			add_years_of_income = 0.5
+			if = {
+				limit = { exists = NCR }
+				NCR = {
+					add_country_modifier = {
+						name = mission_ncr_long_15_raided
+						duration = 3650
+					}
+				}
+			}
+		}
+	}
+
+	CAE_infiltrate_freeside = {
+		icon = mission_street_2
+		position = 3
+
+		required_missions = {
+			CAE_raid_the_long_15
+		}
+
+		trigger = {
+			OR = {
+				NOT = { any_country = { is_new_vegas_power = yes } }
+				any_country = {
+					is_new_vegas_power = yes
+					ROOT = {
+						has_spy_network_in = {
+							who = PREV
+							value = 50
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			every_country = {
+				limit = { is_new_vegas_power = yes }
+				ROOT = {
+					add_casus_belli = {
+						target = PREV
+						type = cb_border_war
+						months = 60
+					}
+				}
+			}
+			add_country_modifier = {
+				name = mission_cae_infiltrators
+				duration = 10950
+			}
+		}
+	}
+
+	CAE_assassinate_the_president = {
+		icon = mission_dead_man
+		position = 4
+
+		required_missions = {
+			CAE_infiltrate_freeside
+		}
+
+		trigger = {
+			OR = {
+				has_global_flag = mojave_cae_killed_ncr_leader
+				NOT = { exists = NCR }
+			}
+		}
+
+		effect = {
+			add_prestige = 15
+			if = {
+				limit = { exists = NCR }
+				NCR = {
+					add_stability = -1
+					add_republican_tradition = -10
+				}
+			}
+		}
+	}
+
+	CAE_sow_dissent = {
+		icon = mission_raider_3
+		position = 5
+
+		required_missions = {
+			CAE_infiltrate_freeside
+		}
+
+		trigger = {
+			OR = {
+				NOT = { exists = NCR }
+				has_spy_network_in = {
+					who = NCR
+					value = 100
+				}
+			}
+		}
+
+		effect = {
+			raise_mojave_tension = yes
+			if = {
+				limit = { exists = NCR }
+				NCR = {
+					add_country_modifier = {
+						name = mission_ncr_legion_agitators
+						duration = 1825
+					}
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 5: Allies and Slaves
+#--------------------------------------
+fallout_caesars_legion_column_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = CAE
+		NOT = { has_mojave_outcome = yes }
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: bitter_springs (Great Khans). Easier after an NCR massacre.
+	CAE_khan_alliance = {
+		icon = mission_drug_dealer
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = bitter_springs TAG = NCR } }
+				custom_trigger_tooltip = {
+					tooltip = CAE_KHAN_ALLIANCE_REACTION_TT
+					OR = {
+						NOT = { any_country = { is_great_khans = yes } }
+						any_country = { is_great_khans = yes is_subject_of = ROOT }
+						AND = {
+							any_country = { is_great_khans = yes alliance_with = ROOT }
+							any_country = { is_great_khans = yes NOT = { has_country_modifier = member_of_ncr } }
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { has_global_flag = mojave_bitter_springs_massacre }
+				custom_trigger_tooltip = {
+					tooltip = CAE_KHAN_ALLIANCE_MASSACRE_TT
+					OR = {
+						NOT = { any_country = { is_great_khans = yes } }
+						NOT = { any_country = { is_great_khans = yes war_with = ROOT } }
+					}
+				}
+			}
+			else = {
+				OR = {
+					NOT = { any_country = { is_great_khans = yes } }
+					any_country = { is_great_khans = yes alliance_with = ROOT }
+					any_country = { is_great_khans = yes is_subject_of = ROOT }
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owner = { is_great_khans = yes }
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = bitter_springs TAG = NCR } }
+				add_mil_power = 50
+				add_prestige = 10
+			}
+			else_if = {
+				limit = { any_country = { is_great_khans = yes } }
+				set_flashpoint_winner = { NAME = bitter_springs TAG = CAE }
+				set_global_flag = hook_khans_legion_allies
+				every_country = {
+					limit = {
+						is_great_khans = yes
+						NOT = { alliance_with = ROOT }
+						NOT = { is_subject_of = ROOT }
+					}
+					create_alliance = ROOT
+				}
+				add_country_modifier = {
+					name = mission_cae_khan_allies
+					duration = 10950
+				}
+			}
+			else = {
+				add_mil_power = 50
+			}
+		}
+	}
+
+	# Flashpoint: desert_rangers (Yuma 88)
+	CAE_break_the_rangers = {
+		icon = mission_grave
+		position = 2
+
+		required_missions = {
+			CAE_khan_alliance
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = desert_rangers TAG = NCR } }
+				custom_trigger_tooltip = {
+					tooltip = CAE_BREAK_THE_RANGERS_REACTION_TT
+					88 = { owned_by_root_or_subject = yes }
+				}
+			}
+			else = {
+				NOT = { any_country = { is_desert_rangers = yes } }
+				88 = { owned_by_root_or_subject = yes }
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 88
+				owner = { is_desert_rangers = yes }
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = desert_rangers TAG = NCR } }
+				add_army_tradition = 10
+			}
+			else = {
+				set_flashpoint_winner = { NAME = desert_rangers TAG = CAE }
+				add_country_modifier = {
+					name = mission_cae_rangers_broken
+					duration = 10950
+				}
+			}
+		}
+	}
+
+	CAE_white_legs_tribute = {
+		icon = mission_zion
+		position = 3
+
+		required_missions = {
+			CAE_break_the_rangers
+		}
+
+		trigger = {
+			OR = {
+				NOT = { any_country = { is_white_legs = yes } }
+				any_country = { is_white_legs = yes is_subject_of = ROOT }
+			}
+		}
+		provinces_to_highlight = {
+			owner = { is_white_legs = yes }
+		}
+
+		effect = {
+			set_global_flag = hook_zion_white_legs_legion_tribute
+			add_country_modifier = {
+				name = mission_cae_white_legs
+				duration = 10950
+			}
+		}
+	}
+
+	CAE_slave_economy = {
+		icon = mission_prisoner_2
+		position = 4
+
+		required_missions = {
+			CAE_white_legs_tribute
+		}
+
+		trigger = {
+			has_slavery_allowed = yes
+			stability = 1
+			num_of_cities = 40
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_cae_slave_economy
+				duration = 10950
+			}
+		}
+	}
+
+	CAE_march_on_california = {
+		icon = mission_legion_fire
+		position = 5
+
+		required_missions = {
+			CAE_slave_economy
+			CAE_oust_the_scum
+		}
+
+		trigger = {
+			266 = { owned_by_root_or_subject = yes }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 1
+				region = california_region
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 266
+				region = california_region
+			}
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			set_global_flag = mojave_cae_march_on_california
+			custom_tooltip = CAE_MARCH_ON_CALIFORNIA_TT
+			add_country_modifier = {
+				name = mission_cae_march_on_california
+				duration = 10950
+			}
+		}
+	}
+}

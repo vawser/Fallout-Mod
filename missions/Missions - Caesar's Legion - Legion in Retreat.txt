@@ -1,0 +1,633 @@
+#--------------------------------------
+# Caesar's Legion - Tree 2: Legion in Retreat (the NCR won Hoover Dam)
+# Design: .Claude/Plans/Design - Mission Trees - NCR and Legion.md, section 10.2
+# Paired with Missions - NCR - Bear Ascendant.txt
+# Flashpoints: fortification_hill, flagstaff, arizona_tribes
+# Revanche (raise_revanche): Hold the River, Fortify Flagstaff, Guerrilla Raids,
+# Sabotage the Dam. At the fourth tier the Second Battle of Hoover Dam begins.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Throne
+#--------------------------------------
+fallout_cae_retreat_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_cae_legion_in_retreat
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	CAE_caesars_wrath = {
+		icon = mission_legion_fire
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			army_size_percentage = 0.8
+		}
+
+		effect = {
+			add_legitimacy = 15
+			add_government_power = {
+				mechanic_type = legion_bloodlust_mechanic
+				power_type = legion_bloodlust
+				value = 10
+			}
+		}
+	}
+
+	CAE_purge_the_failures = {
+		icon = mission_legion_skeleton
+		position = 2
+
+		required_missions = {
+			CAE_caesars_wrath
+		}
+
+		trigger = {
+			legitimacy = 50
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave.41 }
+		}
+	}
+
+	CAE_the_legate_rises = {
+		icon = mission_legion_cross
+		position = 3
+
+		required_missions = {
+			CAE_purge_the_failures
+		}
+
+		trigger = {
+			OR = {
+				has_heir = yes
+				has_country_modifier = mission_cae_named_heir
+			}
+			legitimacy = 60
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_cae_the_legate
+				duration = 10950
+			}
+		}
+	}
+
+	# Capstone: a new Caesar. Swap to Tree 3 (Legion Reborn).
+	CAE_the_legion_endures = {
+		icon = mission_legion_camp
+		position = 4
+
+		required_missions = {
+			CAE_the_legate_rises
+		}
+
+		trigger = {
+			legitimacy = 80
+			stability = 1
+			NOT = {
+				any_country = {
+					is_mojave_ncr = yes
+					war_with = ROOT
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = CAE_THE_LEGION_ENDURES_TT
+			add_prestige = 25
+			add_country_modifier = {
+				name = mission_role_legion_reborn
+				duration = -1
+			}
+			swap_non_generic_missions = yes
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: The River
+#--------------------------------------
+fallout_cae_retreat_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_cae_legion_in_retreat
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: fortification_hill. If the NCR drove us across first, retake the crossing.
+	CAE_hold_the_river = {
+		icon = mission_river
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = fortification_hill TAG = NCR } }
+				258 = { owned_by_root_or_subject = yes }
+			}
+			else = {
+				258 = { owned_by_root_or_subject = yes }
+				256 = { owned_by_root_or_subject = yes }
+				num_of_owned_provinces_with = {
+					value = 2
+					has_fort_building = yes
+					region = arizona_region
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 258
+				province_id = 256
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = fortification_hill TAG = NCR } }
+				add_army_tradition = 15
+			}
+			else = {
+				set_flashpoint_winner = { NAME = fortification_hill TAG = CAE }
+				add_army_tradition = 10
+			}
+			raise_revanche = yes
+		}
+	}
+
+	# Flashpoint: flagstaff. If the NCR took Flagstaff first, take it back.
+	CAE_fortify_flagstaff = {
+		icon = mission_barbed_wall
+		position = 2
+
+		required_missions = {
+			CAE_hold_the_river
+		}
+
+		trigger = {
+			owns = 879
+			if = {
+				limit = { NOT = { has_flashpoint = { NAME = flagstaff TAG = NCR } } }
+				879 = { has_fort_building = yes }
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 879
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = flagstaff TAG = NCR } }
+				add_legitimacy = 15
+				add_prestige = 15
+			}
+			else = {
+				set_flashpoint_winner = { NAME = flagstaff TAG = CAE }
+				879 = { add_base_manpower = 1 }
+			}
+			raise_revanche = yes
+		}
+	}
+
+	CAE_the_last_stand = {
+		icon = mission_legion_skeleton
+		position = 3
+
+		required_missions = {
+			CAE_fortify_flagstaff
+		}
+
+		trigger = {
+			army_tradition = 50
+			manpower_percentage = 0.5
+			army_size_percentage = 1
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_cae_last_stand
+				duration = 10950
+			}
+		}
+	}
+
+	# The winner's tree reacts ("Hold What We Won", NCR_garrison_the_frontier)
+	CAE_retake_the_dam = {
+		icon = mission_hoover_dam_patrol
+		position = 4
+
+		required_missions = {
+			CAE_the_last_stand
+		}
+
+		trigger = {
+			owns = 267
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			set_global_flag = mojave_dam_retaken_CAE
+			add_legitimacy = 20
+			add_prestige = 25
+			add_country_modifier = {
+				name = mission_cae_dam_retaken
+				duration = 10950
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The Tribes Rise
+#--------------------------------------
+fallout_cae_retreat_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_cae_legion_in_retreat
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	CAE_crush_the_pretenders = {
+		icon = mission_raider_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			NOT = { num_of_rebel_armies = 1 }
+			stability = 0
+		}
+
+		effect = {
+			add_legitimacy = 10
+			add_mil_power = 50
+		}
+	}
+
+	# Flashpoint: arizona_tribes. If the NCR freed them first, pull them out of the Republic.
+	CAE_reclaim_the_tribes = {
+		icon = mission_raider_3
+		position = 2
+
+		required_missions = {
+			CAE_crush_the_pretenders
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = arizona_tribes TAG = NCR } }
+				custom_trigger_tooltip = {
+					tooltip = CAE_RECLAIM_THE_TRIBES_TT
+					NOT = {
+						any_country = {
+							is_arizona_tribe = yes
+							has_country_modifier = member_of_ncr
+						}
+					}
+				}
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_subjects_with = {
+					value = 15
+					region = arizona_region
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = arizona_region
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = arizona_tribes TAG = NCR } }
+				add_legitimacy = 10
+				add_mil_power = 50
+			}
+			else = {
+				set_flashpoint_winner = { NAME = arizona_tribes TAG = CAE }
+				set_global_flag = hook_tribes_reclaimed
+				add_legitimacy = 10
+			}
+		}
+	}
+
+	CAE_blood_oaths = {
+		icon = mission_prisoner_2
+		position = 3
+
+		required_missions = {
+			CAE_reclaim_the_tribes
+		}
+
+		trigger = {
+			legitimacy = 60
+			has_slavery_allowed = yes
+		}
+
+		effect = {
+			custom_tooltip = CAE_BLOOD_OATHS_TT
+			hidden_effect = {
+				every_owned_province = {
+					limit = { region = arizona_region }
+					upgrade_pop = { TYPE = legion }
+				}
+			}
+			add_yearly_manpower = 2
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Shadow War
+#--------------------------------------
+fallout_cae_retreat_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_cae_legion_in_retreat
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	CAE_frumentarii_cells = {
+		icon = mission_seedy_man
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			any_country = {
+				is_mojave_ncr = yes
+				ROOT = {
+					has_spy_network_in = {
+						who = PREV
+						value = 40
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_dip_power = 50
+			add_country_modifier = {
+				name = mission_cae_frumentarii_cells
+				duration = 10950
+			}
+		}
+	}
+
+	# The NCR's Hunt the Remnants reacts to this
+	CAE_guerrilla_raids = {
+		icon = mission_raider_4
+		position = 2
+
+		required_missions = {
+			CAE_frumentarii_cells
+		}
+
+		trigger = {
+			army_tradition = 30
+			any_country = {
+				is_mojave_ncr = yes
+				ROOT = {
+					has_spy_network_in = {
+						who = PREV
+						value = 60
+					}
+				}
+			}
+		}
+
+		effect = {
+			every_country = {
+				limit = {
+					is_mojave_ncr = yes
+					is_mojave_winner = yes
+				}
+				add_country_modifier = {
+					name = mission_ncr_guerrilla_raids
+					duration = 3650
+				}
+			}
+			raise_revanche = yes
+		}
+	}
+
+	# Until the NCR fixes it (NCR_power_grid_of_the_west)
+	CAE_sabotage_the_dam = {
+		icon = mission_polluted_bridge
+		position = 3
+
+		required_missions = {
+			CAE_guerrilla_raids
+		}
+
+		trigger = {
+			267 = {
+				owner = {
+					is_mojave_winner = yes
+					ROOT = {
+						has_spy_network_in = {
+							who = PREV
+							value = 70
+						}
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			267 = {
+				owner = {
+					add_country_modifier = {
+						name = mission_ncr_dam_sabotaged
+						duration = 3650
+					}
+				}
+			}
+			raise_revanche = yes
+		}
+	}
+
+	CAE_turn_the_khans_again = {
+		icon = mission_encampment
+		position = 4
+
+		required_missions = {
+			CAE_sabotage_the_dam
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = CAE_TURN_THE_KHANS_TT
+				NOT = {
+					any_country = {
+						is_great_khans = yes
+						NOT = { alliance_with = ROOT }
+						NOT = { is_subject_of = ROOT }
+					}
+				}
+			}
+		}
+
+		effect = {
+			set_global_flag = hook_khans_legion_allies
+			every_country = {
+				limit = {
+					is_great_khans = yes
+					has_country_modifier = member_of_ncr
+				}
+				remove_country_modifier = member_of_ncr
+			}
+			add_country_modifier = {
+				name = mission_cae_khan_allies
+				duration = 10950
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 5: Look East
+#--------------------------------------
+fallout_cae_retreat_column_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_cae_legion_in_retreat
+		NOT = { has_mojave_follow_on = yes }
+	}
+
+	has_country_shield = yes
+
+	# Choice: commit east (opens New Rome) or keep fighting for the Mojave
+	CAE_abandon_the_west = {
+		icon = mission_wasteland_4
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			legitimacy = 40
+			is_at_war = no
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave.42 }
+		}
+	}
+
+	CAE_secure_colorado = {
+		icon = mission_wasteland_1
+		position = 2
+
+		required_missions = {
+			CAE_abandon_the_west
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 6
+				region = colorado_region
+			}
+		}
+		provinces_to_highlight = {
+			region = colorado_region
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			colorado_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+			add_mil_power = 50
+		}
+	}
+
+	CAE_hold_denver = {
+		icon = mission_rubble_1
+		position = 3
+
+		required_missions = {
+			CAE_secure_colorado
+		}
+
+		trigger = {
+			owns = 1251
+		}
+		provinces_to_highlight = {
+			province_id = 1251
+		}
+
+		effect = {
+			1251 = {
+				add_core = ROOT
+				add_base_tax = 1
+				add_base_production = 1
+			}
+		}
+	}
+
+	# Alternative end: the capital moves east and the tree ends
+	CAE_new_rome_in_the_east = {
+		icon = mission_legion_camp
+		position = 4
+
+		required_missions = {
+			CAE_hold_denver
+		}
+
+		trigger = {
+			has_country_flag = cae_look_east
+			owns = 1251
+			stability = 1
+		}
+		provinces_to_highlight = {
+			province_id = 1251
+		}
+
+		effect = {
+			custom_tooltip = CAE_NEW_ROME_TT
+			set_capital = 1251
+			set_global_flag = mojave_legion_went_east
+			add_country_modifier = {
+				name = mission_cae_new_rome
+				duration = -1
+			}
+		}
+	}
+}
