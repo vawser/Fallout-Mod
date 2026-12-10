@@ -54,6 +54,21 @@ public static class StructureChecks
             foreach (var (key, entries) in dict)
             {
                 var mod = entries.Where(e => e.File.IsMod).ToList();
+
+                // A vanilla file the mod doesn't shadow (same path) is still loaded; if it defines the same key
+                // with different text, the game reports a hash collision and either value may show.
+                // Keys under localisation/replace/ override everything, so they are fine.
+                var vanilla = entries.Where(e => !e.File.IsMod).ToList();
+                var plainMod = mod.Where(e => !e.File.RelativePath.Contains("/replace/", StringComparison.OrdinalIgnoreCase)).ToList();
+                if (plainMod.Count > 0 && vanilla.Count > 0 && plainMod.Count == mod.Count
+                    && vanilla.Any(v => v.Text != plainMod[0].Text))
+                {
+                    var v = vanilla[0];
+                    sink.Add("loc-dup", Severity.Warning, plainMod[0].File, plainMod[0].Line,
+                        $"Loc key '{key}' also defined by vanilla {v.File.RelativePath}:{v.Line} (\"{(v.Text.Length > 40 ? v.Text[..40] + "…" : v.Text)}\"), " +
+                        "a file the mod doesn't shadow; move the mod's value to localisation/replace/ so it wins");
+                }
+
                 if (mod.Count < 2) continue;
                 var differ = mod.Select(e => e.Text).Distinct().Count() > 1;
                 sink.Add("loc-dup", differ ? Severity.Warning : Severity.Info, mod[^1].File, mod[^1].Line,

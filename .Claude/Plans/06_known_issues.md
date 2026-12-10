@@ -67,22 +67,22 @@ For a current, complete list, run the validator (`.Claude/Tools/PdxValidator/REA
 
 ## Data hygiene
 
-- The descriptor has `replace_path="common/centres_of_trade"`, but the folder is `centers_of_trade`, so that line does nothing.
+- FIXED (both descriptor copies; no in-game change since the mod file already shadowed vanilla's only file): the descriptor had `replace_path="common/centres_of_trade"`, but the folder is `centers_of_trade`, so that line does nothing.
 - `descriptor.mod` says `supported_version="1.36.2"`, the game is 1.37.5, and README says 1.35. The non-replaced folders (`defines`, `government_mechanics`, `static_modifiers` copies, etc.) shadow vanilla with 1.36-era copies; `00_static_modifiers.txt` lacks three 1.37 static modifiers.
-- 40 files in `common/countries/` aren't registered in `country_tags` (AKR, BSL, DAL, INC, SIC, TEX, …).
-- `gfx/flags` has flags for tags that don't exist (USA, VER, ALA, …), plus `Thumbs.db` and `_temp.psd`.
-- About 17 events log a different id than their own in the `enable_event_logging` block (e.g. `megaton.3/.4`, `freeside.2–4`, `slavery.1–3`).
+- KNOWN (kept as a backlog of future nations, user decision 2026-12-10): 40 files in `common/countries/` have no `country_tags` entry, history or references, so the game never loads them. Register a tag in `common/country_tags/00_countries.txt` and add a history file to bring one in: AKR: Akron, ALT: Altoona, AMA: Amaril, APP: Appleton, ASH: The Ashen, BSL: Beastlords, DAL: Dallas, DEL: Delphia, DOC: Doch, DRH: Dirt Haven, ESC: Escali, GMR: Gammorin's Remnants, HVL: Hovel, IKT: Ikthan, INC: Indiana Chapter, KTC: Kisatchie, MNC: Minnesota Chapter, NKR: Nukaroll, OKL: Oklama, OVB: Overburg, PAM: Pamipa, RDW: Redwood, RMS: Red Mesa, RVM: Reaver Movement, SAD: Sandorians, SIC: Sin City, SKP: Spiked Palm, SLT: Saltlicks, SML: Smoulder, SPF: Springfield, TAB: The Abbey, TCO: The Corpse, TEX: Texak, TIO: Tioga, TRT: Trinity, TSF: Rustfang, TSG: Tsegi, VIG: Vinchenzo Gang, WIC: Withered Claw, YTK: Yellowtuck.
+- `gfx/flags` has flags for tags that don't exist (USA, VER, ALA, …). FIXED: `Thumbs.db` and `_temp.psd` moved to `.Archive/gfx/flags/`.
+- FIXED (all 17): events logged a different id than their own in the `enable_event_logging` block (e.g. `megaton.3/.4`, `freeside.2–4`, `slavery.1–3`).
 - 161 events have both `is_triggered_only = yes` and `mean_time_to_happen`; the MTTH does nothing there.
 - The flags `enable_onaction_logging` and `enable_common_logging` are set at startup but never checked.
 - Namespaces that don't match their file (e.g. `Flavour - Sierra Madre.txt` uses `wasteland_hazards`); the namespace `tanger_vagrants` is misspelled.
-- `overseer_for_life` and four `harmonized_*` modifiers are defined twice.
+- FIXED: `overseer_for_life` merged into `Government.txt` (republican_tradition -0.25 + global_unrest 1, user decision); the four vanilla `harmonized_*` copies in `00_event_modifiers.txt` are commented out in favour of `Harmony.txt`.
 - About 100 library scripted effects/triggers are never used.
 - Map:
-  - `default.map` has `only_used_for_random = { 2056 }`, which is past the last ID.
-  - Five sea IDs are listed twice in their area.
-  - The `big_mt`, `bermuda` and `caribbean` regions belong to no superregion.
+  - FIXED: `default.map` had `only_used_for_random = { 2056 }`, past the last ID (now commented).
+  - FIXED: five sea IDs listed twice in their area (1504, 1739, 1893, 1778, 1847).
+  - FIXED: new `caribbean_superregion` (Caribbean + Bermuda, with loc); `big_mt_region` deliberately stays out (sealed by the fence; commented in `map/superregion.txt`). User decision.
   - `common/country_colors` is an empty template.
-  - `history/provinces/40 -Shalebridge.txt` is missing a space in its name.
+  - FIXED: renamed to `40 - Shalebridge.txt`.
 - Decision colours in `# Development/design.txt` are not used. The only colour in use is `{ 98 101 105 }`.
 - NCR and Caesar's Legion mission files are fully commented out.
 - Custom government mechanics require the Cradle of Civilization DLC.
@@ -96,3 +96,8 @@ For a current, complete list, run the validator (`.Claude/Tools/PdxValidator/REA
 
 - 759 event definitions, no duplicate ids, no namespace shared between files, and every uncommented event reference resolves.
 - No duplicate scripted effect/trigger names. Every tag used in `change_tag`/`tag =` exists.
+
+## Found from the game's own logs (2026-12-10)
+
+- FIXED: `text.log` reported localisation hash collisions. Vanilla 1.37's `winds_of_change_l_english.yml` (which the mod doesn't shadow) defines `GMA`/`GMA_ADJ` (Great Moravia) and `LNS`/`LNS_ADJ` (La Serenissima), clashing with the mod's Gammorin's Army and Lone Star. They now live in `localisation/replace/fallout_vanilla_overrides_l_english.yml`, which loads last. PdxValidator's `loc-dup` check now reports any mod key that collides with an unshadowed vanilla file.
+- `error.log` is otherwise free of mod script errors. Remaining entries are engine/UI: 7 textures with "forbidden compression" (`tech_group_strip.dds`, `government_mechanics_bg.dds`, `ncr_authority_ability_1-6.dds`; re-save as DXT3/DXT5), 5 "No font with name" and one GUI object with an empty sprite type.

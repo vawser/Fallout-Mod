@@ -1,6 +1,6 @@
 # PdxValidator report
 
-Generated 2026-12-10 19:03 — mod `C:\Users\benja\Documents\Paradox Interactive\Europa Universalis IV\mod\fallout_wild_wasteland`
+Generated 2026-12-10 19:15 — mod `C:\Users\benja\Documents\Paradox Interactive\Europa Universalis IV\mod\fallout_wild_wasteland`
 
 ```
 check             errors   warns   infos

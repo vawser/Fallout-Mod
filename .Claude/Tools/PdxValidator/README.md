@@ -29,7 +29,7 @@ Common invocations:
 |---|---|---|
 | `parse` | E | Brace/string syntax errors, plus an unexpected top-level key in an events/decisions file (brace slip) |
 | `encoding` | E/W/I | Loc file lacks a BOM/header; malformed or unclosed loc lines; BOM in script files (info) |
-| `loc-dup` | W/I | Same English loc key defined twice in the mod |
+| `loc-dup` | W/I | Same English loc key defined twice in the mod; also a mod key that collides with a vanilla file the mod doesn't shadow (fix: `localisation/replace/`) |
 | `event-dup` / `event-ns` / `event-ref` | E/W | Duplicate ids, undeclared namespace, reference to an undefined event (effects + on_actions lists) |
 | `event-loc` / `event-pic` | E | Missing title/desc/option loc or picture sprite on a non-hidden event |
 | `on-action` | E | on_action name the engine doesn't have (never fires) |

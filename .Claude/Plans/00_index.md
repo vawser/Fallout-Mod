@@ -58,7 +58,7 @@ overrides it; any other vanilla file still loads:
 | `common/defines` | Same filenames as vanilla (5 files), so vanilla is fully overridden by filename |
 | `common/government_mechanics` | 29 vanilla filenames overridden, plus 9 mod-only `Fallout_*.txt` files |
 | `common/ancestor_personalities`, `common/federation_advancements`, `common/subject_type_upgrades` | Same filename as vanilla (1 file each), so vanilla is overridden |
-| `common/centers_of_trade` | The descriptor says `replace_path="common/centres_of_trade"` (British spelling), which matches no folder, so that line does nothing. The mod's file has the same name as vanilla's, so it still overrides. Fix the spelling to make the replace explicit. |
+| `common/centers_of_trade` | Replaced (`replace_path` spelling fixed 2026-12-10 in `descriptor.mod` and the launcher's `../fallout_wild_wasteland.mod`; it was `centres_of_trade` and matched nothing). |
 | `common/native_advancement` | Listed in `replace_path`, but the folder doesn't exist in 1.37 vanilla (harmless) |
 | `localisation/` | Not replaced. The mod overrides 201 of vanilla's 578 `.yml` files by filename; the other vanilla loc files still load |
 | `interface/` | Not replaced. 35 mod files override vanilla `.gui`/`.gfx` by filename; Fallout sprites are added in `z_fallout_*.gfx` |
