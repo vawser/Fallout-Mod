@@ -1,0 +1,7 @@
+# Accepted validator findings. Format:  check | message substring | reason
+# Matching warnings/errors are reported as info tagged [known: reason].
+# An entry that matches nothing is itself reported; remove it once the issue is fixed.
+
+# Coup de Grace siege doctrine: effect is scripted but its menu options are
+# commented out in events/System - Doctrine.txt (kept disabled by design, 2026-12-10).
+flag | 'siege_type_4' | Coup de Grace doctrine intentionally disabled

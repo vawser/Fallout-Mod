@@ -230,7 +230,13 @@ pretender_rebels = {
 			kill_consort = yes
 		}
         set_country_flag = no_new_succession_crisis_if_pretender_rebels
-        
+
+        # A pretender winning during the Legion's succession crisis ends it (legion_turmoil.2)
+        if = {
+            limit = { has_country_flag = legion_turmoil_underway }
+            hidden_effect = { set_country_flag = legion_pretender_took_power }
+        }
+
 		define_ruler = {
 			rebel = yes
 		}

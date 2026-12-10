@@ -111,3 +111,52 @@ country_event = {
 	}
 }
 
+#-------------------------------------
+# "The Legion Reunited"
+# Ends the succession crisis started by "Death of Caesar" (legion_flavour.36).
+# Fires once legitimacy recovers, or after a pretender's demands are accepted
+# (legion_pretender_took_power is set in common/rebel_types/Generic - Pretender.txt).
+#-------------------------------------
+country_event = {
+	id = legion_turmoil.2
+	title = legion_turmoil.2.title
+	desc = {
+		trigger = { has_country_flag = legion_pretender_took_power }
+		desc = legion_turmoil.2.desc.pretender
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = legion_pretender_took_power } }
+		desc = legion_turmoil.2.desc.legitimacy
+	}
+	picture = LEGION_CROSS_eventPicture
+
+	trigger = {
+		has_country_flag = legion_turmoil_underway
+		OR = {
+			legitimacy = 50
+			has_country_flag = legion_pretender_took_power
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 1
+	}
+
+	immediate = {
+		hidden_effect = {
+			if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - legion_turmoil.2" }
+			clr_country_flag = legion_turmoil_underway
+		}
+	}
+
+	option = {
+		name = legion_turmoil.2.option.a
+
+		custom_tooltip = legion_turmoil_ends_tt
+		add_stability = 1
+		hidden_effect = {
+			clr_country_flag = legion_pretender_took_power
+		}
+	}
+}
+

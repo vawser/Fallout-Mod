@@ -165,7 +165,7 @@ no namespace used in two files. Every id referenced from on_actions/decisions/mi
 | `System - Ideagroups.txt` | `fallout_ideagroups` | 2 | 11 | 11 | 2/0 | common/ideagroups/fallout_ideagroups_l_english.yml |
 | `System - Immortality.txt` | `immortality` | 2 | 2 | 2 | 2/0 | - (hidden) |
 | `System - Institutions.txt` | `fallout_institutions` | 19 | 21 | 21 | 19/0 | common/institutions/fallout_institutions_l_english.yml |
-| `System - Justice.txt` | `justice` | 1 | 1 | 1 | 1/0 | - (MISSING) |
+| `System - Justice.txt` | `justice` | 1 | 1 | 1 | 1/0 | - (MISSING) | (archived 2026-12-10)
 | `System - Legion Actions.txt` | `legion_actions` | 2 | 2 | 2 | 2/0 | events/fallout_event_legion_l_english.yml |
 | `System - Legion Ruler.txt` | `legion_ruler` | 2 | 2 | 3 | 2/0 | events/fallout_event_legion_l_english.yml |
 | `System - Legion Turmoil.txt` | `legion_turmoil` | 1 | 1 | 1 | 1/0 | events/fallout_event_legion_l_english.yml |

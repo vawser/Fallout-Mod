@@ -41,6 +41,14 @@ Common invocations:
 | `scripted-param` | W/I | Call missing a required `$PARAM$` (W); extra argument the definition ignores (I) |
 | `flag` | W/I | `has_/had_*_flag` never set (`$PARAM$`/`@SCOPE` are wildcards), or set as another kind; suggests near-miss names. `enable_*_logging` debug switches and vanilla-leftover flags are info |
 | `variable` | W | Variable read (`check_variable`, `is_variable_equal`) but never written |
+| `known-issue` | W | Entry in `known_issues.txt` that is malformed or matches nothing (stale) |
+
+## Accepted issues
+
+`known_issues.txt` (beside this README) lists findings that are accepted by design, one per line:
+`check | message substring | reason`. A matching warning or error is reported as info tagged
+`[known: reason]`. Add an entry only after the user decides the issue stays; remove it when it is fixed.
+Override the path with `--known <file>`.
 
 ## Known limits
 

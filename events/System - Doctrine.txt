@@ -321,6 +321,10 @@ country_event = {
         }
     }
     
+    # Coup de Grace is intentionally disabled (design decision, 2026-12-10). Its effect branch
+    # in common/scripted_effects/Effect - Doctrines.txt is kept but dormant; to restore it,
+    # uncomment these three options and remove the siege_type_4 entry from
+    # .Claude/Tools/PdxValidator/known_issues.txt.
     # Coup de Grace - NOT SELECTED
 	# option = {
 		# name = fallout_doctrine.2.option.coup_de_grace
@@ -861,7 +865,7 @@ country_event = {
         
         hidden_effect = {
             clear_homeland_doctrine_flags = yes
-            set_country_flag = homeland_type_3
+            set_country_flag = homeland_type_4
         }
         
         ai_chance = {

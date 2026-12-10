@@ -1472,8 +1472,15 @@ country_event = {
 	
 	option = {
 		name = legion_flavour.36.option.a
-        
+
         add_stability = -6
+
+        # Succession crisis: pretender rebels spawn far more often and their demands can be accepted
+        # (see common/rebel_types/Generic - Pretender.txt). Ended by legion_turmoil.2.
+        custom_tooltip = legion_turmoil_begins_tt
+        hidden_effect = {
+            set_country_flag = legion_turmoil_underway
+        }
         
         every_owned_province = {
             limit = {

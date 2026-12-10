@@ -39,16 +39,17 @@ Fixed:
 - LPN/NWD name loc added (English only; the FR/DE/SP root copies are already stale).
 
 Still open (need design or art; the validator reports these 10 warnings):
-- `legion_turmoil_underway`: nothing marks when Legion turmoil starts or ends, so pretender rebels can't be negotiated with and their spawn boost never applies.
-- `siege_type_4` / `homeland_type_4`: the fourth doctrine options are not implemented.
+- FIXED: `legion_turmoil_underway` is now set by "Death of Caesar" (legion_flavour.36) and cleared by the new `legion_turmoil.2` "The Legion Reunited" (legitimacy 50+ or a pretender takes power, via `legion_pretender_took_power`).
+- FIXED: `homeland_type_4`: the Slander homeland doctrine set `homeland_type_3`, so it showed as Sabotage and could never appear selected. It now sets `homeland_type_4`.
+- KNOWN: `siege_type_4`: Coup de Grace stays disabled by design (user decision). Marked dormant in script and listed in the validator's `known_issues.txt`.
 - `courier_helped_himself`: the Courier yes-man route is commented out.
 - `the_new_think_tank`: the Big MT decision's alternative condition is never set.
-- `enforce_stability`: `justice.1` never fires.
+- ARCHIVED: `justice.1` "Enforcing Order" (orphan 2018 stub; nothing set `enforce_stability`) moved to `.Archive/events/`; its loc file to `.Archive/localisation/system/`. `primitive_reforms.1` loc now lives in `localisation/system/fallout_primitive_reforms_l_english.yml`.
 - `invite_to_trade_league`, `allow_tributary_state`: leftovers in copied vanilla files.
 - No flag art for LPN and CPY.
 
 For a current, complete list, run the validator (`.Claude/Tools/PdxValidator/README.md`). As of
-2026-12-10, after the second fix pass, it reports 0 errors, 10 warnings and 242 infos.
+2026-12-10, after the second fix pass, it reports 0 errors, 6 warnings.
 
 ## Missing localisation / graphics (player-visible)
 

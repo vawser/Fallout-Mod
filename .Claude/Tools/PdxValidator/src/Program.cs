@@ -52,7 +52,9 @@ foreach (var (id, run) in checks)
     catch (Exception ex) { sink.Add("internal", Severity.Error, "(validator)", 0, $"Check '{id}' crashed: {ex}"); }
 }
 
-var results = sink.Items
+var knownFile = opts.KnownFile ?? Path.Combine(opts.ModRoot, ".Claude", "Tools", "PdxValidator", "known_issues.txt");
+var all = KnownIssues.Apply(sink.Items, knownFile, opts.Enabled);
+var results = all
     .Where(d => d.Severity >= opts.MinSeverity)
     .Where(d => opts.PathFilter == null || d.File.Contains(opts.PathFilter, StringComparison.OrdinalIgnoreCase))
     .OrderBy(d => d.Check).ThenByDescending(d => d.Severity).ThenBy(d => d.File, StringComparer.OrdinalIgnoreCase).ThenBy(d => d.Line)
@@ -81,6 +83,7 @@ sealed class Options
     public HashSet<string> Skip { get; } = new(StringComparer.OrdinalIgnoreCase);
     public Severity MinSeverity { get; set; } = Severity.Info;
     public string? OutFile { get; set; }
+    public string? KnownFile { get; set; }
     public string? PathFilter { get; set; }
 
     public bool Enabled(string id) => (Only == null || Only.Contains(id)) && !Skip.Contains(id);
@@ -105,6 +108,7 @@ sealed class Options
                     };
                     break;
                 case "--out": o.OutFile = Next(); break;
+                case "--known": o.KnownFile = Next(); break;
                 case "--path": o.PathFilter = Next().Replace('\\', '/'); break;
                 case "-h": case "--help":
                     Console.WriteLine("""
@@ -117,6 +121,7 @@ sealed class Options
                           --min level      info | warn | error (default info)
                           --path text      only report diagnostics whose file path contains text
                           --out file.md    write a Markdown report instead of listing to stdout
+                          --known file     accepted-issue list (default <mod>/.Claude/Tools/PdxValidator/known_issues.txt)
                         Checks: parse encoding loc-dup event-dup event-ns event-ref event-loc event-pic on-action
                                 gfx-texture modifier decision-loc mission tags unknown-key unknown-tag scripted-param flag variable
                         """);
