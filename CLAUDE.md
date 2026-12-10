@@ -1,5 +1,6 @@
 # Reference
 Before editing mod content, read `.Claude/Plans/00_index.md`. It indexes the ParadoxScript, mod-convention and known-issue docs in that folder.
+After changing mod script, run the static validator (`.Claude/Tools/PdxValidator`, see its README.md) before handing over.
 
 # Limitation
 Do not delete files or folders. Instead move them to the .Archive folder.

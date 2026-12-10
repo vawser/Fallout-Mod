@@ -1,0 +1,20 @@
+namespace = testns
+
+country_event = {
+	id = testns.1
+	title = testns.1.title
+	desc = testns.1.desc
+	picture = NOT_A_REAL_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = testns.1.a
+		give_thing_effect = { kind = gold }
+		country_event = { id = testns.99 }
+		if = { limit = { has_country_flag = given_thing_gold } add_prestige = 1 }
+		add_stabilty = 1
+	}
+	}
+	option = {
+		name = testns.1.b
+	}
+}

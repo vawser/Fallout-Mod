@@ -17,6 +17,15 @@ Consolidated from the 03/04/05 docs (each has more detail). Nothing here has bee
 | 8 | `swarm_reform` countries get no estates | see 04 §9 |
 | 9 | `cannot_join_ncr` blocks every NCR-culture-group country from joining the NCR (may be unintended) | see 04 §9 |
 
+| 10 | Variable `race_id` is read 8× but never set, so those reform conditions are always false (found by PdxValidator) | `common/government_reforms/05 - Reforms - Universal.txt:396` |
+| 11 | Modifier `estate_citizens_lighter_taxes_privilege_mod` is used but undefined | `common/scripted_effects/Effect - Estates.txt:168` |
+| 12 | Tutorial references event `tutorial.6`, which doesn't exist (vanilla events are replaced) | `tutorial/chapter4.txt:38` |
+| 13 | 74 flags checked but never set (e.g. `siege_type_4`, `homeland_type_4`, `religious_turmoil`, `legion_turmoil_underway`), and `country_unified_the_ncr` is checked as a global flag but set as a country flag | run `PdxValidator --only flag` |
+| 14 | Four loc values span several lines (unsupported): `fm_slaver_desc`, `desc_pf_bunker`, `fallout_caravan_shop.1.option.argicultural_supplies.1`, `string_start_history_railroad` | run `PdxValidator --only encoding` |
+
+For a current, complete list, run the validator (`.Claude/Tools/PdxValidator/README.md`). As of
+2026-12-10 it reports 107 errors, 93 warnings and 233 infos.
+
 ## Missing localisation / graphics (player-visible)
 
 - Events with missing loc:

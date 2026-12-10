@@ -10,6 +10,7 @@ topic file that matches the task.
 | [04_mod_common_systems.md](04_mod_common_systems.md) | Touching a custom system (Pops, Caravans, Schematics, Doctrines…) or reusing scripted effects/triggers |
 | [05_mod_map_history_assets.md](05_mod_map_history_assets.md) | Adding tags, provinces, history, localisation files, GFX/icons/event pictures; using the Python tools |
 | [06_known_issues.md](06_known_issues.md) | Looking for existing bugs (dead on_actions, flag mismatches, missing loc/pictures) before or while fixing things |
+| [07_validator_design.md](07_validator_design.md) | Extending the static validator (`.Claude/Tools/PdxValidator`, usage in its README.md) |
 
 (There is no 02 file; the base-game layout and load model are covered here and in 01 §2.)
 
@@ -100,8 +101,11 @@ alongside vanilla.
    newer keywords, the base game's `common/`/`events/`.
 3. Add localisation for every new key: title/desc/options, modifiers, decisions, tooltips. Mirror
    it into the other languages if that system's loc files exist in them (see 05 doc).
-4. Count braces. An unbalanced `}` silently truncates or corrupts the rest of the file. A brace-balance
-   check can be a small C# tool in `.Claude/Tools/`.
+4. Run the static validator and fix anything new it reports for the files you touched:
+   `dotnet .Claude/Tools/PdxValidator/bin/Release/net10.0/PdxValidator.dll --path "<file name>" --min warn`
+   (build first with `dotnet build .Claude/Tools/PdxValidator -c Release`). It catches brace slips,
+   missing loc/pictures, undefined events/modifiers, typo'd keys, flag mismatches and missing
+   scripted-effect params. Full report: `--out .Claude/Tools/PdxValidator/out/report.md`.
 5. **Do not launch the game.** Hand off to the user with concrete checks: which console commands to
    run (`event <id>`, `run <file>.txt`, `debug_mode`), what should happen, and which
    `logs/error.log` lines to look for. If more info is needed, add temporary diagnostics such as
