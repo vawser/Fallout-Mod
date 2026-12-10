@@ -39,7 +39,7 @@ Common invocations:
 | `tags` | E/W/I | country_tags file missing, tag loc/flag missing, unregistered country files (I) |
 | `unknown-key` / `unknown-tag` | W | Key in an event/decision/mission/on_action/scripted body that isn't a known engine keyword (vanilla corpus + script_docs), mod scripted name or definition; a three-letter scope that isn't a tag |
 | `scripted-param` | W/I | Call missing a required `$PARAM$` (W); extra argument the definition ignores (I) |
-| `flag` | W | `has_/had_*_flag` that is never set (`$PARAM$` and `@SCOPE` are wildcards), or that is set as a different flag kind |
+| `flag` | W/I | `has_/had_*_flag` never set (`$PARAM$`/`@SCOPE` are wildcards), or set as another kind; suggests near-miss names. `enable_*_logging` debug switches and vanilla-leftover flags are info |
 | `variable` | W | Variable read (`check_variable`, `is_variable_equal`) but never written |
 
 ## Known limits

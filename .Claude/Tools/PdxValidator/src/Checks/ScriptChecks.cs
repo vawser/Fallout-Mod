@@ -157,12 +157,63 @@ public static class ScriptChecks
             // a flag set as another kind is a likely kind mix-up
             var other = setByKind.Where(kv => kv.Key != kind && kv.Value.Any(sname => Matches(sname, name))).Select(kv => kv.Key).FirstOrDefault();
             var first = group.First().At;
+            var shown = group.First().Name;
             var extra = group.Count() > 1 ? $" (checked {group.Count()}×)" : "";
+
+            if (other != null)
+            {
+                sink.Add("flag", Severity.Warning, first, $"{kind} flag '{shown}' is checked but only ever set as a {other} flag{extra}");
+                continue;
+            }
+            if (DebugFlagRx.IsMatch(name))
+            {
+                sink.Add("flag", Severity.Info, first, $"{kind} flag '{shown}' is a debug switch, set from the console (set_global_flag){extra}");
+                continue;
+            }
+            if (VanillaFlags(db).Contains(name))
+            {
+                sink.Add("flag", Severity.Info, first,
+                    $"{kind} flag '{shown}' is never set by the mod; it is a vanilla flag (leftover from a copied vanilla file), so the check is always false{extra}");
+                continue;
+            }
+            var suggestion = candidates?.Where(c => !WildRx.IsMatch(c))
+                .Select(c => (c, d: Distance(c.ToLowerInvariant(), name)))
+                .Where(x => x.d <= Math.Max(2, name.Length / 5))
+                .OrderBy(x => x.d).Select(x => x.c).FirstOrDefault();
             sink.Add("flag", Severity.Warning, first,
-                other != null
-                    ? $"{kind} flag '{group.First().Name}' is checked but only ever set as a {other} flag{extra}"
-                    : $"{kind} flag '{group.First().Name}' is checked but never set anywhere in the mod{extra}");
+                $"{kind} flag '{shown}' is checked but never set anywhere in the mod{extra}" +
+                (suggestion != null ? $"; did you mean '{suggestion}'?" : ""));
         }
+    }
+
+    private static readonly Regex DebugFlagRx = new(@"^enable_[a-z_]*logging$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+    private static HashSet<string>? _vanillaFlags;
+    /// <summary>Every flag name vanilla script sets or checks (including files hidden by replace_path).</summary>
+    private static HashSet<string> VanillaFlags(ModDatabase db)
+    {
+        if (_vanillaFlags != null) return _vanillaFlags;
+        var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var folder in new[] { "events", "decisions", "missions", "common" })
+            foreach (var f in db.Fs.VanillaReference(folder))
+                foreach (var n in f.Ast.SelectMany(r => r.Descendants().Prepend(r)))
+                {
+                    if (n.Key == null || !n.Key.EndsWith("_flag", StringComparison.OrdinalIgnoreCase)) continue;
+                    var v = n.IsLeaf ? n.Value : n.ChildValue("flag");
+                    if (v != null) set.Add(v);
+                }
+        return _vanillaFlags = set;
+    }
+
+    private static int Distance(string a, string b)
+    {
+        var d = new int[a.Length + 1, b.Length + 1];
+        for (int i = 0; i <= a.Length; i++) d[i, 0] = i;
+        for (int j = 0; j <= b.Length; j++) d[0, j] = j;
+        for (int i = 1; i <= a.Length; i++)
+            for (int j = 1; j <= b.Length; j++)
+                d[i, j] = Math.Min(Math.Min(d[i - 1, j] + 1, d[i, j - 1] + 1), d[i - 1, j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1));
+        return d[a.Length, b.Length];
     }
 
     private static readonly Regex WildRx = new(@"\$[A-Za-z0-9_|]+\$|@[A-Za-z0-9_.]+", RegexOptions.Compiled);

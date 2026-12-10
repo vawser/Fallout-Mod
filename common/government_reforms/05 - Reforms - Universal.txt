@@ -392,12 +392,7 @@ measured_immigration_reform = {
         NOT = { has_reform = vault_reform }
         NOT = { has_reform = new_vegas_reform }
         # Check for humanoid races. Other races don't allow immigration.
-        OR = {
-            is_variable_equal = { which = race_id value = 1 }
-            is_variable_equal = { which = race_id value = 2 }
-            is_variable_equal = { which = race_id value = 3 }
-            is_variable_equal = { which = race_id value = 14 }
-        }
+        is_humanlike_administration = yes
     }
     
     modifiers = {
@@ -413,12 +408,7 @@ open_immigration_reform = {
         NOT = { has_reform = vault_reform }
         NOT = { has_reform = new_vegas_reform }
         # Check for humanoid races. Other races don't allow immigration.
-        OR = {
-            is_variable_equal = { which = race_id value = 1 }
-            is_variable_equal = { which = race_id value = 2 }
-            is_variable_equal = { which = race_id value = 3 }
-            is_variable_equal = { which = race_id value = 14 }
-        }
+        is_humanlike_administration = yes
     }
     
     modifiers = {

@@ -94,7 +94,7 @@ steal_schematic = {
         set_country_flag = schematic_$schematic$
         
         event_target:schematic_heist_target = {
-            set_country_flag = schematic_$schematic$_stolen
+            set_country_flag = stolen_schematic_$schematic$ # Read and cleared by the fallout_schematic_loss events
             clr_country_flag = schematic_$schematic$
         }
     }

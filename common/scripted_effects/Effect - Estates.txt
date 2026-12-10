@@ -158,17 +158,19 @@ on_province_owner_change_estate_privileges_effect = {
     #----------------------
     # Citizens
     #----------------------
-	if = {
-		limit = {
-			owner = {
-				has_estate_privilege = estate_citizens_lighter_taxes
-			}
-		}
-		add_province_modifier = {
-			name = estate_citizens_lighter_taxes_privilege_mod
-			duration = -1
-		}
-	}
+	# Disabled: the estate_citizens_lighter_taxes privilege and its _privilege_mod modifier are not defined
+	# (leftover from vanilla's dhimmi "lighter taxes" privilege).
+	#if = {
+	#	limit = {
+	#		owner = {
+	#			has_estate_privilege = estate_citizens_lighter_taxes
+	#		}
+	#	}
+	#	add_province_modifier = {
+	#		name = estate_citizens_lighter_taxes_privilege_mod
+	#		duration = -1
+	#	}
+	#}
 	if = {
 		limit = {
 			owner = {
