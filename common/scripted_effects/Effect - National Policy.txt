@@ -3,11 +3,17 @@
 #-----------------------------------
 set_slavery_allowed = {
     custom_tooltip = SET_SLAVERY_ALLOWED
-    hidden_effect = { }
+    hidden_effect = {
+        remove_estate_privilege = policy_forbid_slavery
+        set_country_flag = policy_slavery_set # law_setup.1 skips policies already chosen
+    }
 }
 set_slavery_forbidden = {
     custom_tooltip = SET_SLAVERY_FORBIDDEN
-    hidden_effect = { set_estate_privilege = policy_forbid_slavery }
+    hidden_effect = {
+        set_estate_privilege = policy_forbid_slavery
+        set_country_flag = policy_slavery_set # law_setup.1 skips policies already chosen
+    }
 }
 
 #-----------------------------------
@@ -15,11 +21,17 @@ set_slavery_forbidden = {
 #-----------------------------------
 set_gambling_allowed = {
     custom_tooltip = SET_GAMBLING_ALLOWED
-    hidden_effect = { }
+    hidden_effect = {
+        remove_estate_privilege = policy_forbid_gambling
+        set_country_flag = policy_gambling_set # law_setup.1 skips policies already chosen
+    }
 }
 set_gambling_forbidden = {
     custom_tooltip = SET_GAMBLING_FORBIDDEN
-    hidden_effect = { set_estate_privilege = policy_forbid_gambling }
+    hidden_effect = {
+        set_estate_privilege = policy_forbid_gambling
+        set_country_flag = policy_gambling_set # law_setup.1 skips policies already chosen
+    }
 }
 
 #-----------------------------------
@@ -27,11 +39,17 @@ set_gambling_forbidden = {
 #-----------------------------------
 set_prostitution_allowed = {
     custom_tooltip = SET_PROSTITUTION_ALLOWED
-    hidden_effect = { }
+    hidden_effect = {
+        remove_estate_privilege = policy_forbid_prostitution
+        set_country_flag = policy_prostitution_set # law_setup.1 skips policies already chosen
+    }
 }
 set_prostitution_forbidden = {
     custom_tooltip = SET_PROSTITUTION_FORBIDDEN
-    hidden_effect = { set_estate_privilege = policy_forbid_prostitution }
+    hidden_effect = {
+        set_estate_privilege = policy_forbid_prostitution
+        set_country_flag = policy_prostitution_set # law_setup.1 skips policies already chosen
+    }
 }
 
 #-----------------------------------
@@ -39,11 +57,17 @@ set_prostitution_forbidden = {
 #-----------------------------------
 set_narcotics_allowed = {
     custom_tooltip = SET_NARCOTICS_ALLOWED
-    hidden_effect = { }
+    hidden_effect = {
+        remove_estate_privilege = policy_forbid_narcotics
+        set_country_flag = policy_narcotics_set # law_setup.1 skips policies already chosen
+    }
 }
 set_narcotics_forbidden = {
     custom_tooltip = SET_NARCOTICS_FORBIDDEN
-    hidden_effect = { set_estate_privilege = policy_forbid_narcotics }
+    hidden_effect = {
+        set_estate_privilege = policy_forbid_narcotics
+        set_country_flag = policy_narcotics_set # law_setup.1 skips policies already chosen
+    }
 }
 
 #-----------------------------------
@@ -51,10 +75,16 @@ set_narcotics_forbidden = {
 #-----------------------------------
 set_scavenging_allowed = {
     custom_tooltip = SET_SCAVENGING_ALLOWED
-    hidden_effect = { }
+    hidden_effect = {
+        remove_estate_privilege = policy_forbid_scavenging
+        set_country_flag = policy_scavenging_set # law_setup.1 skips policies already chosen
+    }
 }
 set_scavenging_forbidden = {
     custom_tooltip = SET_SCAVENGING_FORBIDDEN
-    hidden_effect = { set_estate_privilege = policy_forbid_scavenging }
+    hidden_effect = {
+        set_estate_privilege = policy_forbid_scavenging
+        set_country_flag = policy_scavenging_set # law_setup.1 skips policies already chosen
+    }
 }
 

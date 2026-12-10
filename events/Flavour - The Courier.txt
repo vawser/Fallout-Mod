@@ -216,6 +216,27 @@ country_event = {
     option = {
         name = courier.4.option.b
 
+        # The last suitor to dismiss him leaves the Courier with the chip:
+        # Courier Disruption hits the West Coast for 10 years (common/triggered_modifiers/Flavour - Courier.txt)
+        if = {
+            limit = {
+                NOT = { has_global_flag = power_of_courier_given }
+                NOT = {
+                    any_country = {
+                        NOT = { tag = ROOT }
+                        OR = {
+                            tag = CAE
+                            is_emperor = yes
+                            tag = NVG
+                        }
+                        NOT = { has_country_flag = courier_offer_done }
+                    }
+                }
+            }
+            custom_tooltip = courier_keeps_chip_tt
+            hidden_effect = { set_global_flag = courier_helped_himself }
+        }
+
         ai_chance = {
             factor = 50
         }

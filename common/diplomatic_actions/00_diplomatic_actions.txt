@@ -1378,8 +1378,8 @@ spy_network = {
 invite_to_trade_league = {
     effect = {
         if = { 
-            limit = { has_global_flag = invite_to_trade_league }
-            log = "DEBUG - [Root.GetName], [From.GetName] - request_to_join_trade_league"
+            limit = { has_global_flag = enable_diplomacy_logging }
+            log = "DEBUG - [Root.GetName], [From.GetName] - invite_to_trade_league"
         }
     }
     

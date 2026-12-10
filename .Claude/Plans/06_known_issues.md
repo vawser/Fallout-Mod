@@ -1,6 +1,6 @@
 # 06 — Known Issues Found During the Initial Survey (2026-12-10)
 
-Consolidated from the 03/04/05 docs (each has more detail). Nothing here has been fixed yet.
+Consolidated from the 03/04/05 docs (each has more detail). Items are marked FIXED, KNOWN (accepted by design) or NOT A BUG as they are resolved.
 ✔ = spot-checked by hand; others come from the survey's scripted analysis.
 
 ## Broken gameplay (content that can never fire / work)
@@ -8,20 +8,20 @@ Consolidated from the 03/04/05 docs (each has more detail). Nothing here has bee
 | # | Issue | Where |
 |---|---|---|
 | 1 ✔ FIXED (moved to `on_four_year_pulse`) | `on_four_year_pulse_5` is not an engine on_action (vanilla only has `on_four_year_pulse` … `_4`), so `shi.18/.19/.20/.22` never fire | `common/on_actions/00_on_actions.txt:1201` |
-| 2 ✔ | Schematic loss can never fire: `steal_schematic` sets `schematic_$schematic$_stolen`, but loss events check `stolen_schematic_<x>` | `common/scripted_effects/Effect - Schematics.txt:97` vs `events/System - Schematic Loss.txt` |
-| 3 ✔ | Typo'd trigger `is_tribal_administration_administration` (the enclosing trigger is unused) | `common/scripted_triggers/Triggers - Pops.txt:76` |
-| 4 | `law_setup.1` condition is never true (allowed/forbidden checks are complements); `set_<x>_allowed` is tooltip-only | see 04 §9 |
-| 5 | New Vegas (`tech_new_vegas`) never gets a pop administration in `pop_setup.1`, so NVG fails the "humanlike" check (caravan shop, nuclear program). Other tech groups are also unhandled | see 04 §2.1 / §9 |
-| 6 | `NI Group - City.txt` loads before and also matches `settlement_reform`, so the Settlement national ideas never apply | `common/ideas/` |
+| 2 ✔ FIXED | Schematic loss can never fire: `steal_schematic` sets `schematic_$schematic$_stolen`, but loss events check `stolen_schematic_<x>` | `common/scripted_effects/Effect - Schematics.txt:97` vs `events/System - Schematic Loss.txt` |
+| 3 ✔ FIXED | Typo'd trigger `is_tribal_administration_administration` (the enclosing trigger is unused) | `common/scripted_triggers/Triggers - Pops.txt:76` |
+| 4 FIXED (policy setters set `policy_<x>_set`; `law_setup.1` defaults only unset policies; `set_<x>_allowed` now removes the ban; verified in game 2026-12-10: history-set bans apply) | `law_setup.1` condition was never true (allowed/forbidden are complements); `set_<x>_allowed` was tooltip-only | see 04 §9 |
+| 5 FIXED (NVG branch calls `set_wastelander_administration`, which keeps `tech_new_vegas`; CHI owns no provinces at start, the other unhandled groups have no countries) | New Vegas (`tech_new_vegas`) never gets a pop administration in `pop_setup.1`, so NVG fails the "humanlike" check (caravan shop, nuclear program). Other tech groups are also unhandled | see 04 §2.1 / §9 |
+| 6 NOT A BUG | City ideas need capital development 20+, so small Settlement-reform nations fall through to Settlement ideas (settlement grows into a city) | `common/ideas/` |
 | 7 FIXED (files archived to `.Archive/`) | Specialization system is dead: its `speciality_*_modifier` modifiers don't exist and nothing calls it | see 04 §2.15 |
-| 8 | `swarm_reform` countries get no estates | see 04 §9 |
-| 9 | `cannot_join_ncr` blocks every NCR-culture-group country from joining the NCR (may be unintended) | see 04 §9 |
+| 8 KNOWN (by design, like the Think Tank; commented in the estate files) | `swarm_reform` countries get no estates | see 04 §9 |
+| 9 FIXED (`ncr_group` cultures may now join, alongside `wastelander_group`) | `cannot_join_ncr` blocked every NCR-culture-group country from joining the NCR | see 04 §9 |
 
-| 10 | Variable `race_id` is read 8× but never set, so those reform conditions are always false (found by PdxValidator) | `common/government_reforms/05 - Reforms - Universal.txt:396` |
+| 10 FIXED | Variable `race_id` is read 8× but never set, so those reform conditions are always false (found by PdxValidator) | `common/government_reforms/05 - Reforms - Universal.txt:396` |
 | 11 FIXED (dead block commented out) | Modifier `estate_citizens_lighter_taxes_privilege_mod` is used but undefined | `common/scripted_effects/Effect - Estates.txt:168` |
 | 12 FIXED (call commented out) | Tutorial references event `tutorial.6`, which doesn't exist (vanilla events are replaced) | `tutorial/chapter4.txt:38` |
-| 13 | 74 flags checked but never set (e.g. `siege_type_4`, `homeland_type_4`, `religious_turmoil`, `legion_turmoil_underway`), and `country_unified_the_ncr` is checked as a global flag but set as a country flag | run `PdxValidator --only flag` |
-| 14 | Four loc values span several lines (unsupported): `fm_slaver_desc`, `desc_pf_bunker`, `fallout_caravan_shop.1.option.argicultural_supplies.1`, `string_start_history_railroad` | run `PdxValidator --only encoding` |
+| 13 FIXED (all resolved or KNOWN; see below) | 74 flags checked but never set (e.g. `siege_type_4`, `homeland_type_4`, `religious_turmoil`, `legion_turmoil_underway`), and `country_unified_the_ncr` is checked as a global flag but set as a country flag | run `PdxValidator --only flag` |
+| 14 FIXED | Four loc values span several lines (unsupported): `fm_slaver_desc`, `desc_pf_bunker`, `fallout_caravan_shop.1.option.argicultural_supplies.1`, `string_start_history_railroad` | run `PdxValidator --only encoding` |
 
 ### Second fix pass (2026-12-10): warnings
 
@@ -42,14 +42,15 @@ Still open (need design or art; the validator reports these 10 warnings):
 - FIXED: `legion_turmoil_underway` is now set by "Death of Caesar" (legion_flavour.36) and cleared by the new `legion_turmoil.2` "The Legion Reunited" (legitimacy 50+ or a pretender takes power, via `legion_pretender_took_power`).
 - FIXED: `homeland_type_4`: the Slander homeland doctrine set `homeland_type_3`, so it showed as Sabotage and could never appear selected. It now sets `homeland_type_4`.
 - KNOWN: `siege_type_4`: Coup de Grace stays disabled by design (user decision). Marked dormant in script and listed in the validator's `known_issues.txt`.
-- `courier_helped_himself`: the Courier yes-man route is commented out.
-- `the_new_think_tank`: the Big MT decision's alternative condition is never set.
+- FIXED: `courier_helped_himself`: the last of Legion/NCR/New Vegas to dismiss the Courier in `courier.4` now sets it; Courier Disruption (+5 unrest on the West Coast) lasts 10 years via `had_global_flag` (user decision).
+- FIXED: `the_new_think_tank`: the Destroy the Fence decision now uses the Big MT events' Think Tank test (TNK, or a Think Tank government other than FBZ) instead of the never-set flag.
 - ARCHIVED: `justice.1` "Enforcing Order" (orphan 2018 stub; nothing set `enforce_stability`) moved to `.Archive/events/`; its loc file to `.Archive/localisation/system/`. `primitive_reforms.1` loc now lives in `localisation/system/fallout_primitive_reforms_l_english.yml`.
-- `invite_to_trade_league`, `allow_tributary_state`: leftovers in copied vanilla files.
+- FIXED: `invite_to_trade_league`: the action's debug log was gated on its own name instead of `enable_diplomacy_logging`.
+- KNOWN: `allow_tributary_state`: tributaries stay switched off by design (user decision); commented in subject_types and listed in `known_issues.txt`.
 - No flag art for LPN and CPY.
 
 For a current, complete list, run the validator (`.Claude/Tools/PdxValidator/README.md`). As of
-2026-12-10, after the second fix pass, it reports 0 errors, 6 warnings.
+2026-12-10, after the second fix pass, it reports 0 errors, 2 warnings (flag art only).
 
 ## Missing localisation / graphics (player-visible)
 
@@ -58,9 +59,9 @@ For a current, complete list, run the validator (`.Claude/Tools/PdxValidator/REA
   - `fallout_nuclear_program.4` uses option key `…54.option.b`.
   - Also missing: `baja.1/.2`, `lopan.1` (its desc points at `lopan.12.desc`), `justice.1`, `primitive_reforms.1`, `wasteland_treasures.10/.11`, the descs of `legion_flavour.13–16`, `new_vegas.17`, and a few single option keys. (03 doc)
 - FIXED 2026-12-10 (repointed to FARMSTEAD / TERMINAL / USA_FLAG). Was: undefined event pictures: `GOODSPRINGS_RANCH`, `MIRROR_OF_DOOM` and `USA_FLAG_RUBBLE` (`_eventPicture`).
-- `age_locked.dds` and `age_unlockable.dds` are referenced in `interface/z_fallout_backgrounds.gfx` but don't exist.
-- `z_fallout_event_pictures.gfx` spells `allwaystransparent` (should be `alwaystransparent`).
-- Tags LPN (Lo Pan) and NWD (Nuka-World) have no name/adjective loc. CPY and LPN have no flag.
+- FIXED (sprites commented out): `age_locked.dds` and `age_unlockable.dds` are referenced in `interface/z_fallout_backgrounds.gfx` but don't exist.
+- FIXED: `z_fallout_event_pictures.gfx` spelled `allwaystransparent` (should be `alwaystransparent`).
+- FIXED: LPN and NWD name/adjective loc (English). Still open: CPY and LPN have no flag art.
 - The 146 subfolder loc files (events/decisions/systems/map) are English-only. French/German/Spanish players see raw keys. `localisation/_generate_language_localisation.py` could generate the copies.
 - The mission template icon `mission_titan_spirits` is undefined (the template is commented out anyway).
 

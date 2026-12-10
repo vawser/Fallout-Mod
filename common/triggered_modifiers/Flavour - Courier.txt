@@ -6,6 +6,8 @@ courier_disruption = {
 	}
 	trigger = {
         has_global_flag = courier_helped_himself
+        # Lasts 10 years from when the Courier kept the chip (courier.4)
+        NOT = { had_global_flag = { flag = courier_helped_himself days = 3650 } }
         capital_scope = {
             superregion = west_coast_superregion
         }

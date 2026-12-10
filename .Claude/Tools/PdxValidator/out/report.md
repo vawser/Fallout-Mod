@@ -1,29 +1,25 @@
 # PdxValidator report
 
-Generated 2026-12-10 18:01 — mod `C:\Users\benja\Documents\Paradox Interactive\Europa Universalis IV\mod\fallout_wild_wasteland`
+Generated 2026-12-10 19:03 — mod `C:\Users\benja\Documents\Paradox Interactive\Europa Universalis IV\mod\fallout_wild_wasteland`
 
 ```
 check             errors   warns   infos
 encoding               0       0       1
-flag                   0       4      10
+flag                   0       0      11
 gfx-texture            0       0      73
 modifier               0       0      14
 scripted-param         0       0     105
 tags                   0       2      40
-TOTAL                  0       6     243
+TOTAL                  0       2     244
 ```
 
 ## encoding (1)
 
 - **INFO** `gfx/fonts/kerning.txt:1` — Script file has a UTF-8 BOM; EU4 scripts are normally ANSI (Windows-1252). Usually harmless, but non-ASCII text may display wrongly
 
-## flag (14)
+## flag (11)
 
-- **WARN** `common/diplomatic_actions/00_diplomatic_actions.txt:1381` — global flag 'invite_to_trade_league' is checked but never set anywhere in the mod
-- **WARN** `common/subject_types/00_subject_types.txt:695` — country flag 'allow_tributary_state' is checked but never set anywhere in the mod
-- **WARN** `common/triggered_modifiers/Flavour - Courier.txt:5` — global flag 'courier_helped_himself' is checked but never set anywhere in the mod (checked 2×)
-- **WARN** `decisions/Flavour - Big MT.txt:8` — country flag 'the_new_think_tank' is checked but never set anywhere in the mod
-- **INFO** `common/diplomatic_actions/00_diplomatic_actions.txt:91` — global flag 'enable_diplomacy_logging' is a debug switch, set from the console (set_global_flag) (checked 68×)
+- **INFO** `common/diplomatic_actions/00_diplomatic_actions.txt:91` — global flag 'enable_diplomacy_logging' is a debug switch, set from the console (set_global_flag) (checked 69×)
 - **INFO** `common/estate_crown_land/00_interactions.txt:17` — global flag 'enable_estate_interaction_logging' is a debug switch, set from the console (set_global_flag) (checked 12×)
 - **INFO** `common/on_actions/00_on_actions.txt:1609` — country flag 'refund_partial_corruption_on_banner_recruited_flag' is never set by the mod; it is a vanilla flag (leftover from a copied vanilla file), so the check is always false
 - **INFO** `common/rebel_types/Religion - Animism.txt:63` — country flag 'religious_turmoil' is never set by the mod; it is a vanilla flag (leftover from a copied vanilla file), so the check is always false (checked 23×)
@@ -32,6 +28,7 @@ TOTAL                  0       6     243
 - **INFO** `common/scripted_effects/Effect - Doctrines.txt:76` — country flag 'siege_type_4' is checked but never set anywhere in the mod (checked 4×); did you mean 'siege_type_1'? [known: Coup de Grace doctrine intentionally disabled]
 - **INFO** `common/scripted_functions/00_scripted_functions.txt:77` — country flag 'permanently_left_hre_flag' is never set by the mod; it is a vanilla flag (leftover from a copied vanilla file), so the check is always false (checked 2×)
 - **INFO** `common/scripted_functions/00_scripted_functions.txt:215` — country flag 'no_colonial_nations' is never set by the mod; it is a vanilla flag (leftover from a copied vanilla file), so the check is always false
+- **INFO** `common/subject_types/00_subject_types.txt:697` — country flag 'allow_tributary_state' is checked but never set anywhere in the mod [known: tributaries switched off by design]
 - **INFO** `events/Flavour - Baja.txt:14` — global flag 'enable_event_logging' is a debug switch, set from the console (set_global_flag) (checked 293×)
 
 ## gfx-texture (73)

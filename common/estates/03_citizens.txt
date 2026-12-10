@@ -20,6 +20,7 @@ estate_citizens = {
     
 	# ----- Conditions -----
 	trigger = {
+        # Think Tank and swarm (DTC, ROD) governments have no estates by design
         NOT = { has_reform = think_tank_reform }
         NOT = { has_reform = tribe_reform }
         NOT = { has_reform = commune_reform }

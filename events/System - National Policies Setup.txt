@@ -23,60 +23,26 @@ country_event = {
 	option = {
 		name = law_setup.1.option.a
 
-        # Fallback
+        # Defaults for policies the country's history didn't choose
+        # (set_<x>_allowed/forbidden set policy_<x>_set; see Effect - National Policy.txt)
         if = {
-            limit = {
-                NOT = {
-                    OR = {
-                        has_slavery_allowed = yes
-                        has_slavery_forbidden = yes
-                    }
-                }
-            }
+            limit = { NOT = { has_country_flag = policy_slavery_set } }
             set_slavery_forbidden = yes
         }
         if = {
-            limit = {
-                NOT = {
-                    OR = {
-                        has_gambling_allowed = yes
-                        has_gambling_forbidden = yes
-                    }
-                }
-            }
+            limit = { NOT = { has_country_flag = policy_gambling_set } }
             set_gambling_allowed = yes
         }
         if = {
-            limit = {
-                NOT = {
-                    OR = {
-                        has_prostitution_allowed = yes
-                        has_prostitution_forbidden = yes
-                    }
-                }
-            }
+            limit = { NOT = { has_country_flag = policy_prostitution_set } }
             set_prostitution_forbidden = yes
         }
         if = {
-            limit = {
-                NOT = {
-                    OR = {
-                        has_narcotics_allowed = yes
-                        has_narcotics_forbidden = yes
-                    }
-                }
-            }
+            limit = { NOT = { has_country_flag = policy_narcotics_set } }
             set_narcotics_forbidden = yes
         }
         if = {
-            limit = {
-                NOT = {
-                    OR = {
-                        has_scavenging_allowed = yes
-                        has_scavenging_forbidden = yes
-                    }
-                }
-            }
+            limit = { NOT = { has_country_flag = policy_scavenging_set } }
             set_scavenging_allowed = yes
         }
 	}

@@ -1,3 +1,9 @@
 cannot_join_ncr = {
-    NOT = { culture_group = wastelander_group }
+    # Wastelander and NCR-heartland cultures may join the NCR faction
+    NOT = {
+        OR = {
+            culture_group = wastelander_group
+            culture_group = ncr_group
+        }
+    }
 }

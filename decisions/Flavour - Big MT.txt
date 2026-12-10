@@ -5,7 +5,12 @@ country_decisions = {
             OR = {
 				capital_scope = { area = big_mt_area }
 				capital_scope = { region = big_mt_region }
-				has_country_flag = the_new_think_tank
+				# The Think Tank keeps access if its capital leaves Big MT (same test as the Big MT events)
+				tag = TNK
+				AND = {
+				    has_reform = think_tank_reform
+				    NOT = { tag = FBZ }
+				}
 			}
             has_discovered = 1390 # South Collapsed Tunnel
             has_discovered = 568 # East Collapsed Tunnel

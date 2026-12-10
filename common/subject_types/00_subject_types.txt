@@ -692,6 +692,8 @@ tributary_state = {
 	# Triggers:
 	is_potential_overlord = {
 		has_dlc = "Mandate of Heaven"
+		# Tributaries are switched off by design: nothing sets this flag. An event or reform
+		# can set it to grant a country the ability (see known_issues.txt in PdxValidator).
 		has_country_flag = allow_tributary_state
 		NOT = { 
 			is_subject_of_type = tributary_state

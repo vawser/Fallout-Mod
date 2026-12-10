@@ -5,3 +5,7 @@
 # Coup de Grace siege doctrine: effect is scripted but its menu options are
 # commented out in events/System - Doctrine.txt (kept disabled by design, 2026-12-10).
 flag | 'siege_type_4' | Coup de Grace doctrine intentionally disabled
+
+# Tributary states: is_potential_overlord requires this flag and nothing sets it,
+# deliberately switching tributaries off (user decision, 2026-12-10).
+flag | 'allow_tributary_state' | tributaries switched off by design

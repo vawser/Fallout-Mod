@@ -1,6 +1,10 @@
 # Brainstorm: Mission Trees
 
-Status: ideas only, nothing implemented. Build conventions are in `03_mod_events_decisions_missions.md` §1.3.
+Status: ideas only, nothing implemented.
+
+**Goal: every nation gets its own unique mission tree eventually** (357 registered tags). Generic
+becomes a fallback only. Work starts with NCR and Caesar's Legion, designed together:
+see [Design - Mission Trees - NCR and Legion.md](Design - Mission Trees - NCR and Legion.md). Build conventions are in `03_mod_events_decisions_missions.md` §1.3.
 Missions are `missions/Missions - <Tag>[ - <Branch>].txt`, events `events/Mission - <Tag>.txt` with
 namespace `fallout_mission_<tag>`.
 
@@ -14,8 +18,7 @@ namespace `fallout_mission_<tag>`.
 | Caesar's Legion | 5-column skeleton, **fully commented out** (targets Palo Verde, Bloomfield, Goffs, Arizona, New Vegas, El Medio, Caborca) |
 | Everyone else (~350 tags) | Generic tree only |
 
-The quickest wins are finishing the NCR and Legion drafts and replacing the generic tree with one that
-uses the mod's own systems.
+NCR and Legion are being redesigned together from scratch (the drafts are reference only).
 
 ---
 
@@ -50,7 +53,9 @@ Military Base** (FEV), **Sierra Madre**.
 
 ## 2. Faction trees
 
-### 2.1 New California Republic (NCR) — finish the draft
+> 2.1 and 2.2 are early notes. The current NCR and Legion design is in the Design doc linked above.
+
+### 2.1 New California Republic (NCR)
 Five columns, one each for the Republic, the frontier, the economy, the military and diplomacy.
 
 - **Republic**: *Shady Sands Charter* → *Hold Elections* (uses the Election system) → *Democracy in
@@ -66,7 +71,7 @@ Five columns, one each for the Republic, the frontier, the economy, the military
 - **Diplomacy**: *Grow the Faction* (NCR Faction bloc, §2.10) → *Annex Vault City* / *Annex New Reno* →
   *Brotherhood War* (Lost Hills is the target; the reward is captured schematics).
 
-### 2.2 Caesar's Legion (CAE) — finish the draft
+### 2.2 Caesar's Legion (CAE)
 - **Conquest of the 86 Tribes**: a chain of absorb missions using the tribal tags already on the map
   (Blackfoot, Twisted Hairs, Kaibabs, Sorrows…). The reward is `pop_legion` replacing `pop_tribal`
   (cultural erasure as a mechanic).
@@ -148,46 +153,102 @@ A shared regional tree, with tag-specific capstones:
 
 ---
 
-## 3. Archetype trees for the long tail
+## 3. Scaling to a unique tree for every nation
 
-Roughly 350 tags currently only see the generic tree. Two or three archetype trees, picked through
-`potential` on technology group or government, would cover most of the map at once.
+357 tags is too many to write one at a time with no structure. The plan is to make each tree unique
+in its content but cheap to build, by sharing infrastructure and building in **regional packs**.
 
-### 3.1 Tribal tree (tech group tribal; government using Primitive Reforms)
-- *Totem Ancestors* (Cults: pick a cult) → *Pass Primitive Reform 1–3* → *Sacred Ground*.
-- *Raid the Settlers*: raiding and loot; reward is a pop tribal upgrade.
-- *Forge a Confederation*: absorb N tribal neighbours → a regional formable.
-- *Meet the Outside World*: a choice to embrace technology (switch tech group) or reject it (a stacking
-  tribal bonus).
+### 3.0 Depth rule (all trees)
+A tree is at most **6–8 tiers** deep (`position` 1–8). At the last tier it either **ends**, or its
+final mission **swaps to a new tree** (`swap_non_generic_missions`, as Enclave does) tied to a major,
+thematically fitting change for the nation: a war decided, a government change, a formable, a
+succession. Long national stories are a chain of trees, not one deep tree. The "Size" column below
+counts all missions in a tree, not depth.
 
-### 3.2 Raider tree (Fiends, Powder Gangers, Vipers, Jackals…)
-- *Chem Supply* (narcotics allowed) → *Raid Caravans* (hostile caravan interactions) → *Slave
-  Pens*.
-- *Gang War*: beat a neighbouring raider tag → *Raider Kingdom* (a reform that turns you into a
-  settled state, which leads into the Settlement tree).
+### 3.1 Tree sizes (classes)
 
-### 3.3 Settlement / wasteland town tree (the new default, replacing Generic)
-- **Survival**: *Clean Water* → *Food Security* → *Walls* → *Town Charter*.
-- **Commerce**: *First Caravan* → *Trade Post* → *Caravan Company*.
-- **Salvage**: *First Expedition* → *Pre-War Ruins* → *Find a Vault* (Vault Discoveries events).
-- **Defence**: *Hire Mercenaries* → *Adopt a Doctrine* → *Power Armour Squad* (schematic).
-- **Destiny**: join a great power (NCR Faction, Legion tribute, BoS protectorate) or form a regional
-  tag (System - Regional Tags).
+| Class | Who | Size | Unique content |
+|---|---|---|---|
+| **1. Great power** | NCR, CAE, ENC, BOS, NVG, SHI, New Reno, Vault City, GRK, BEC… (~15) | 5 columns, 25–35 missions, a chain of trees | All of it |
+| **2. Regional power** | Chapter, big town or big tribe (~60) | 4–5 columns, 15–20 missions | 3+ columns unique, can reuse 1–2 regional columns |
+| **3. Minor** | Small towns, gangs, small tribes (~280) | 3 columns, 8–12 missions | At least 1 column fully unique; the rest is a regional column tuned to the tag |
+
+A "regional column" is written once per pack (e.g. *The Mojave Towns*, *Arizona Tribes*) and has
+`potential` for several tags. It mentions real neighbours, so it still reads as unique, while the
+fully unique column carries the tag's own story.
+
+### 3.2 Regional packs
+A pack is a set of neighbouring tags whose trees reference each other (like NCR and Legion). Build a
+pack together so its cross-links are designed once. Initial pack list (to be confirmed with a coverage
+report, see 3.4):
+
+1. **Mojave War**: NCR, CAE. *(first, in progress)*
+2. **Mojave**: NVG, GRK, BOO, MCT, JAC, PRI, GDS, NOV, POW, FIE, DRG, SLN, Westside, The Kings.
+3. **Arizona and the Legion's tribes**: BKF, TWH, FRE, HAN, KAI, RID, SUN, and the other tribes
+   the Legion conquers. They get a "resist or submit" column tied to the Legion tree.
+4. **Zion**: SOR, DED, WLS.
+5. **Core California**: SHA, FOA, Boneyard, Junktown, Hub, Necropolis, BOS (Lost Hills), and the
+   NCR states. They get "join the Republic or stay independent".
+6. **Northern California**: DEN, VAU, Modoc, Klamath, Arroyo, New Reno, Redding, Gecko, Broken Hills.
+7. **San Francisco**: SHI, HUB, LPN, YAK, VBO, Chinese Remnant.
+8. **Capital Wasteland**: BEC, MEG, RIV, LLL, PAF, V11, BIG, FAM, BRO, CRM, Enclave links.
+9. **Enclave rework**: already has trees; refit to the shared library and cross-links.
+10. **Midwest, Texas, Pacific Northwest, Utah/Colorado** and the remaining regions.
+
+### 3.3 Shared infrastructure (build once, during the NCR/Legion work)
+- **Mission library**: extend the existing `common/scripted_triggers/Triggers - Missions.txt`
+  (already has `has_<type>_missions`, `is_west_coast` etc., `not_in_mission_cooldown`) and
+  `common/scripted_effects/Effect - Missions.txt` (`execute_event_in_N_years`,
+  `trigger_mission_cooldown`) with parameterised helpers (e.g. "own all of
+  area X or have a subject own it", "grant schematic X", "upgrade pops in region X", "claim area X",
+  "fire reaction event in tag Y"). Missions become short calls to these helpers.
+- **Cross-tree flags**: one naming convention so any tree can react to another:
+  - Global flag `mission_<TAG>_<mission_short>` when a mission that matters to others completes.
+  - Global flag `flashpoint_<name>_<TAG>` when a contested goal is won (e.g.
+    `flashpoint_hoover_dam_CAE`).
+  - Country flag `<TAG>_<event>` for local branch state.
+- **Act swaps**: Enclave already switches branch with a modifier in `potential` plus
+  `swap_non_generic_missions = yes` (`events/Mission - Enclave.txt:78`). Every tree that reaches its depth limit uses the same
+  pattern for "acts" (pre-war, war, outcome).
+- **Generic as fallback**: give the generic series `potential = { has_unique_mission_tree = no }`, a
+  scripted trigger that lists every tag with its own tree. Released and formed tags without a tree
+  still get something.
+- **Formables and tag switches**: `Effect - Country Switch.txt` already swaps missions. Regional tags
+  and formables need trees too: count them in the coverage report.
+- **Icons**: a small shared icon set per theme (war, trade, tech, tribe, vault) so new trees don't
+  wait on art.
+
+### 3.4 Tracking
+Build a C# tool in `.Claude/Tools/` that writes a **coverage report**: every registered tag with its
+capital region, tech group, government, start size, pack, class, and whether it has a tree. This gives
+the real pack lists and shows progress. It could also be added to PdxValidator as a check
+(missing tree, missing loc for a mission, a `required_missions` pointing at nothing).
+
+### 3.5 Archetype ideas (now building blocks, not end states)
+These no longer stand in for unique trees. They become regional columns or inspiration:
+
+- **Tribal**: *Totem Ancestors* (Cults), *Primitive Reforms 1–3*, *Raid the Settlers*, *Forge a
+  Confederation*, *Meet the Outside World* (embrace or reject technology).
+- **Raider**: *Chem Supply*, *Raid Caravans*, *Slave Pens*, *Gang War*, *Raider Kingdom*.
+- **Settlement**: *Clean Water*, *Food Security*, *Walls*, *Town Charter*, *First Caravan*,
+  *Find a Vault*, *Join a Great Power*.
 
 ---
 
 ## 4. Suggested order
 
-1. **NCR** and **Legion**: skeletons already exist and both use Hoover Dam, the first contested goal.
-2. **Settlement tree** to replace Generic, so every minor tag gets Fallout-flavoured goals.
-3. **Tribal** and **Raider** archetypes: very many tags covered for the work of two trees.
-4. **Brotherhood of Steel** (one core tree, several chapters).
-5. **New Vegas**, **New Reno**, **Shi**, then the smaller flavour trees.
+1. **Mojave War pack (NCR + CAE)**, building the shared library, flag convention and act swaps as
+   part of it.
+2. **Coverage report tool**, to fix the pack lists and classes.
+3. **Generic fallback** wired to `has_unique_mission_tree`.
+4. **Mojave pack**, then **Arizona tribes** and **Zion** (they react to NCR/Legion flags directly).
+5. **Core California** and **Northern California** (react to NCR).
+6. Remaining packs, Class 1 nations first in each.
 
 ## Open questions
 
-- Should the archetype trees **replace** Generic for matching tags, or sit **beside** it in the free
-  columns? (Enclave uses all 5 slots.)
 - Contested missions: hard lock (others lose the mission) or soft (others get a weaker version)?
 - Is there budget for new mission icons, or should trees reuse the existing `z_fallout_missions.gfx`
   icons?
+- Class 3 minimum: is "1 unique column + regional columns" unique enough, or should every tree be
+  fully unique?
