@@ -2435,3 +2435,18 @@ sailors_percentage = {
 reverse_sailors_percentage = {
 
 }
+
+# Added from vanilla 1.37.5 (2026-12-10): static modifiers the engine expects that the 1.36-era copy lacked
+may_dynastic_influence_modifier = {
+	legitimacy = 0.25
+	land_forcelimit = 3
+}
+soyurghal_base_modifiers = { #slightly weaker pronoia but without penalties
+	global_manpower = 5
+	global_manpower_modifier = 0.25
+	global_regiment_cost = -0.25
+}
+soyurghal_base_overlord_modifiers = {
+	land_forcelimit_modifier = 0.05
+	soyurghals_amount_check_influence = 1 #used for exporting, invisible by default
+}
