@@ -1,0 +1,283 @@
+check_if_non_state_advisor_effect	Effect - Advisors.txt	4		Sets flags to use when generating advisors, must be used in immediate = { } and be followed by erase_advisor_flags_effect in after = {}
+erase_advisor_flags_effect	Effect - Advisors.txt	16		
+internal_advisor_generation_effect	Effect - Advisors.txt	23	advisor_type,advisor_type_if_not_state,skill,discount	
+generate_advisor_of_type_and_semi_random_religion_effect	Effect - Advisors.txt	41	advisor_type,advisor_type_if_not_state,scaled_skill,skill,discount	
+generate_scaled_advisor_of_type_and_religion_effect	Effect - Advisors.txt	97	type,religion,discount	Use this one if you just want a scaled advisor
+generate_traitor_advisor_effect	Effect - Advisors.txt	134	skill_level	
+generate_exile_advisor_effect	Effect - Advisors.txt	519	advisor_type	
+kill_advisor_by_category_effect	Effect - Advisors.txt	562		Specify ADM/DIP/MIL = yes
+remove_advisor_adm_effect	Effect - Advisors.txt	627		
+remove_advisor_dip_effect	Effect - Advisors.txt	720		
+remove_advisor_mil_effect	Effect - Advisors.txt	813		
+pick_type_of_administrative_advisor	Effect - Advisors.txt	909		Administrative Advisors
+clear_random_administrative_advisor_generation_flags	Effect - Advisors.txt	929		
+generate_scaled_administrative_advisor_of_religion_effect	Effect - Advisors.txt	947	religion,discount	
+pick_type_of_diplomatic_advisor	Effect - Advisors.txt	1061		Diplomatic Advisors
+clear_random_diplomatic_advisor_generation_flags	Effect - Advisors.txt	1081		
+generate_scaled_diplomatic_advisor_of_religion_effect	Effect - Advisors.txt	1099	religion,discount	
+pick_type_of_military_advisor	Effect - Advisors.txt	1213		Military Advisors
+clear_random_military_advisor_generation_flags	Effect - Advisors.txt	1234		
+generate_scaled_military_advisor_of_religion_effect	Effect - Advisors.txt	1254	religion,discount	Needs you to have executed pick_type_of_military_advisor
+setup_bunker_province	Effect - Bunker System.txt	2		Effects
+setup_bunker_depth_levels	Effect - Bunker System.txt	26		
+downgrade_bunker_status	Effect - Bunker System.txt	127		Reduce depth irrespective of development - i.e. the cost to fix is the price of deving once
+update_bunker_status	Effect - Bunker System.txt	151		
+assess_bunker_status	Effect - Bunker System.txt	213		
+apply_caravan_modifier	Effect - Caravan.txt	1	MODIFIER	
+apply_regional_tag_cost	Effect - Country Switch.txt	2		Regional Tag
+apply_tag_switch_effect	Effect - Country Switch.txt	6		
+add_prewar_regional_tag_bonus	Effect - Country Switch.txt	11		
+add_postwar_regional_tag_bonus	Effect - Country Switch.txt	20		
+apply_cultural_propaganda_effect	Effect - Cultural Propaganda.txt	1		
+clear_siege_doctrine_flags	Effect - Doctrines.txt	4		Siege Doctrine
+siege_doctrine_effect	Effect - Doctrines.txt	14		
+clear_homeland_doctrine_flags	Effect - Doctrines.txt	345		Homeland Doctrine
+homeland_doctrine_effect	Effect - Doctrines.txt	352		
+clear_rebel_doctrine_flags	Effect - Doctrines.txt	445		Insurrection Doctrine
+rebel_doctrine_effect	Effect - Doctrines.txt	452		
+doctrine_on_war_won_effect	Effect - Doctrines.txt	937		ROOT = Winning Country, FROM = Losing Country
+reset_domain_selection	Effect - Domain System.txt	1		
+reset_domain_options	Effect - Domain System.txt	7		
+build_domain_selection_list	Effect - Domain System.txt	110	TAG	Called upon the target tag
+each_estate_effect	Effect - Estates.txt	6	effect,bureaucrats_effect,traders_effect,officers_effect,citizens_effect,tribals_effect	<estate>_effect: Will apply effect to specific estate present if defined
+on_religion_change_estate_privileges_effect	Effect - Estates.txt	65		Estate Privilege on_action effects
+on_annexed_estate_privileges_effect	Effect - Estates.txt	91		
+on_province_religion_converted_estate_privileges_effect	Effect - Estates.txt	106		
+on_province_owner_change_estate_privileges_effect	Effect - Estates.txt	157		
+on_trade_good_changed_estate_privileges_effect	Effect - Estates.txt	408		
+on_loan_repaid_estate_privileges_effect	Effect - Estates.txt	688		
+reapply_estate_privilege	Effect - Estates.txt	698	privilege	
+scaled_estate_bureaucrats_land_share_effect	Effect - Estates.txt	711		
+scaled_estate_traders_land_share_effect	Effect - Estates.txt	715		
+scaled_estate_officers_land_share_effect	Effect - Estates.txt	719		
+scaled_estate_citizens_land_share_effect	Effect - Estates.txt	723		
+scaled_estate_tribals_land_share_effect	Effect - Estates.txt	727		
+scaled_estate_land_share_add_effect	Effect - Estates.txt	733	estate	example of usage: scaled_estate_land_share_add_effect = { estate = estate_officers }
+scaled_estate_land_share_reduce_effect	Effect - Estates.txt	756	estate	example of usage: scaled_estate_land_share_reduce_effect = { estate = estate_officers }
+seize_land_from_estate	Effect - Estates.txt	778	ESTATE	
+seize_land_effect	Effect - Estates.txt	791		
+spawn_rebels_from_unhappy_estate	Effect - Estates.txt	801	ESTATE,REBEL,SIZE	
+pick_random_estate_if_present	Effect - Estates.txt	834	flag,estate_action	
+give_estate_land_share_small	Effect - Estates.txt	891	estate	Will give the estate 1% land
+give_estate_land_share_medium	Effect - Estates.txt	900	estate	Will give the estate 2% land
+give_estate_land_share_large	Effect - Estates.txt	909	estate	Will give the estate 3% land
+give_estate_land_share_massive	Effect - Estates.txt	918	estate	Will give the estate 5% land
+give_estate_land_share_gigantic	Effect - Estates.txt	927	estate	Will give the estate 10% land
+give_estate_land_share_init	Effect - Estates.txt	934	estate	
+take_estate_land_share_small	Effect - Estates.txt	943	estate	Will take the 1% land from estate
+take_estate_land_share_medium	Effect - Estates.txt	952	estate	Will take away 2% land from estate
+take_estate_land_share_large	Effect - Estates.txt	961	estate	Will take the 3% land from estate
+take_estate_land_share_massive	Effect - Estates.txt	970	estate	Will take the 5% land from estate
+take_estate_land_share_gigantic	Effect - Estates.txt	979	estate	Will take the 10% land from estate
+apply_estate_monopoly_modifier	Effect - Estates.txt	988	privilege	privilege = name of privilege
+remove_estate_monopoly_modifier	Effect - Estates.txt	998	privilege	
+spawn_rebels_seize_land_switch	Effect - Estates.txt	1002		
+sell_titles_amount_small	Effect - Estates.txt	1109	ESTATE	
+sell_titles_amount_medium	Effect - Estates.txt	1121	ESTATE	
+sell_titles_amount_large	Effect - Estates.txt	1133	ESTATE	
+sell_titles_amount_huge	Effect - Estates.txt	1145	ESTATE	
+execute_estate_leader	Effect - Estates.txt	1158	ESTATE	
+add_stability_or_adm_power	Effect - Gameplay.txt	5		Country Scope
+spawn_pretender_rebels	Effect - Gameplay.txt	20	SIZE,UNREST,TAG	
+increase_legitimacy_small_effect	Effect - Gameplay.txt	32		Country Scope
+increase_legitimacy_medium_effect	Effect - Gameplay.txt	38		
+reduce_legitimacy_small_effect	Effect - Gameplay.txt	44		
+reduce_legitimacy_medium_effect	Effect - Gameplay.txt	50		
+increase_religious_currency_effect	Effect - Gameplay.txt	59		Country Scope
+reduce_religious_currency_effect	Effect - Gameplay.txt	67		
+add_mutual_opinion_modifier_effect	Effect - General.txt	1	scope_country,opinion_modifier	
+add_or_extend_province_modifier_effect	Effect - General.txt	12	MODIFIER,DURATION	
+grant_immortality	Effect - General.txt	24		
+damage_legitimacy_rebels	Effect - General.txt	31		
+choose_random_development_bonus_effect	Effect - General.txt	48		province scope, chooses which random monarch point bonus to give for agendas
+apply_random_development_bonus_bonus_effect	Effect - General.txt	56		
+clear_random_development_bonus_flags_effect	Effect - General.txt	66		
+add_scaled_estate_advisor	Effect - Generic Effects.txt	46	ESTATE,COST,ADVISOR,HIGH,MED	add_scaled_war_exhaustion = { ESTATE = X }
+add_scaled_estate_advisor_internal	Effect - Generic Effects.txt	123	ESTATE,HIGH,ADVISOR,COST,MED	
+add_scaled_adm_power	Effect - Generic Effects.txt	211	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_dip_power	Effect - Generic Effects.txt	264	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_mil_power	Effect - Generic Effects.txt	317	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_yearly_gold	Effect - Generic Effects.txt	370	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_yearly_manpower	Effect - Generic Effects.txt	423	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_yearly_sailors	Effect - Generic Effects.txt	476	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_army_tradition	Effect - Generic Effects.txt	529	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_navy_tradition	Effect - Generic Effects.txt	582	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_army_professionalism	Effect - Generic Effects.txt	635	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_absolutism	Effect - Generic Effects.txt	688	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_legitimacy_value	Effect - Generic Effects.txt	741	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_mil_soc	Effect - Generic Effects.txt	810	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_tribal_allegiance	Effect - Generic Effects.txt	863	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_general	Effect - Generic Effects.txt	916	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_admiral	Effect - Generic Effects.txt	977	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_conquistador	Effect - Generic Effects.txt	1038	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_explorer	Effect - Generic Effects.txt	1091	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_rr_authority	Effect - Generic Effects.txt	1144	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_rr_doom	Effect - Generic Effects.txt	1197	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_fervor	Effect - Generic Effects.txt	1250	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_karma	Effect - Generic Effects.txt	1303	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_church_power	Effect - Generic Effects.txt	1356	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_papal_influence	Effect - Generic Effects.txt	1409	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_patriarch_authority	Effect - Generic Effects.txt	1462	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_harmony	Effect - Generic Effects.txt	1515	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_piety	Effect - Generic Effects.txt	1568	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_prestige	Effect - Generic Effects.txt	1621	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_mercantilism	Effect - Generic Effects.txt	1674	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_splendor	Effect - Generic Effects.txt	1727	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_corruption	Effect - Generic Effects.txt	1780	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_inflation	Effect - Generic Effects.txt	1833	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_war_exhaustion	Effect - Generic Effects.txt	1886	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_reform_progress	Effect - Generic Effects.txt	1939	ESTATE,LOW,MED,HIGH,MAX	
+add_scaled_innovativeness	Effect - Generic Effects.txt	1992	ESTATE,LOW,MED,HIGH,MAX	
+randomise_goods_price	Effect - Goods Price.txt	1		
+change_government_effect	Effect - Government.txt	9	TYPE,REFORM,LEGACY	}
+ideagroups_on_battle_lost_country_effect	Effect - Ideagroups.txt	5		ROOT = Losing Country, FROM = Winning Country
+execute_event_immediate	Effect - Missions.txt	1	EVENT	
+execute_event_in_5_years	Effect - Missions.txt	10	EVENT	
+execute_event_in_10_years	Effect - Missions.txt	19	EVENT	
+execute_event_in_15_years	Effect - Missions.txt	28	EVENT	
+execute_event_in_20_years	Effect - Missions.txt	37	EVENT	
+execute_event_in_25_years	Effect - Missions.txt	46	EVENT	
+trigger_mission_cooldown	Effect - Missions.txt	55		
+reset_teleport_options	Effect - Molecular Relocation.txt	1		
+reset_teleport_selection	Effect - Molecular Relocation.txt	103		
+build_start_portal_list	Effect - Molecular Relocation.txt	113		Start Location
+build_hostile_end_portal_list	Effect - Molecular Relocation.txt	2777	TAG	Called upon the hostile tag
+set_head_of_faction	Effect - NCR Faction.txt	4	faction	Factions
+set_member_of_faction	Effect - NCR Faction.txt	24	faction	
+destroy_faction	Effect - NCR Faction.txt	31	faction	
+update_faction_modifier	Effect - NCR Faction.txt	40	FACTION_MODIFIER_FLAG,FACTION,MODIFIER	This is for all members
+show_faction_modifier_leader	Effect - NCR Faction.txt	100	FACTION_MODIFIER_FLAG,MODIFIER	This is for the leader - this is seen by the player
+build_faction_roster	Effect - NCR Faction.txt	159	FACTION	Roster
+set_slavery_allowed	Effect - National Policy.txt	4		Slavery
+set_slavery_forbidden	Effect - National Policy.txt	8		
+set_gambling_allowed	Effect - National Policy.txt	16		Gambling
+set_gambling_forbidden	Effect - National Policy.txt	20		
+set_prostitution_allowed	Effect - National Policy.txt	28		Prostitution
+set_prostitution_forbidden	Effect - National Policy.txt	32		
+set_narcotics_allowed	Effect - National Policy.txt	40		Narcotics
+set_narcotics_forbidden	Effect - National Policy.txt	44		
+set_scavenging_allowed	Effect - National Policy.txt	52		Scavenging
+set_scavenging_forbidden	Effect - National Policy.txt	56		
+apply_nuclear_strike_effect	Effect - Nuclear Strike.txt	1		
+set_wastelander_administration	Effect - Pops.txt	29		Administration
+set_raider_administration	Effect - Pops.txt	52		
+set_tribal_administration	Effect - Pops.txt	57		
+set_robot_administration	Effect - Pops.txt	62		
+set_super_mutant_administration	Effect - Pops.txt	67		
+set_ghoul_administration	Effect - Pops.txt	72		
+set_swampfolk_administration	Effect - Pops.txt	77		
+set_synth_administration	Effect - Pops.txt	82		
+set_rodent_administration	Effect - Pops.txt	87		
+set_beastlord_administration	Effect - Pops.txt	92		
+set_alien_administration	Effect - Pops.txt	97		
+set_deathclaw_administration	Effect - Pops.txt	102		
+set_fungal_administration	Effect - Pops.txt	107		
+set_dwarf_administration	Effect - Pops.txt	112		
+set_legion_administration	Effect - Pops.txt	117		
+set_bos_administration	Effect - Pops.txt	122		
+set_coa_administration	Effect - Pops.txt	127		
+set_vault_administration	Effect - Pops.txt	132		
+set_institute_administration	Effect - Pops.txt	137		
+set_enclave_administration	Effect - Pops.txt	142		
+set_shi_administration	Effect - Pops.txt	147		
+add_high_pop_wastelander	Effect - Pops.txt	157		wastelander
+add_med_pop_wastelander	Effect - Pops.txt	167		
+add_low_pop_wastelander	Effect - Pops.txt	177		
+add_high_pop_raider	Effect - Pops.txt	188		Raider
+add_med_pop_raider	Effect - Pops.txt	198		
+add_low_pop_raider	Effect - Pops.txt	208		
+add_high_pop_tribal	Effect - Pops.txt	219		Tribal
+add_med_pop_tribal	Effect - Pops.txt	229		
+add_low_pop_tribal	Effect - Pops.txt	239		
+add_high_pop_robot	Effect - Pops.txt	250		Robot
+add_med_pop_robot	Effect - Pops.txt	260		
+add_low_pop_robot	Effect - Pops.txt	270		
+add_high_pop_super_mutant	Effect - Pops.txt	281		Super Mutant
+add_med_pop_super_mutant	Effect - Pops.txt	291		
+add_low_pop_super_mutant	Effect - Pops.txt	301		
+add_high_pop_ghoul	Effect - Pops.txt	312		Ghoul
+add_med_pop_ghoul	Effect - Pops.txt	322		
+add_low_pop_ghoul	Effect - Pops.txt	332		
+add_high_pop_swampfolk	Effect - Pops.txt	343		Swampfolk
+add_med_pop_swampfolk	Effect - Pops.txt	353		
+add_low_pop_swampfolk	Effect - Pops.txt	363		
+add_high_pop_synth	Effect - Pops.txt	374		Synth
+add_med_pop_synth	Effect - Pops.txt	384		
+add_low_pop_synth	Effect - Pops.txt	394		
+add_high_pop_rodent	Effect - Pops.txt	405		Rodent
+add_med_pop_rodent	Effect - Pops.txt	415		
+add_low_pop_rodent	Effect - Pops.txt	425		
+add_high_pop_beastlord	Effect - Pops.txt	436		Beastlord
+add_med_pop_beastlord	Effect - Pops.txt	446		
+add_low_pop_beastlord	Effect - Pops.txt	456		
+add_high_pop_alien	Effect - Pops.txt	467		Alien
+add_med_pop_alien	Effect - Pops.txt	477		
+add_low_pop_alien	Effect - Pops.txt	487		
+add_high_pop_deathclaw	Effect - Pops.txt	498		Deathclaw
+add_med_pop_deathclaw	Effect - Pops.txt	508		
+add_low_pop_deathclaw	Effect - Pops.txt	518		
+add_high_pop_fungal	Effect - Pops.txt	529		Fungal
+add_med_pop_fungal	Effect - Pops.txt	539		
+add_low_pop_fungal	Effect - Pops.txt	549		
+add_high_pop_dwarf	Effect - Pops.txt	560		Dwarf
+add_med_pop_dwarf	Effect - Pops.txt	570		
+add_low_pop_dwarf	Effect - Pops.txt	580		
+add_high_pop_legion	Effect - Pops.txt	591		Legion
+add_med_pop_legion	Effect - Pops.txt	601		
+add_low_pop_legion	Effect - Pops.txt	611		
+add_high_pop_bos	Effect - Pops.txt	622		BOS
+add_med_pop_bos	Effect - Pops.txt	632		
+add_low_pop_bos	Effect - Pops.txt	642		
+add_high_pop_coa	Effect - Pops.txt	653		Children of Atom
+add_med_pop_coa	Effect - Pops.txt	663		
+add_low_pop_coa	Effect - Pops.txt	673		
+add_high_pop_vault_dweller	Effect - Pops.txt	684		Vault Dweller
+add_med_pop_vault_dweller	Effect - Pops.txt	694		
+add_low_pop_vault_dweller	Effect - Pops.txt	704		
+add_high_pop_institute	Effect - Pops.txt	715		Institute
+add_med_pop_institute	Effect - Pops.txt	725		
+add_low_pop_institute	Effect - Pops.txt	735		
+add_high_pop_enclave	Effect - Pops.txt	746		Enclave
+add_med_pop_enclave	Effect - Pops.txt	756		
+add_low_pop_enclave	Effect - Pops.txt	766		
+add_high_pop_shi	Effect - Pops.txt	777		Shi
+add_med_pop_shi	Effect - Pops.txt	787		
+add_low_pop_shi	Effect - Pops.txt	797		
+upgrade_pop	Effect - Pops.txt	808	TYPE	
+downgrade_pop	Effect - Pops.txt	842	TYPE	
+downgrade_all_pop	Effect - Pops.txt	871		
+add_base_pops	Effect - Pops.txt	899	TYPE	Setups
+add_pops_to_terrain	Effect - Pops.txt	926	TERRAIN,TYPE	
+update_random_seed	Effect - Random.txt	1		
+apply_religious_propaganda_effect	Effect - Religious Propaganda.txt	1		
+set_scavenging_variables	Effect - Scavenging.txt	4		Core
+start_scavenging_expedition	Effect - Scavenging.txt	17		Scavenging System
+advance_expedition_progress	Effect - Scavenging.txt	57		
+advance_expedition_progress_massively	Effect - Scavenging.txt	81		
+reduce_expedition_progress	Effect - Scavenging.txt	105		
+reset_expedition	Effect - Scavenging.txt	130		
+end_scavenging_expedition	Effect - Scavenging.txt	141		
+unlock_schematic	Effect - Schematics.txt	74	schematic	Schematic Core
+remove_schematic	Effect - Schematics.txt	83	schematic	
+steal_schematic	Effect - Schematics.txt	90	schematic	
+transfer_schematics	Effect - Schematics.txt	103		
+transfer_schematic	Effect - Schematics.txt	159	schematic	
+save_schematic_location	Effect - Schematics.txt	176	schematic	
+reset_heist__raider	Effect - Schematics.txt	195		
+reset_heist__target	Effect - Schematics.txt	203		
+schematic_focus_cost	Effect - Schematics.txt	214		Scavenging
+clear_schematic_focus	Effect - Schematics.txt	239		
+reward_schematic	Effect - Schematics.txt	296		
+for	Effect - Scripting.txt	2	amount,effect	Credits for this script goes to Stiopa
+set_default_variables	Effect - Setup.txt	1		
+spawn_elite_infantry	Effect - Special Units.txt	1	ESTATE	
+spawn_elite_cavalry	Effect - Special Units.txt	139	ESTATE	
+spawn_infantry	Effect - Special Units.txt	277	ESTATE	
+spawn_cavalry	Effect - Special Units.txt	415	ESTATE	
+clear_specialization_modifiers_effect	Effect - Specialization.txt	1		
+conduct_subject_investment	Effect - Subject Management.txt	1	TYPE	
+subject_investment_lack_gold	Effect - Subject Management.txt	164	TYPE	
+subject_investment_lack_power	Effect - Subject Management.txt	267	TYPE	
+subject_investment_lack_all	Effect - Subject Management.txt	410	TYPE	
+teleport_unit_with_any_amount	Effect - Teleport.txt	1		
+teleport_units_with_type_and_amount_effect	Effect - Teleport.txt	3008	amount	

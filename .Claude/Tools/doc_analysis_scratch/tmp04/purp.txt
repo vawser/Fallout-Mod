@@ -1,0 +1,240 @@
+check_if_non_state_advisor_effect|Sets flags used when generating advisors (use in immediate)
+erase_advisor_flags_effect|Clears advisor-generation flags
+internal_advisor_generation_effect|trigger_switch on flags -> define_advisor (internal helper)
+generate_advisor_of_type_and_semi_random_religion_effect|Advisor of type, religion semi-random (vanilla port)
+generate_scaled_advisor_of_type_and_religion_effect|define_advisor with skill scaled by monthly income
+generate_traitor_advisor_effect|Vanilla-port traitor advisor
+generate_exile_advisor_effect|Vanilla-port exile advisor
+kill_advisor_by_category_effect|Remove advisor of ADM/DIP/MIL = yes
+remove_advisor_adm_effect|Remove ADM advisor
+remove_advisor_dip_effect|Remove DIP advisor
+remove_advisor_mil_effect|Remove MIL advisor
+pick_type_of_administrative_advisor|random_list sets generate_fm_<type> country flag (ADM)
+clear_random_administrative_advisor_generation_flags|Clears generate_fm_* ADM flags
+generate_scaled_administrative_advisor_of_religion_effect|Spawn scaled ADM advisor of picked type
+pick_type_of_diplomatic_advisor|random_list sets generate_fm_<type> flag (DIP)
+clear_random_diplomatic_advisor_generation_flags|Clears generate_fm_* DIP flags
+generate_scaled_diplomatic_advisor_of_religion_effect|Spawn scaled DIP advisor of picked type
+pick_type_of_military_advisor|random_list sets generate_fm_<type> flag (MIL)
+clear_random_military_advisor_generation_flags|Clears generate_fm_* MIL flags
+generate_scaled_military_advisor_of_religion_effect|Spawn scaled MIL advisor (needs pick_type_of_military_advisor first)
+setup_bunker_province|Province: add badly_managed_bunker + bunker_depth_level_0..10 province-triggered modifiers (BoS/Enclave owners)
+setup_bunker_depth_levels|Province: set province_bunker_level 1..10 from development (5 dev per level)
+downgrade_bunker_status|Province: province_bunker_level -1
+update_bunker_status|Province: raise level when dev crosses next 5-dev threshold
+assess_bunker_status|Province: lower level when dev falls below threshold
+apply_caravan_modifier|Adds caravan_cooldown (1800d) and steps $MODIFIER$_1..5 up one tier
+apply_regional_tag_cost|add_years_of_income = -1
+apply_tag_switch_effect|swap_free_idea_group + swap_non_generic_missions
+add_prewar_regional_tag_bonus|old_world_legacy modifier + 25 prestige
+add_postwar_regional_tag_bonus|wasteland_notoriety modifier + 25 prestige
+apply_cultural_propaganda_effect|Fires fallout_cultural_propaganda.2 on owner of event_target:selected_domain_province
+clear_siege_doctrine_flags|clr siege_type_1..7
+siege_doctrine_effect|on_siege_lost_province: applies FROM's siege_type_N doctrine (spend MIL for extra effects)
+clear_homeland_doctrine_flags|clr homeland_type_1..4
+homeland_doctrine_effect|on_siege_won_province: homeland_type_N effects
+clear_rebel_doctrine_flags|clr rebel_doctrine_type_1..4
+rebel_doctrine_effect|on_siege_won_province: insurrection doctrine effects
+doctrine_on_war_won_effect|on_war_won: doctrine payoffs (ROOT winner, FROM loser)
+reset_domain_selection|clr selected_domain_province on owned provinces
+reset_domain_options|clr show_domain_option_1..99
+build_domain_selection_list|Saves up to 99 random non-capital provinces as event_target:domain_option_N, sets show_domain_option_N on $TAG$
+each_estate_effect|Run $effect$ (and/or <estate>_effect) for each estate the country has
+on_religion_change_estate_privileges_effect|Estate privilege on_action hook (vanilla port)
+on_annexed_estate_privileges_effect|Estate privilege on_action hook (vanilla port)
+on_province_religion_converted_estate_privileges_effect|Estate privilege on_action hook (vanilla port)
+on_province_owner_change_estate_privileges_effect|Estate privilege on_action hook (vanilla port)
+on_trade_good_changed_estate_privileges_effect|Called from on_trade_good_changed
+on_loan_repaid_estate_privileges_effect|Called from on_loan_repaid
+reapply_estate_privilege|Remove + re-set $privilege$ if revocable (refresh)
+scaled_estate_bureaucrats_land_share_effect|Land share scaled helper (bureaucrats)
+scaled_estate_traders_land_share_effect|Land share scaled helper (traders)
+scaled_estate_officers_land_share_effect|Land share scaled helper (officers)
+scaled_estate_citizens_land_share_effect|Land share scaled helper (citizens)
+scaled_estate_tribals_land_share_effect|Land share scaled helper (tribals)
+scaled_estate_land_share_add_effect|Add land share to $estate$ scaled
+scaled_estate_land_share_reduce_effect|Reduce land share of $estate$ scaled
+seize_land_from_estate|-5% land share, -10 loyalty for $ESTATE$
+seize_land_effect|Seize-land menu helper
+spawn_rebels_from_unhappy_estate|Spawn $REBEL$ of $SIZE$ in capital area if estate_$ESTATE$ loyalty < 30
+pick_random_estate_if_present|Pick random present estate not flagged estate_<e>_$flag$; optional $estate_action$ = estate
+give_estate_land_share_small|+1% land to $estate$
+give_estate_land_share_medium|+2% land
+give_estate_land_share_large|+3% land
+give_estate_land_share_massive|+5% land
+give_estate_land_share_gigantic|+10% land
+give_estate_land_share_init|Initial land grant
+take_estate_land_share_small|-1% land from $estate$
+take_estate_land_share_medium|-2% land
+take_estate_land_share_large|-3% land
+take_estate_land_share_massive|-5% land
+take_estate_land_share_gigantic|-10% land
+apply_estate_monopoly_modifier|Monopoly modifier for $privilege$ (vanilla port)
+remove_estate_monopoly_modifier|Remove monopoly modifier for $privilege$
+spawn_rebels_seize_land_switch|Rebel spawn after land seizure
+sell_titles_amount_small|If sell_titles_to_$ESTATE$: +5% land share, +0.5y estate land income
+sell_titles_amount_medium|Sell titles (medium)
+sell_titles_amount_large|Sell titles (large)
+sell_titles_amount_huge|Sell titles (huge)
+execute_estate_leader|-1 stab, -25 influence (20y), -25 loyalty to $ESTATE$
+add_stability_or_adm_power|+1 stab, or +50 ADM if stab >= 3
+spawn_pretender_rebels|spawn_rebels pretender_rebels size $SIZE$ unrest $UNREST$ friend $TAG$
+increase_legitimacy_small_effect|Gov-aware legitimacy/equivalent +small
+increase_legitimacy_medium_effect|Gov-aware legitimacy +medium
+reduce_legitimacy_small_effect|Gov-aware legitimacy -small
+reduce_legitimacy_medium_effect|Gov-aware legitimacy -medium
+increase_religious_currency_effect|Religion-aware currency (piety/fervor/...) +
+reduce_religious_currency_effect|Religion-aware currency -
+add_mutual_opinion_modifier_effect|Opinion modifier both ways with $scope_country$
+add_or_extend_province_modifier_effect|Extend $MODIFIER$ by $DURATION$ or add it
+grant_immortality|add_ruler_modifier immortality (permanent)
+damage_legitimacy_rebels|-50 legitimacy/republican tradition/horde unity/devotion by gov type
+choose_random_development_bonus_effect|Sets one of add_base_{tax,production,manpower}_flag on province
+apply_random_development_bonus_bonus_effect|Applies dev bonus per flag
+clear_random_development_bonus_flags_effect|Clears those flags
+add_scaled_estate_advisor|Estate-influence-scaled advisor (vanilla port)
+add_scaled_estate_advisor_internal|Internal helper
+randomise_goods_price|on_yearly_pulse: random change_price shortage/surplus on a trade good (1095d)
+change_government_effect|change_government $TYPE$ + add_government_reform $REFORM$ (Dharma) else set_legacy_government $LEGACY$
+ideagroups_on_battle_lost_country_effect|on_battle_lost_country: fallout_law_ideas_2 capture-general events (fallout_ideagroups.10/.11)
+execute_event_immediate|Fire $EVENT$ now, set mission_active flag + tooltip
+execute_event_in_5_years|Fire $EVENT$ in 1800 days, set mission_active
+execute_event_in_10_years|Fire $EVENT$ in 10y
+execute_event_in_15_years|Fire $EVENT$ in 15y
+execute_event_in_20_years|Fire $EVENT$ in 20y
+execute_event_in_25_years|Fire $EVENT$ in 25y
+trigger_mission_cooldown|mission_cooldown modifier 365d
+reset_teleport_options|clr show_portal_option_1..99
+reset_teleport_selection|clr selected_*_portal_province flags
+build_start_portal_list|Saves owned provinces with ROOT units as start_portal_option_N
+build_hostile_end_portal_list|Saves $TAG$ provinces as end portal options (show_portal_option_N)
+set_head_of_faction|Move head_of_$faction$ modifier to this country
+set_member_of_faction|Add member_of_$faction$
+destroy_faction|Remove head/member modifiers from all, clr $faction$_exists
+update_faction_modifier|Monthly: step members' $MODIFIER$_1..3 to match global $FACTION_MODIFIER_FLAG$_N
+show_faction_modifier_leader|Leader-side tooltip + advance global flag $FLAG$_1..3
+build_faction_roster|Save faction_leader and faction_member_1..20 event targets (Status Report loc)
+set_slavery_allowed|Tooltip only (empty hidden_effect)
+set_slavery_forbidden|set_estate_privilege policy_forbid_slavery
+set_gambling_allowed|Tooltip only
+set_gambling_forbidden|set_estate_privilege policy_forbid_gambling
+set_prostitution_allowed|Tooltip only
+set_prostitution_forbidden|set_estate_privilege policy_forbid_prostitution
+set_narcotics_allowed|Tooltip only
+set_narcotics_forbidden|set_estate_privilege policy_forbid_narcotics
+set_scavenging_allowed|Tooltip only
+set_scavenging_forbidden|set_estate_privilege policy_forbid_scavenging
+apply_nuclear_strike_effect|AE to victim(50)/others(10), nuked_province 50y on target area, kill_units, notify victim (fallout_nuclear_strike.2)
+upgrade_pop|Province pop $TYPE$: none->low->med->high
+downgrade_pop|Province pop $TYPE$: high->med->low->none
+downgrade_all_pop|downgrade_pop for every type
+add_base_pops|All owned provinces get $TYPE$ pop: dev<8 low, 8-15 med, >=16 high
+add_pops_to_terrain|As add_base_pops but only has_terrain = $TERRAIN$
+update_random_seed|Monthly: set exactly one random_seed_1..10 country flag
+apply_religious_propaganda_effect|Fires fallout_religious_propaganda.2 on owner of selected_domain_province
+set_scavenging_variables|Init stash_* variables to 0 (startup.2)
+start_scavenging_expedition|Flags scavenging_expedition_begins/active; expedition_progress=0, cap 6 (random focus) or 20, -2 with scavenging_encourged_reform
+advance_expedition_progress|expedition_progress +1 (clamped to cap)
+advance_expedition_progress_massively|expedition_progress +3 (clamped)
+reduce_expedition_progress|-1; ends expedition if < 0
+reset_expedition|expedition_progress = 0
+end_scavenging_expedition|Fires fallout_scavenging.101, clears flags/progress
+unlock_schematic|set schematic_$schematic$ flag + global discovered_schematic_$schematic$
+remove_schematic|clr both flags
+steal_schematic|Give schematic to ROOT; target (event_target:schematic_heist_target) gets schematic_$schematic$_stolen and loses it
+transfer_schematics|transfer_schematic for every schematic (on_annexed)
+transfer_schematic|Move schematic_$schematic$ flag from FROM to ROOT
+save_schematic_location|Save current_owner_$schematic$ event target (REB if undiscovered)
+reset_heist__raider|Clear heist flags on raider
+reset_heist__target|Clear heist flags on target
+schematic_focus_cost|-500/-300/-150 ducats by is_primitive/urban_scavenger
+clear_schematic_focus|clr schematic_focus_* flags
+reward_schematic|Random undiscovered schematic event (fallout_schematic.N) per focus flag
+for|Loop: run $effect$ $amount$ times (ForLoopCounter variable; by Stiopa)
+set_default_variables|nuke_stockpile = 0 (startup.2, on_country_creation)
+spawn_elite_infantry|Spawns rajput_infantry at capital scaled by provinces with $ESTATE$ (legacy)
+spawn_elite_cavalry|Elite cavalry variant (legacy)
+spawn_infantry|Infantry scaled by $ESTATE$ provinces
+spawn_cavalry|Cavalry scaled by $ESTATE$ provinces
+clear_specialization_modifiers_effect|Remove speciality_*_modifier (modifiers undefined: dead)
+conduct_subject_investment|Pay gold+power (250/500/1000/... and 50/100/150) and step subject_$TYPE$_N on event_target:current_subject; [[adm_type]]/[[dip_type]]/[[mil_type]]
+subject_investment_lack_gold|Tooltip branch: insufficient gold
+subject_investment_lack_power|Tooltip branch: insufficient power
+subject_investment_lack_all|Tooltip branch: insufficient both
+teleport_unit_with_any_amount|Unrolled 1000..1 x inf/cav/art calls to teleport all ROOT units from chosen_start_portal to chosen_end_portal
+teleport_units_with_type_and_amount_effect|If start portal has $amount$ of type: kill_units there, spawn same via `for` at end portal
+has_adm_advisor|Has ADM advisor
+has_dip_advisor|Has DIP advisor
+has_mil_advisor|Has MIL advisor
+has_manufactory_building|Province has any manufactory
+has_fort_building|Province has any fbs_fort_*
+is_pre_existing_bunker|EMPTY body (always true)
+is_valid_bunker_race|culture_group brotherhood_group or enclave_group
+is_invalid_bunker_race|NOT valid bunker race
+is_bunker_province|has bunker_depth_level_0 modifier
+own_header|Tooltip-only header (OWN_HEADER)
+is_valid_caravan_province|Land, not provinces 6-9
+has_caravan_marker|Province has any of the 12 <caravan>_marker modifiers
+highest_supply_limit_in_area|Vanilla port
+has_no_manufactory_trigger|Vanilla port
+root_can_build_manufactory_here_trigger|Vanilla port
+has_any_estates|Has any of the 5 estates
+has_agenda_estates|Has estate able to give agendas
+crown_stronger_than_estate|(comment says removed)
+has_bureaucrats_trade_good_trigger|Province trade good favoured by estate
+has_traders_trade_good_trigger|"
+has_officers_trade_good_trigger|"
+has_citizens_trade_good_trigger|"
+has_tribals_trade_good_trigger|"
+has_immortal_ruler|Ruler has immortality modifier
+is_west_coast_wasteland|Region group check
+is_northern_wasteland|Region group check
+is_mexican_wasteland|Region group check
+is_east_coast_wasteland|Region group check
+has_no_previous_discoveries|Discovery helper
+has_no_active_mission|NOT mission_active flag
+not_in_mission_cooldown|NOT mission_cooldown modifier
+is_west_coast|Capital region check (missions)
+is_central_plains|Capital region check
+is_gulf|Capital region check
+is_east_coast|Capital region check
+is_canada|Capital region check
+cannot_join_ncr|NOT culture_group = wastelander_group
+is_primitive_state|Province/state type helper
+is_urban_state|Province/state type helper
+is_scientific_state|Province/state type helper
+is_west_coast_chapter|BoS chapter location helper
+is_east_coast_chapter|BoS chapter location helper
+is_midwest_chapter|BoS chapter location helper
+is_prewar_nation|Tag list: prewar nations
+is_prewar_state|Prewar state helper
+is_unswitchable_nation|tag = ZET (cannot switch tag)
+is_unique_nation|Tags AI cannot regional-switch
+is_primitive_country|Tech group raider/tribal/super_mutant/swampfolk/rodent/children
+is_civilized_country|Civilized tech groups
+is_tainted_country|"Tainted" tech groups (raider, tribal, legion, ...)
+is_human_administration|Admin is one of 11 human types
+is_humanlike_administration|Human + super mutant/ghoul/beastlord
+is_same_administration|ROOT and FROM share admin (has typo bug, see below)
+cannot_breed|Robot/super mutant/rodent admin or synthetic cultures
+has_any_high_pop|Province has any *_high pop
+has_any_med_pop|Province has any *_med pop
+has_any_low_pop|Province has any *_low pop
+has_any_pop|Province has any pop
+has_no_pops|NOT has_any_pop
+has_any_schematic|Has any schematic_* flag
+has_schematic_focus_cost|Can afford schematic_focus_cost
+is_primitive_scavenger|Primitive tech groups (cost 500)
+is_urban_scavenger|Urban tech groups (cost 300)
+hidden_progressive_opinion_for_specialization_trigger|Opinion ladder (dead system)
+knows_of_specialization_country_capital_trigger|ROOT has discovered FROM capital (dead system)
+has_specialization_trigger|Has speciality_* modifier (dead system)
+has_any_subject_investment_of|Subject has subject_$TYPE$_1..5
+subject_investment_valid_check|current_subject < tier 5 and ROOT can afford next tier
+subject_investment_lack_gold_check|Can't afford gold
+subject_investment_lack_power_check|Can't afford power
+subject_investment_lack_all_check|Can't afford both
+subject_investment_max_check|Subject at tier 5
+is_subject_other_than_tributary_trigger|Vanilla port
+is_free_or_tributary_trigger|Vanilla port
+has_dharma_elephants_trigger|Vanilla leftover
