@@ -841,3 +841,328 @@ country_event = {
         ai_chance = { factor = 50 }
 	}
 }
+
+#--------------------------------------
+# Tree 3 choice events (fired by missions)
+#--------------------------------------
+
+# "Reform the Legion" (CAE_reform_the_legion)
+country_event = {
+	id = fallout_mission_mojave.51
+	title = fallout_mission_mojave.51.title
+	desc = fallout_mission_mojave.51.desc
+    picture = CAESAR_TENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.51" }
+        }
+	}
+
+    # The Old Ways
+	option = {
+		name = fallout_mission_mojave.51.option.a
+
+        set_country_flag = cae_old_ways
+        custom_tooltip = CAE_OLD_WAYS_TT
+        add_government_power = {
+            mechanic_type = legion_bloodlust_mechanic
+            power_type = legion_bloodlust
+            value = 20
+        }
+        add_country_modifier = {
+            name = mission_cae_old_ways
+            duration = -1
+        }
+
+        ai_chance = { factor = 70 }
+	}
+
+    # A Reformed Legion
+	option = {
+		name = fallout_mission_mojave.51.option.b
+
+        set_country_flag = cae_reformed_legion
+        custom_tooltip = CAE_REFORMED_LEGION_CHOICE_TT
+        add_adm_power = 100
+
+        ai_chance = { factor = 30 }
+	}
+}
+
+# "The Imperial Capital" (CAE_the_imperial_capital)
+country_event = {
+	id = fallout_mission_mojave.52
+	title = fallout_mission_mojave.52.title
+	desc = fallout_mission_mojave.52.desc
+    picture = CAESAR_TENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.52" }
+        }
+	}
+
+    # Shady Sands
+	option = {
+		name = fallout_mission_mojave.52.option.a
+        trigger = { owns = 1202 }
+
+        set_capital = 1202
+        1202 = {
+            add_base_tax = 2
+            add_base_production = 1
+        }
+
+        ai_chance = { factor = 40 }
+	}
+
+    # New Vegas
+	option = {
+		name = fallout_mission_mojave.52.option.b
+        trigger = { owns = 1200 }
+
+        set_capital = 1200
+        1200 = {
+            add_base_tax = 1
+            add_base_production = 2
+        }
+
+        ai_chance = { factor = 30 }
+	}
+
+    # Flagstaff
+	option = {
+		name = fallout_mission_mojave.52.option.c
+        trigger = { owns = 879 }
+
+        set_capital = 879
+        add_legitimacy = 15
+        879 = { add_base_manpower = 2 }
+
+        ai_chance = { factor = 30 }
+	}
+}
+
+# "The Great Slave Revolt" (CAE_great_slave_revolt)
+country_event = {
+	id = fallout_mission_mojave.53
+	title = fallout_mission_mojave.53.title
+	desc = fallout_mission_mojave.53.desc
+    picture = CAESAR_TENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.53" }
+        }
+	}
+
+    # Crush them
+	option = {
+		name = fallout_mission_mojave.53.option.a
+
+        add_stability = -1
+        add_army_tradition = 15
+        add_government_power = {
+            mechanic_type = legion_bloodlust_mechanic
+            power_type = legion_bloodlust
+            value = 20
+        }
+        random_owned_province = {
+            limit = { is_capital = no }
+            spawn_rebels = {
+                type = particularist_rebels
+                size = 3
+            }
+        }
+
+        ai_chance = { factor = 80 }
+	}
+
+    # Free them as citizens of the Empire
+	option = {
+		name = fallout_mission_mojave.53.option.b
+
+        add_legitimacy = -20
+        add_stability = 1
+        add_country_modifier = {
+            name = mission_eotl_freedmen
+            duration = -1
+        }
+
+        ai_chance = { factor = 20 }
+	}
+}
+
+# "Nuclear Ultimatum" (NCR_nuclear_ultimatum)
+country_event = {
+	id = fallout_mission_mojave.54
+	title = fallout_mission_mojave.54.title
+	desc = fallout_mission_mojave.54.desc
+    picture = TERMINAL_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.54" }
+        }
+	}
+
+    # Strike: the same steps as the launch_nuclear_warhead covert action
+	option = {
+		name = fallout_mission_mojave.54.option.a
+        trigger = {
+            check_variable = {
+                which = nuke_stockpile
+                value = 1
+            }
+            NOT = { has_country_modifier = nuclear_strike_cooldown }
+        }
+
+        custom_tooltip = NCR_NUCLEAR_STRIKE_TT
+        set_global_flag = mojave_ncr_nuked_legion
+        add_army_tradition = 15
+        every_country = {
+            limit = {
+                has_country_modifier = member_of_ncr
+                NOT = { tag = ROOT }
+            }
+            add_opinion = {
+                who = ROOT
+                modifier = opinion_betrayal
+            }
+        }
+        hidden_effect = {
+            subtract_variable = {
+                which = nuke_stockpile
+                value = 1
+            }
+            add_country_modifier = {
+                name = nuclear_strike_cooldown
+                duration = 365
+                hidden = yes
+            }
+            random_country = {
+                limit = { is_mojave_legion = yes }
+                save_event_target_as = target_country
+            }
+        }
+        country_event = { id = fallout_nuclear_strike.1 }
+
+        ai_chance = {
+            factor = 0
+            modifier = {
+                add = 100
+                any_country = {
+                    is_mojave_legion = yes
+                    war_with = ROOT
+                }
+                war_exhaustion = 5
+            }
+        }
+	}
+
+    # Ultimatum: spend the warhead as a threat
+	option = {
+		name = fallout_mission_mojave.54.option.b
+
+        hidden_effect = {
+            subtract_variable = {
+                which = nuke_stockpile
+                value = 1
+            }
+        }
+        custom_tooltip = NCR_NUCLEAR_ULTIMATUM_TT
+        every_country = {
+            limit = {
+                is_mojave_legion = yes
+                war_with = ROOT
+            }
+            ROOT = { white_peace = PREV }
+        }
+        every_country = {
+            limit = { is_mojave_legion = yes }
+            add_country_modifier = {
+                name = mission_cae_shadow_of_the_bomb
+                duration = 7300
+            }
+        }
+
+        ai_chance = { factor = 60 }
+	}
+
+    # Stand down
+	option = {
+		name = fallout_mission_mojave.54.option.c
+
+        add_stability = 1
+
+        ai_chance = { factor = 20 }
+	}
+}
+
+# "The Question of Elections" (NCR_question_of_elections)
+country_event = {
+	id = fallout_mission_mojave.56
+	title = fallout_mission_mojave.56.title
+	desc = fallout_mission_mojave.56.desc
+    picture = TERMINAL_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave.56" }
+        }
+	}
+
+    # Restore Democracy
+	option = {
+		name = fallout_mission_mojave.56.option.a
+
+        custom_tooltip = NCR_RESTORE_DEMOCRACY_TT
+        change_government_effect = {
+            TYPE = republic
+            REFORM = ncr_reform
+            LEGACY = ncr_legacy
+        }
+        add_stability = 2
+        add_republican_tradition = 30
+        add_prestige = 25
+
+        ai_chance = {
+            factor = 50
+            modifier = {
+                factor = 2
+                has_country_modifier = mission_ncr_democratic_focus
+            }
+        }
+	}
+
+    # The State Endures
+	option = {
+		name = fallout_mission_mojave.56.option.b
+
+        custom_tooltip = NCR_STATE_ENDURES_TT
+        add_country_modifier = {
+            name = mission_ncrs_garrison_state
+            duration = -1
+        }
+        add_legitimacy = 20
+
+        ai_chance = {
+            factor = 50
+            modifier = {
+                factor = 2
+                has_country_modifier = mission_ncr_oligarchic_focus
+            }
+        }
+	}
+}

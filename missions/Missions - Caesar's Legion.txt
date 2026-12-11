@@ -901,6 +901,15 @@ fallout_caesars_legion_column_5 = {
 		}
 
 		effect = {
+			custom_tooltip = HOOK_OFFER_SENT_TT
+			every_country = {
+				limit = {
+					is_white_legs = yes
+					NOT = { war_with = ROOT }
+					NOT = { is_subject_of = ROOT }
+				}
+				country_event = { id = fallout_mission_hooks.6 }
+			}
 			if = {
 				limit = { has_flashpoint = { NAME = desert_rangers TAG = NCR } }
 				add_army_tradition = 10

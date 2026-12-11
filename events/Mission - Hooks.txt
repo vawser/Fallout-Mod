@@ -1,0 +1,538 @@
+namespace = fallout_mission_hooks
+
+#--------------------------------------
+# Cross-pack offers (design: .Claude/Plans/Design - Mission Trees - NCR and Legion.md, section 12)
+#
+# A mission sends an offer to another faction's country with country_event, so FROM is the
+# asker. The answer sets a global flag hook_<offer>_accepted or hook_<offer>_refused, and the
+# asker gets reply .90 (accepted) or .91 (refused).
+# The asking mission (usually the next one in the asker's tree) accepts either the offer's
+# result or its normal goal, so a refusal never blocks the tree.
+# AI weights read the answering faction's role (e.g. a Purist Enclave always refuses).
+#--------------------------------------
+
+# "Call the Khans (NCR asks the Great Khans)"
+country_event = {
+	id = fallout_mission_hooks.1
+	title = fallout_mission_hooks.1.title
+	desc = fallout_mission_hooks.1.desc
+    picture = ENCAMPMENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.1 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.1.option.a
+
+        set_global_flag = hook_khans_call_accepted
+        clr_global_flag = hook_khans_call_refused
+        create_alliance = FROM
+        if = {
+            limit = { NOT = { has_country_modifier = member_of_ncr } }
+            set_member_of_faction = { faction = ncr }
+        }
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 50
+            modifier = {
+                factor = 2
+                has_global_flag = hook_khans_ncr_treaty
+            }
+            modifier = {
+                factor = 0
+                OR = {
+                    has_global_flag = hook_khans_massacred
+                    war_with = FROM
+                    any_ally = { is_mojave_legion = yes }
+                }
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.1.option.b
+
+        set_global_flag = hook_khans_call_refused
+
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "The Brotherhood Pact (NCR asks the Brotherhood)"
+country_event = {
+	id = fallout_mission_hooks.2
+	title = fallout_mission_hooks.2.title
+	desc = fallout_mission_hooks.2.desc
+    picture = TERMINAL_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.2 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.2.option.a
+
+        set_global_flag = hook_bos_pact_accepted
+        clr_global_flag = hook_bos_pact_refused
+        create_alliance = FROM
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 2
+                has_opinion = { who = FROM value = 50 }
+            }
+            modifier = {
+                factor = 0.5
+                NOT = { has_opinion = { who = FROM value = 0 } }
+            }
+            modifier = {
+                factor = 0
+                OR = {
+                    war_with = FROM
+                    any_ally = { is_mojave_legion = yes }
+                }
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.2.option.b
+
+        set_global_flag = hook_bos_pact_refused
+
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "Non-Aggression (the Legion asks the Brotherhood)"
+country_event = {
+	id = fallout_mission_hooks.3
+	title = fallout_mission_hooks.3.title
+	desc = fallout_mission_hooks.3.desc
+    picture = TERMINAL_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.3 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.3.option.a
+
+        set_global_flag = hook_bos_nonaggression_accepted
+        clr_global_flag = hook_bos_nonaggression_refused
+        add_truce_with = FROM
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 30
+            modifier = {
+                factor = 0
+                OR = {
+                    war_with = FROM
+                    any_ally = { is_mojave_ncr = yes }
+                    has_global_flag = hook_bos_ncr_pact
+                }
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.3.option.b
+
+        set_global_flag = hook_bos_nonaggression_refused
+
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "A Deal with the Enclave (the NCR State asks the Enclave)"
+country_event = {
+	id = fallout_mission_hooks.4
+	title = fallout_mission_hooks.4.title
+	desc = fallout_mission_hooks.4.desc
+    picture = TERMINAL_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.4 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.4.option.a
+
+        set_global_flag = hook_enclave_deal_accepted
+        clr_global_flag = hook_enclave_deal_refused
+        custom_tooltip = HOOK_ENCLAVE_DEAL_ACCEPT_TT
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 50
+            modifier = {
+                factor = 2
+                has_country_modifier = mission_reformist_ideology
+            }
+            modifier = {
+                factor = 0
+                OR = {
+                    has_country_modifier = mission_purist_ideology
+                    war_with = FROM
+                }
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.4.option.b
+
+        set_global_flag = hook_enclave_deal_refused
+
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "Accept Protection (a western empire asks the Shi)"
+country_event = {
+	id = fallout_mission_hooks.5
+	title = fallout_mission_hooks.5.title
+	desc = fallout_mission_hooks.5.desc
+    picture = CONFRONTATION_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.5 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.5.option.a
+
+        set_global_flag = hook_shi_protection_accepted
+        clr_global_flag = hook_shi_protection_refused
+        FROM = {
+            create_subject = {
+                subject_type = vassal
+                subject = ROOT
+            }
+        }
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 15
+            modifier = {
+                factor = 3
+                NOT = { num_of_cities = 5 }
+            }
+            modifier = {
+                factor = 0
+                OR = {
+                    war_with = FROM
+                    is_subject = yes
+                }
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.5.option.b
+
+        set_global_flag = hook_shi_protection_refused
+        FROM = {
+            add_casus_belli = {
+                target = ROOT
+                type = cb_vassalize_mission
+                months = 120
+            }
+        }
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "Tribute of the White Legs (the Legion asks the White Legs)"
+country_event = {
+	id = fallout_mission_hooks.6
+	title = fallout_mission_hooks.6.title
+	desc = fallout_mission_hooks.6.desc
+    picture = CAESAR_TENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.6 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.6.option.a
+
+        set_global_flag = hook_white_legs_tribute_accepted
+        clr_global_flag = hook_white_legs_tribute_refused
+        FROM = {
+            create_subject = {
+                subject_type = tributary_state
+                subject = ROOT
+            }
+        }
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 60
+            modifier = {
+                factor = 0
+                OR = {
+                    war_with = FROM
+                    is_subject = yes
+                }
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.6.option.b
+
+        set_global_flag = hook_white_legs_tribute_refused
+        FROM = {
+            add_casus_belli = {
+                target = ROOT
+                type = cb_vassalize_mission
+                months = 120
+            }
+        }
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "Free Cities Alliance (the NCR State asks a free city)"
+country_event = {
+	id = fallout_mission_hooks.7
+	title = fallout_mission_hooks.7.title
+	desc = fallout_mission_hooks.7.desc
+    picture = TERMINAL_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.7 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.7.option.a
+
+        set_global_flag = hook_free_cities_accepted
+        clr_global_flag = hook_free_cities_refused
+        create_alliance = FROM
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 2
+                has_opinion = { who = FROM value = 50 }
+            }
+            modifier = {
+                factor = 0
+                OR = {
+                    war_with = FROM
+                    any_ally = { is_mojave_legion = yes }
+                }
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.7.option.b
+
+        set_global_flag = hook_free_cities_refused
+
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "Join the Republic (the NCR asks a freed Arizona tribe)"
+country_event = {
+	id = fallout_mission_hooks.8
+	title = fallout_mission_hooks.8.title
+	desc = fallout_mission_hooks.8.desc
+    picture = ENCAMPMENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.8 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.8.option.a
+
+        set_global_flag = hook_tribes_join_accepted
+        clr_global_flag = hook_tribes_join_refused
+        set_member_of_faction = { faction = ncr }
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 70
+            modifier = {
+                factor = 0
+                OR = {
+                    war_with = FROM
+                    overlord = { is_mojave_legion = yes }
+                }
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.8.option.b
+
+        set_global_flag = hook_tribes_join_refused
+
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "Take the Legion's Coin (the Legion asks Mojave raiders)"
+country_event = {
+	id = fallout_mission_hooks.9
+	title = fallout_mission_hooks.9.title
+	desc = fallout_mission_hooks.9.desc
+    picture = SACKED_CARAVAN_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.9 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.9.option.a
+
+        set_global_flag = hook_raiders_coin_accepted
+        clr_global_flag = hook_raiders_coin_refused
+        add_treasury = 100
+        set_global_flag = hook_raiders_armed_by_legion
+        every_country = {
+            limit = {
+                is_mojave_ncr = yes
+                NOT = { has_country_modifier = mission_ncr_cf_raiders_armed }
+            }
+            add_country_modifier = {
+                name = mission_ncr_cf_raiders_armed
+                duration = 3650
+            }
+        }
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 70
+            modifier = {
+                factor = 0
+                war_with = FROM
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.9.option.b
+
+        set_global_flag = hook_raiders_coin_refused
+
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+#--------------------------------------
+# Replies to the asker (FROM is the country that answered)
+#--------------------------------------
+
+# "Offer Accepted"
+country_event = {
+	id = fallout_mission_hooks.90
+	title = fallout_mission_hooks.90.title
+	desc = fallout_mission_hooks.90.desc
+    picture = TERMINAL_eventPicture
+
+    is_triggered_only = yes
+
+	option = {
+		name = fallout_mission_hooks.90.option.a
+        ai_chance = { factor = 100 }
+	}
+}
+
+# "Offer Refused"
+country_event = {
+	id = fallout_mission_hooks.91
+	title = fallout_mission_hooks.91.title
+	desc = fallout_mission_hooks.91.desc
+    picture = TERMINAL_eventPicture
+
+    is_triggered_only = yes
+
+	option = {
+		name = fallout_mission_hooks.91.option.a
+        ai_chance = { factor = 100 }
+	}
+}

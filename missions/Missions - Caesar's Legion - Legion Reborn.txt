@@ -1,0 +1,626 @@
+#--------------------------------------
+# Caesar's Legion - Tree 3: Legion Reborn (a new Caesar, from Legion in Retreat)
+# Design: .Claude/Plans/Design - Mission Trees - NCR and Legion.md, section 11.3
+# Paired with Missions - NCR - New California Empire.txt
+# Flashpoints: denver, third_battle, republican_ghost
+# Keyed to the role mission_role_legion_reborn. The capstone either forms the
+# Empire of the Legion (Old Ways) or ends the tree (Reformed Legion).
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The New Caesar
+#--------------------------------------
+fallout_cae_reborn_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_legion_reborn
+		NOT = { has_country_modifier = mission_role_empire_of_the_legion }
+	}
+
+	has_country_shield = yes
+
+	CAE_consolidate_the_throne = {
+		icon = mission_legion_cross
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			legitimacy = 70
+			stability = 1
+		}
+
+		effect = {
+			add_adm_power = 75
+			add_legitimacy = 10
+		}
+	}
+
+	CAE_a_new_cult_of_mars = {
+		icon = mission_legion_fire
+		position = 2
+
+		required_missions = {
+			CAE_consolidate_the_throne
+		}
+
+		trigger = {
+			legitimacy = 80
+			prestige = 30
+		}
+
+		effect = {
+			add_government_power = {
+				mechanic_type = legion_bloodlust_mechanic
+				power_type = legion_bloodlust
+				value = 20
+			}
+			add_country_modifier = {
+				name = mission_cae_new_cult_of_mars
+				duration = 10950
+			}
+		}
+	}
+
+	# Choice event: Old Ways or Reformed Legion (decides the capstone)
+	CAE_reform_the_legion = {
+		icon = mission_legion_camp
+		position = 3
+
+		required_missions = {
+			CAE_a_new_cult_of_mars
+		}
+
+		trigger = {
+			stability = 1
+			is_at_war = no
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave.51 }
+		}
+	}
+
+	# Capstone. Old Ways: form the Empire of the Legion and swap. Reformed: the tree ends.
+	CAE_the_legion_reborn = {
+		icon = mission_joshua_graham
+		position = 5
+
+		required_missions = {
+			CAE_reform_the_legion
+			CAE_reborn_third_battle
+		}
+
+		trigger = {
+			legitimacy = 80
+			stability = 1
+			if = {
+				limit = { has_country_flag = cae_old_ways }
+				130 = { owned_by_root_or_subject = yes }
+				335 = { owned_by_root_or_subject = yes }
+				1202 = { owned_by_root_or_subject = yes }
+				267 = { owned_by_root_or_subject = yes }
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 130
+				province_id = 335
+				province_id = 1202
+				province_id = 267
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = cae_old_ways }
+				custom_tooltip = CAE_EMPIRE_OF_THE_LEGION_TT
+				if = {
+					limit = {
+						NOT = { exists = X01 }
+						NOT = { tag = X01 }
+						NOT = { is_unswitchable_nation = yes }
+					}
+					change_tag = X01
+					set_government_rank = 3
+					west_coast_superregion = {
+						limit = { NOT = { owned_by = ROOT } }
+						add_permanent_claim = ROOT
+					}
+					if = {
+						limit = { NOT = { has_country_modifier = wasteland_conqueror } }
+						add_country_modifier = {
+							name = wasteland_conqueror
+							duration = -1
+						}
+					}
+				}
+				add_prestige = 50
+				add_mojave_role = { ROLE = empire_of_the_legion }
+			}
+			else = {
+				custom_tooltip = CAE_REFORMED_LEGION_TT
+				add_stability = 1
+				add_country_modifier = {
+					name = mission_cae_reformed_legion
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Revenge
+#--------------------------------------
+fallout_cae_reborn_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_legion_reborn
+		NOT = { has_country_modifier = mission_role_empire_of_the_legion }
+	}
+
+	has_country_shield = yes
+
+	CAE_rebuild_the_legions = {
+		icon = mission_army_barracks
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			army_size_percentage = 1
+			manpower_percentage = 0.5
+		}
+
+		effect = {
+			add_yearly_manpower = 2
+			add_army_tradition = 10
+		}
+	}
+
+	CAE_retake_flagstaff = {
+		icon = mission_barbed_wall
+		position = 2
+
+		required_missions = {
+			CAE_rebuild_the_legions
+		}
+
+		trigger = {
+			owns = 879
+		}
+		provinces_to_highlight = {
+			province_id = 879
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = mojave_flagstaff_fallen }
+				clr_global_flag = mojave_flagstaff_fallen
+				add_legitimacy = 15
+				add_prestige = 20
+			}
+			else = {
+				879 = { add_base_manpower = 1 }
+			}
+		}
+	}
+
+	# Flashpoint: third_battle. Take the Dam; if the Empire held it first, it needs a seasoned army.
+	CAE_reborn_third_battle = {
+		icon = mission_hoover_dam_patrol
+		position = 3
+
+		required_missions = {
+			CAE_retake_flagstaff
+		}
+
+		trigger = {
+			owns = 267
+			if = {
+				limit = { has_flashpoint = { NAME = third_battle TAG = NCR } }
+				army_tradition = 60
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = third_battle TAG = NCR } }
+				add_prestige = 30
+				add_legitimacy = 10
+			}
+			else = {
+				set_flashpoint_winner = { NAME = third_battle TAG = CAE }
+				add_prestige = 20
+			}
+			add_government_power = {
+				mechanic_type = legion_bloodlust_mechanic
+				power_type = legion_bloodlust
+				value = 15
+			}
+		}
+	}
+
+	CAE_march_on_shady_sands = {
+		icon = mission_legion_skeleton
+		position = 4
+
+		required_missions = {
+			CAE_reborn_third_battle
+		}
+
+		trigger = {
+			owns = 1202
+		}
+		provinces_to_highlight = {
+			province_id = 1202
+		}
+
+		effect = {
+			set_global_flag = mojave_shady_sands_fallen
+			add_prestige = 30
+			california_region = {
+				limit = { owner = { is_mojave_ncr = yes } }
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Eastern Destiny
+#--------------------------------------
+fallout_cae_reborn_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_legion_reborn
+		NOT = { has_country_modifier = mission_role_empire_of_the_legion }
+	}
+
+	has_country_shield = yes
+
+	CAE_reborn_secure_colorado = {
+		icon = mission_wasteland_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 8
+				region = colorado_region
+			}
+		}
+		provinces_to_highlight = {
+			region = colorado_region
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			add_mil_power = 50
+			colorado_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	# Flashpoint: denver. If the Empire took Denver first, it needs a seasoned army.
+	CAE_reborn_denver = {
+		icon = mission_rubble_1
+		position = 2
+
+		required_missions = {
+			CAE_reborn_secure_colorado
+		}
+
+		trigger = {
+			owns = 1251
+			if = {
+				limit = { has_flashpoint = { NAME = denver TAG = NCR } }
+				army_tradition = 50
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1251
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = denver TAG = NCR } }
+				add_prestige = 20
+			}
+			else = {
+				set_flashpoint_winner = { NAME = denver TAG = CAE }
+			}
+			1251 = {
+				add_core = ROOT
+				add_base_manpower = 1
+			}
+		}
+	}
+
+	CAE_new_mexico_tributaries = {
+		icon = mission_prisoner_1
+		position = 3
+
+		required_missions = {
+			CAE_reborn_denver
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				region = new_mexico_region
+			}
+		}
+		provinces_to_highlight = {
+			region = new_mexico_region
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_cae_new_mexico_tribute
+				duration = 10950
+			}
+		}
+	}
+
+	CAE_south_to_mexico = {
+		icon = mission_wasteland_3
+		position = 4
+
+		required_missions = {
+			CAE_new_mexico_tributaries
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 5
+				region = mexico_region
+			}
+		}
+		provinces_to_highlight = {
+			region = mexico_region
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			set_global_flag = hook_mexico_legion_invasion
+			add_prestige = 20
+			mexico_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Frumentarii
+#--------------------------------------
+fallout_cae_reborn_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_legion_reborn
+		NOT = { has_country_modifier = mission_role_empire_of_the_legion }
+	}
+
+	has_country_shield = yes
+
+	CAE_agents_in_the_empire = {
+		icon = mission_seedy_man
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			any_country = {
+				is_mojave_ncr = yes
+				ROOT = {
+					has_spy_network_in = {
+						who = PREV
+						value = 50
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_dip_power = 50
+			add_country_modifier = {
+				name = mission_cae_frumentarii_cells
+				duration = 10950
+			}
+		}
+	}
+
+	# Flashpoint: republican_ghost. Raise republican rebels in the Empire, unless it co-opted them first.
+	CAE_arm_the_republicans = {
+		icon = mission_raider_4
+		position = 2
+
+		required_missions = {
+			CAE_agents_in_the_empire
+		}
+
+		trigger = {
+			any_country = {
+				is_mojave_ncr = yes
+				ROOT = {
+					has_spy_network_in = {
+						who = PREV
+						value = 80
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = republican_ghost TAG = NCR } }
+				add_dip_power = 75
+			}
+			else = {
+				set_flashpoint_winner = { NAME = republican_ghost TAG = CAE }
+				custom_tooltip = CAE_ARM_THE_REPUBLICANS_TT
+				every_country = {
+					limit = {
+						is_mojave_ncr = yes
+						has_country_modifier = mission_role_new_california_empire
+					}
+					random_owned_province = {
+						limit = { is_capital = no }
+						spawn_rebels = {
+							type = particularist_rebels
+							size = 2
+						}
+					}
+					random_owned_province = {
+						limit = { is_capital = no }
+						spawn_rebels = {
+							type = particularist_rebels
+							size = 2
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Assassination system: completes when Legion agents kill the NCR side's ruler
+	CAE_kill_the_emperor = {
+		icon = mission_dead_man
+		position = 3
+
+		required_missions = {
+			CAE_arm_the_republicans
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = CAE_KILL_THE_EMPEROR_TT
+				has_global_flag = mojave_legion_killed_ncr_ruler
+			}
+		}
+
+		effect = {
+			clr_global_flag = mojave_legion_killed_ncr_ruler
+			add_prestige = 25
+			add_legitimacy = 15
+			every_country = {
+				limit = { is_mojave_ncr = yes }
+				add_stability = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 5: The Tribes
+#--------------------------------------
+fallout_cae_reborn_column_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_legion_reborn
+		NOT = { has_country_modifier = mission_role_empire_of_the_legion }
+	}
+
+	has_country_shield = yes
+
+	CAE_reforge_the_tribes = {
+		icon = mission_raider_3
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 15
+				region = arizona_region
+			}
+			has_slavery_allowed = yes
+		}
+
+		effect = {
+			custom_tooltip = CAE_BLOOD_OATHS_TT
+			hidden_effect = {
+				every_owned_province = {
+					limit = { region = arizona_region }
+					upgrade_pop = { TYPE = legion }
+				}
+			}
+			add_legitimacy = 10
+		}
+	}
+
+	CAE_white_legs_and_dead_horses = {
+		icon = mission_zion
+		position = 2
+
+		required_missions = {
+			CAE_reforge_the_tribes
+		}
+
+		trigger = {
+			OR = {
+				NOT = { any_country = { is_zion_tribe = yes } }
+				any_country = {
+					is_zion_tribe = yes
+					OR = {
+						alliance_with = ROOT
+						is_subject_of = ROOT
+					}
+				}
+			}
+		}
+
+		effect = {
+			set_global_flag = hook_zion_legion_war
+			add_mil_power = 75
+		}
+	}
+
+	CAE_the_87th_tribe = {
+		icon = mission_encampment
+		position = 3
+
+		required_missions = {
+			CAE_white_legs_and_dead_horses
+		}
+
+		trigger = {
+			calc_true_if = {
+				all_country = { is_subject_of = ROOT }
+				amount = 3
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_cae_87th_tribe
+				duration = -1
+			}
+		}
+	}
+}

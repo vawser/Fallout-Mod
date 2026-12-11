@@ -1,6 +1,6 @@
 # Design: NCR and Caesar's Legion mission trees (the Mojave War pack)
 
-Status: Tree 1 and Tree 2 (outcome pairs + Cold Front) scripted; Tree 3 designed. First pack of the "unique tree for every nation" plan
+Status: Tree 1, Tree 2 (outcome pairs + Cold Front) and Tree 3 (follow-ons) scripted. First pack of the "unique tree for every nation" plan
 ([Brainstorm - Mission Trees.md](Brainstorm - Mission Trees.md) §3).
 
 The two trees are designed as **one story told from two sides**. Most missions in one tree either
@@ -437,7 +437,7 @@ Differences from the design above:
 
 ## 10. Tree 2: the outcome trees (design)
 
-Status: design only. Four trees in two linked pairs, because each Hoover Dam result produces one tree
+Status: scripted (§13). Four trees in two linked pairs, because each Hoover Dam result produces one tree
 per side:
 
 | Result | NCR tree | CAE tree | Pair theme |
@@ -593,7 +593,7 @@ Revanche flags are not used in Cold Front; proxy missions carry the pressure ins
 
 ## 11. Tree 3: the follow-on trees (design)
 
-Status: design only. These are the trees the Tree 2 capstones swap into. They are the **last trees**
+Status: scripted (§14). These are the trees the Tree 2 capstones swap into. They are the **last trees**
 in the NCR/Legion chain: each one ends for good, except Legion Reborn, which can still lead into
 Empire of the Legion (the Legion's comeback).
 
@@ -743,7 +743,7 @@ systems (`decisions/System - Nuclear Program.txt`, `events/System - Nuclear Stri
 
 ## 12. Cross-pack hooks (design)
 
-Status: design only. Many NCR/Legion missions involve factions whose own trees come in later packs.
+Status: scripted (hook triggers, signal flags and offer events; §15). Many NCR/Legion missions involve factions whose own trees come in later packs.
 Hooks let both sides be written now and connect cleanly later, without editing the NCR/Legion
 trees again.
 
@@ -849,11 +849,86 @@ Differences from §10:
 - **Hawk capstone** adds the `mission_role_new_california_empire` role and swaps; forming X03 is left
   to Tree 3's first mission. **Mars Triumphant's capstone** forms X01 itself (same provinces as the
   decision; skipped if X01 exists).
-- **Until Tree 3 is scripted**, the four Tree 3 roles (Hawk end, Legion Endures, Empire of the Legion,
-  Martial Law) leave the country with an empty mission tab. Dove, Rally the Republic and New Rome end
-  their trees by design.
+- The four role capstones now call `add_mojave_role` (§14), which swaps into the Tree 3 trees. Dove,
+  Rally the Republic and New Rome end their trees by design.
 - **Cold Front** has 12 missions per side, as the §10.6 table lists (not 18).
-- **Offer events** (`fallout_mission_hooks`, §12.1 part 3) are not scripted yet; missions that would
+- **Offer events** were scripted later (§15); at the time, missions that would
   ask use plain alliance/subject conditions.
 - **Mojave Refugees** has no pop-influx effect; it adds manpower and production to the capital.
   **Rationing** is a plain mission, not a choice.
+
+---
+
+## 14. Tree 3 implementation status
+
+Files:
+- Missions: `missions/Missions - NCR - New California Empire.txt` (21), `Missions - Caesar's Legion -
+  Legion Reborn.txt` (18), `Missions - Caesar's Legion - Empire of the Legion.txt` (21), `Missions -
+  NCR - NCR State.txt` (18). Each is keyed to its role modifier; Legion Reborn also excludes
+  `mission_role_empire_of_the_legion`, so it gives way when the Old Ways capstone forms the Empire.
+- Effects: `add_mojave_role = { ROLE }` adds the role, clears the role-based assassination flags and
+  swaps missions. The four Tree 2 role capstones use it too.
+- Triggers: `mojave_role_exists = { ROLE }` in `Triggers - Mission Hooks.txt`.
+- Assassination (`events/System - Assassination.txt`): besides the Tree 1 tag flags, sets
+  `mojave_legion_killed_ncr_ruler` / `mojave_ncr_killed_legion_ruler` by side (Legion Reborn's Kill
+  the Emperor uses the first).
+- Events (`events/Mission - Mojave.txt`): `.51` Reform the Legion, `.52` The Imperial Capital, `.53` The
+  Great Slave Revolt, `.54` Nuclear Ultimatum, `.55` A Deal with the Enclave, `.56` The Question of
+  Elections.
+- Modifiers and loc appended to the NCR / Caesar's Legion / Mojave files.
+
+Differences from §11:
+- **Crown the Emperor** (first NCE mission) forms X03 itself, and switches to a monarchy with
+  `autocracy_reform` if the country is not one yet, so the court missions can use legitimacy.
+- **The Legion Reborn (Old Ways)** needs the four Empire provinces in its trigger instead of falling
+  back to the Reformed ending when they are missing; the player can wait for them.
+- **NCE Third Battle**: completes by holding the Dam after a war with the Legion (a truce) or when no
+  `legion_reborn` role exists. Legion Reborn's Third Battle completes by owning the Dam. Whoever
+  finishes first wins the flashpoint; the other side's version still works with a harder goal.
+- **The Legion's End / The Last Republicans**: no country on the rival side has 10 or more cities
+  (roles never go away, so "no role exists" could never complete).
+- **Empire of the Legion's The Bomb** branches three ways: struck by the NCR State (`mojave_ncr_nuked_legion`
+  from `.54`, the "Caesar's Fear" reaction: rebuild the capital), the NCR State won the flashpoint
+  (start our own program), or deny the bomb.
+- **Nuclear Ultimatum**, Strike: same steps as the covert action, targeting a random Legion-side
+  country through `event_target:target_country`. Former NCR Faction members get `opinion_betrayal`.
+  Ultimatum: white peace if at war, and `mission_cae_shadow_of_the_bomb` (20 years) on the Legion side.
+- **Republican rebels / Rangers Behind the Lines** use `particularist_rebels` (the mod has no
+  republican rebel type).
+- **Offer events** were scripted afterwards (§15); A Deal with the Enclave is now an offer to the Enclave.
+
+---
+
+## 15. Offer events implementation status
+
+File: `events/Mission - Hooks.txt` (namespace `fallout_mission_hooks`), loc in
+`localisation/missions/fallout_mission_hooks_l_english.yml`.
+
+**How it works.** A mission sends the offer with `country_event` from the asker's scope, so the
+answering country sees the asker as `FROM`. Accept/refuse sets the global flag
+`hook_<offer>_accepted` / `hook_<offer>_refused`, runs the offer's effect, and sends the asker a reply
+(`.90` accepted, `.91` refused). The offer is sent by the mission **before** the asking one, so the
+answer is in by the time the asking mission is reached. Acceptance produces the asking mission's goal
+(an alliance, a subject, faction membership) or is accepted by its trigger directly; a refusal leaves
+the normal goal, so no tree is ever blocked. No time limit is needed: AI answers at once, and humans
+get the usual event timeout.
+
+| Id | Offer | Sent by | Asked of | Accept | Refuse | Asking mission |
+|---|---|---|---|---|---|---|
+| .1 | `khans_call` | NCR_alliance_of_necessity | `is_great_khans` | alliance + NCR Faction | - | NCR_call_the_khans |
+| .2 | `bos_pact` | NCR_the_generals_council | `is_brotherhood_power` | alliance | - | NCR_the_brotherhood_pact |
+| .3 | `bos_nonaggression` | CAE_white_legs_unleashed | `is_brotherhood_power` | truce | - | CAE_deal_with_the_brotherhood (flag) |
+| .4 | `enclave_deal` | NCR_the_brotherhood_pact | `is_enclave_power` | flag | flag | NCR_deal_with_the_enclave (waits for either answer; reward depends on it) |
+| .5 | `shi_protection` | NCR_crown_the_emperor, CAE_hub_and_boneyard | `is_shi_power` | becomes asker's vassal | asker gets a 10-year `cb_vassalize_mission` | NCR_san_francisco, CAE_eotl_san_francisco |
+| .6 | `white_legs_tribute` | CAE_break_the_rangers (Tree 1) | `is_white_legs` | becomes tributary | asker gets the CB | CAE_white_legs_tribute |
+| .7 | `free_cities` | NCR_deal_with_the_enclave | `is_free_city` | alliance | - | NCR_the_free_cities |
+| .8 | `tribes_join` | NCR_free_the_tribes (in its effect) | `is_arizona_tribe` | NCR Faction | - | (gift, no asking mission) |
+| .9 | `raiders_coin` | CAE_cf_arm_the_raiders (in its effect) | `is_mojave_raider` | raider gets 100 treasury; NCR side gets the raider malus | - | (gift; if no raider nation exists, the malus applies directly) |
+
+AI weights read roles where they exist: Purist Enclave always refuses `.4` and Reformist is twice as
+likely to accept; Khans refuse `.1` after the Bitter Springs massacre or when allied to the Legion;
+nobody accepts while at war with the asker.
+
+Not scripted (they would change Tree 1 behaviour): **A Deal with House** (NCR asks New Vegas) and the
+Mojave towns' **protection request** to the NCR. Event `fallout_mission_mojave.55` was removed: the
+Enclave deal is now this offer.

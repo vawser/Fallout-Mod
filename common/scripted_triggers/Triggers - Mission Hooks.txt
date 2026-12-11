@@ -176,3 +176,11 @@ is_mojave_winner = {
         has_country_modifier = mission_cae_mars_triumphant
     }
 }
+
+# Some country holds the Tree 3 role ROLE (new_california_empire, ncr_state,
+# legion_reborn, empire_of_the_legion).
+mojave_role_exists = {
+    any_country = {
+        has_country_modifier = mission_role_$ROLE$
+    }
+}

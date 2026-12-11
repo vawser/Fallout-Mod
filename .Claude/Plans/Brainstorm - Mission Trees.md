@@ -245,7 +245,7 @@ These no longer stand in for unique trees. They become regional columns or inspi
 
 ## 4. Suggested order
 
-1. **Mojave War pack (NCR + CAE)**: Tree 1 and Tree 2 (outcome pairs + Cold Front) scripted; Tree 3 (follow-ons) designed. Built with the shared library, flag convention and act swaps as
+1. **Mojave War pack (NCR + CAE)**: Tree 1, Tree 2 (outcome pairs + Cold Front) and Tree 3 (follow-ons) scripted. Built with the shared library, flag convention and act swaps as
    part of it.
 2. **Coverage report tool**, to fix the pack lists and classes.
 3. **Generic fallback** wired to `has_unique_mission_tree`.

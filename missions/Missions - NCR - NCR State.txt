@@ -1,0 +1,603 @@
+#--------------------------------------
+# NCR - Tree 3: NCR State (martial law, from Republic in Peril)
+# Design: .Claude/Plans/Design - Mission Trees - NCR and Legion.md, sections 11.4 and 11.7
+# Paired with Missions - Caesar's Legion - Empire of the Legion.txt
+# Flashpoints: shady_sands_reconquest, the_bomb, brotherhood_alliance
+# Keyed to the role mission_role_ncr_state. The tree ends with The Question of Elections.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Junta
+#--------------------------------------
+fallout_ncrs_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_ncr_state
+	}
+
+	has_country_shield = yes
+
+	NCR_the_generals_council = {
+		icon = mission_ncr_trooper
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			legitimacy = 50
+			army_tradition = 30
+		}
+
+		effect = {
+			custom_tooltip = HOOK_OFFER_SENT_TT
+			every_country = {
+				limit = {
+					is_brotherhood_power = yes
+					NOT = { war_with = ROOT }
+					NOT = { is_subject_of = ROOT }
+				}
+				country_event = { id = fallout_mission_hooks.2 }
+			}
+			add_mil_power = 75
+			add_legitimacy = 10
+		}
+	}
+
+	NCR_curfew_and_loyalty_oaths = {
+		icon = mission_jail
+		position = 2
+
+		required_missions = {
+			NCR_the_generals_council
+		}
+
+		trigger = {
+			NOT = { num_of_rebel_armies = 1 }
+			stability = 1
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncrs_curfew
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_purge_the_collaborators = {
+		icon = mission_prisoner_1
+		position = 3
+
+		required_missions = {
+			NCR_curfew_and_loyalty_oaths
+		}
+
+		trigger = {
+			legitimacy = 70
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_modifier = mission_ncr_barons_bought }
+				remove_country_modifier = mission_ncr_barons_bought
+			}
+			add_estate_loyalty = {
+				estate = estate_traders
+				loyalty = -10
+			}
+			add_adm_power = 100
+			add_stability = 1
+		}
+	}
+
+	# Capstone: event decides Restore Democracy or The State Endures. The tree ends here.
+	NCR_question_of_elections = {
+		icon = mission_usa_flag
+		position = 5
+
+		required_missions = {
+			NCR_purge_the_collaborators
+			NCR_retake_shady_sands
+		}
+
+		trigger = {
+			stability = 2
+			owns = 1202
+			NOT = {
+				any_country = {
+					is_mojave_legion = yes
+					war_with = ROOT
+				}
+			}
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave.56 }
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Reconquest
+#--------------------------------------
+fallout_ncrs_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_ncr_state
+	}
+
+	has_country_shield = yes
+
+	NCR_hold_the_line = {
+		icon = mission_barbed_wall_2
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 4
+				has_fort_building = yes
+				region = california_region
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncrs_hold_the_line
+				duration = 10950
+			}
+		}
+	}
+
+	# Flashpoint: shady_sands_reconquest. If the Empire fortified Shady Sands first, it needs a seasoned army.
+	NCR_retake_shady_sands = {
+		icon = mission_barbed_wall
+		position = 2
+
+		required_missions = {
+			NCR_hold_the_line
+		}
+
+		trigger = {
+			owns = 1202
+			if = {
+				limit = { has_flashpoint = { NAME = shady_sands_reconquest TAG = CAE } }
+				army_tradition = 60
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1202
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = shady_sands_reconquest TAG = CAE } }
+				add_prestige = 30
+			}
+			else = {
+				set_flashpoint_winner = { NAME = shady_sands_reconquest TAG = NCR }
+				add_prestige = 15
+			}
+			clr_global_flag = mojave_shady_sands_fallen
+			add_legitimacy = 15
+		}
+	}
+
+	NCR_back_to_the_mojave_outpost = {
+		icon = mission_ncr_outpost
+		position = 3
+
+		required_missions = {
+			NCR_retake_shady_sands
+		}
+
+		trigger = {
+			owns = 266
+		}
+		provinces_to_highlight = {
+			province_id = 266
+		}
+
+		effect = {
+			266 = { add_base_manpower = 1 }
+			add_army_tradition = 10
+		}
+	}
+
+	NCR_fourth_battle_of_hoover_dam = {
+		icon = mission_hoover_dam_patrol
+		position = 4
+
+		required_missions = {
+			NCR_back_to_the_mojave_outpost
+		}
+
+		trigger = {
+			owns = 267
+			NOT = {
+				any_country = {
+					is_mojave_legion = yes
+					war_with = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			set_global_flag = mojave_fourth_battle_ncr
+			add_prestige = 30
+			add_legitimacy = 10
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: War Economy
+#--------------------------------------
+fallout_ncrs_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_ncr_state
+	}
+
+	has_country_shield = yes
+
+	NCR_total_mobilisation = {
+		icon = mission_army_barracks
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			manpower_percentage = 0.8
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncrs_total_mobilisation
+				duration = 10950
+			}
+		}
+	}
+
+	NCR_factories_of_the_republic = {
+		icon = mission_factory
+		position = 2
+
+		required_missions = {
+			NCR_total_mobilisation
+		}
+
+		trigger = {
+			treasury = 400
+		}
+
+		effect = {
+			add_treasury = -200
+			add_country_modifier = {
+				name = mission_ncrs_factories
+				duration = -1
+			}
+		}
+	}
+
+	NCR_the_pops_return = {
+		icon = mission_shelters
+		position = 3
+
+		required_missions = {
+			NCR_factories_of_the_republic
+		}
+
+		trigger = {
+			owns = 1202
+			stability = 1
+		}
+
+		effect = {
+			custom_tooltip = NCR_THE_POPS_RETURN_TT
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						region = california_region
+						is_core = ROOT
+					}
+					upgrade_pop = { TYPE = wastelander }
+				}
+			}
+			capital_scope = { add_base_tax = 2 }
+		}
+	}
+
+	NCR_end_rationing = {
+		icon = mission_meat
+		position = 4
+
+		required_missions = {
+			NCR_the_pops_return
+		}
+
+		trigger = {
+			stability = 2
+			NOT = { inflation = 10 }
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_modifier = mission_ncr_rationing }
+				remove_country_modifier = mission_ncr_rationing
+			}
+			add_stability = 1
+			add_legitimacy = 10
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Desperate Measures
+#--------------------------------------
+fallout_ncrs_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_ncr_state
+	}
+
+	has_country_shield = yes
+
+	NCR_rangers_behind_the_lines = {
+		icon = mission_valley
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			any_country = {
+				is_mojave_legion = yes
+				ROOT = {
+					has_spy_network_in = {
+						who = PREV
+						value = 60
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = NCR_RANGERS_BEHIND_THE_LINES_TT
+			every_country = {
+				limit = {
+					is_mojave_legion = yes
+					ROOT = {
+						has_spy_network_in = {
+							who = PREV
+							value = 60
+						}
+					}
+				}
+				random_owned_province = {
+					limit = { is_capital = no }
+					spawn_rebels = {
+						type = particularist_rebels
+						size = 2
+					}
+				}
+			}
+		}
+	}
+
+	# Flashpoint: the_bomb. If the Empire denied us first, restart the program instead.
+	NCR_ncrs_the_bomb = {
+		icon = mission_repconn_rocket
+		position = 2
+
+		required_missions = {
+			NCR_rangers_behind_the_lines
+		}
+
+		trigger = {
+			has_country_modifier = nuclear_weapons_programme
+			if = {
+				limit = { NOT = { has_flashpoint = { NAME = the_bomb TAG = CAE } } }
+				check_variable = {
+					which = nuke_stockpile
+					value = 1
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = the_bomb TAG = CAE } }
+				add_mil_power = 100
+			}
+			else = {
+				set_flashpoint_winner = { NAME = the_bomb TAG = NCR }
+				change_variable = {
+					which = nuke_stockpile
+					value = 1
+				}
+				custom_tooltip = MOJAVE_ADD_WARHEAD_TT
+			}
+		}
+	}
+
+	# Event: Strike, Ultimatum or Stand down (section 11.7)
+	NCR_nuclear_ultimatum = {
+		icon = mission_radioactive_waste
+		position = 3
+
+		required_missions = {
+			NCR_ncrs_the_bomb
+		}
+
+		trigger = {
+			check_variable = {
+				which = nuke_stockpile
+				value = 1
+			}
+			NOT = { has_country_modifier = nuclear_strike_cooldown }
+			any_country = { is_mojave_legion = yes }
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave.54 }
+		}
+	}
+}
+
+#--------------------------------------
+# Column 5: Unlikely Allies
+#--------------------------------------
+fallout_ncrs_column_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_ncr_state
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: brotherhood_alliance. If the Empire brought the Brotherhood to heel first,
+	# hold Lost Hills instead.
+	NCR_the_brotherhood_pact = {
+		icon = mission_bos_head_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = brotherhood_alliance TAG = CAE } }
+				1205 = { owned_by_root_or_subject = yes }
+			}
+			else = {
+				any_country = {
+					is_brotherhood_power = yes
+					alliance_with = ROOT
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = HOOK_OFFER_SENT_TT
+			every_country = {
+				limit = {
+					is_enclave_power = yes
+					NOT = { war_with = ROOT }
+					NOT = { is_subject_of = ROOT }
+				}
+				country_event = { id = fallout_mission_hooks.4 }
+			}
+			if = {
+				limit = { has_flashpoint = { NAME = brotherhood_alliance TAG = CAE } }
+				add_mil_power = 100
+			}
+			else = {
+				set_flashpoint_winner = { NAME = brotherhood_alliance TAG = NCR }
+				set_global_flag = hook_bos_ncr_pact
+				if = {
+					limit = { NOT = { has_country_flag = schematic_t51_power_armor } }
+					set_country_flag = schematic_t51_power_armor
+				}
+				else = {
+					add_mil_power = 100
+				}
+			}
+		}
+	}
+
+	# Offer sent by NCR_the_brotherhood_pact (fallout_mission_hooks.4). Completes once the
+	# Enclave has answered (or none exists); the reward depends on the answer.
+	NCR_deal_with_the_enclave = {
+		icon = mission_enclave
+		position = 2
+
+		required_missions = {
+			NCR_the_brotherhood_pact
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NCR_ENCLAVE_ANSWERED_TT
+				OR = {
+					has_global_flag = hook_enclave_deal_accepted
+					has_global_flag = hook_enclave_deal_refused
+					NOT = { any_country = { is_enclave_power = yes } }
+				}
+			}
+			stability = 1
+		}
+
+		effect = {
+			custom_tooltip = HOOK_OFFER_SENT_TT
+			every_country = {
+				limit = {
+					is_free_city = yes
+					NOT = { war_with = ROOT }
+					NOT = { is_subject_of = ROOT }
+				}
+				country_event = { id = fallout_mission_hooks.7 }
+			}
+			if = {
+				limit = { has_global_flag = hook_enclave_deal_accepted }
+				set_global_flag = hook_enclave_ncr_deal
+				add_country_modifier = {
+					name = mission_ncrs_enclave_aid
+					duration = 10950
+				}
+				add_legitimacy = -10
+			}
+			else = {
+				add_legitimacy = 10
+				add_prestige = 10
+			}
+		}
+	}
+
+	NCR_the_free_cities = {
+		icon = mission_vault_door
+		position = 3
+
+		required_missions = {
+			NCR_deal_with_the_enclave
+		}
+
+		trigger = {
+			calc_true_if = {
+				all_country = {
+					is_free_city = yes
+					OR = {
+						alliance_with = ROOT
+						is_subject_of = ROOT
+						has_country_modifier = member_of_ncr
+					}
+				}
+				amount = 2
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ncrs_free_cities
+				duration = -1
+			}
+		}
+	}
+}

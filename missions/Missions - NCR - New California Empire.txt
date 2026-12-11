@@ -1,0 +1,708 @@
+#--------------------------------------
+# NCR - Tree 3: New California Empire (Hawk victory, from Bear Ascendant)
+# Design: .Claude/Plans/Design - Mission Trees - NCR and Legion.md, section 11.3
+# Paired with Missions - Caesar's Legion - Legion Reborn.txt
+# Flashpoints: denver, third_battle, republican_ghost
+# Keyed to the role mission_role_new_california_empire (survives the change to X03).
+# The tree ends with Pax Californiana.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Imperial Court
+#--------------------------------------
+fallout_nce_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_new_california_empire
+	}
+
+	has_country_shield = yes
+
+	# Forms the New Californian Empire (X03) if it does not exist yet, and crowns an emperor
+	NCR_crown_the_emperor = {
+		icon = mission_ncr_statue
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			stability = 1
+			prestige = 50
+		}
+
+		effect = {
+			custom_tooltip = HOOK_OFFER_SENT_TT
+			every_country = {
+				limit = {
+					is_shi_power = yes
+					NOT = { war_with = ROOT }
+					NOT = { is_subject_of = ROOT }
+				}
+				country_event = { id = fallout_mission_hooks.5 }
+			}
+			custom_tooltip = NCR_CROWN_THE_EMPEROR_TT
+			if = {
+				limit = {
+					NOT = { exists = X03 }
+					NOT = { tag = X03 }
+					NOT = { is_unswitchable_nation = yes }
+				}
+				change_tag = X03
+				set_government_rank = 3
+				west_coast_superregion = {
+					limit = { NOT = { owned_by = ROOT } }
+					add_permanent_claim = ROOT
+				}
+				if = {
+					limit = { NOT = { has_country_modifier = wasteland_conqueror } }
+					add_country_modifier = {
+						name = wasteland_conqueror
+						duration = -1
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { government = monarchy } }
+				change_government_effect = {
+					TYPE = monarchy
+					REFORM = autocracy_reform
+					LEGACY = autocracy_legacy
+				}
+			}
+			add_prestige = 25
+		}
+	}
+
+	NCR_an_imperial_senate = {
+		icon = mission_government_ruins
+		position = 2
+
+		required_missions = {
+			NCR_crown_the_emperor
+		}
+
+		trigger = {
+			legitimacy = 60
+			estate_loyalty = {
+				estate = estate_bureaucrats
+				loyalty = 50
+			}
+		}
+
+		effect = {
+			add_estate_loyalty = {
+				estate = estate_citizens
+				loyalty = 10
+			}
+			add_country_modifier = {
+				name = mission_nce_imperial_senate
+				duration = 10950
+			}
+		}
+	}
+
+	# Flashpoint: republican_ghost. If the Legion armed the republicans first, put the rising down.
+	NCR_the_republican_ghost = {
+		icon = mission_usa_flag
+		position = 3
+
+		required_missions = {
+			NCR_an_imperial_senate
+		}
+
+		trigger = {
+			legitimacy = 70
+			stability = 1
+			if = {
+				limit = { has_flashpoint = { NAME = republican_ghost TAG = CAE } }
+				NOT = { num_of_rebel_armies = 1 }
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = republican_ghost TAG = CAE } }
+				add_legitimacy = 10
+				add_army_tradition = 10
+			}
+			else = {
+				set_flashpoint_winner = { NAME = republican_ghost TAG = NCR }
+				add_country_modifier = {
+					name = mission_nce_republicans_coopted
+					duration = 10950
+				}
+			}
+		}
+	}
+
+	NCR_imperial_succession = {
+		icon = mission_kings
+		position = 4
+
+		required_missions = {
+			NCR_the_republican_ghost
+		}
+
+		trigger = {
+			has_heir = yes
+			legitimacy = 80
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nce_imperial_succession
+				duration = -1
+			}
+		}
+	}
+
+	# Capstone: the tree ends here
+	NCR_pax_californiana = {
+		icon = mission_ncr_statue
+		position = 6
+
+		required_missions = {
+			NCR_imperial_succession
+			NCR_nce_denver
+			NCR_san_francisco
+			NCR_third_battle_of_hoover_dam
+		}
+
+		trigger = {
+			stability = 3
+			owns = 1251
+			owns = 267
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1251
+				province_id = 267
+			}
+		}
+
+		effect = {
+			add_prestige = 50
+			add_country_modifier = {
+				name = mission_nce_pax_californiana
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: The Eastern Marches
+#--------------------------------------
+fallout_nce_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_new_california_empire
+	}
+
+	has_country_shield = yes
+
+	NCR_the_arizona_provinces = {
+		icon = mission_wasteland_2
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 20
+				region = arizona_region
+			}
+		}
+		provinces_to_highlight = {
+			region = arizona_region
+			NOT = { owned_by = ROOT }
+		}
+
+		effect = {
+			arizona_region = {
+				limit = {
+					owned_by = ROOT
+					NOT = { is_core = ROOT }
+				}
+				add_core = ROOT
+			}
+		}
+	}
+
+	NCR_new_mexico = {
+		icon = mission_street_2
+		position = 2
+
+		required_missions = {
+			NCR_the_arizona_provinces
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 8
+				region = new_mexico_region
+			}
+		}
+		provinces_to_highlight = {
+			region = new_mexico_region
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			add_adm_power = 50
+			colorado_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	# Flashpoint: denver. If the Legion took Denver first, it needs a seasoned army.
+	NCR_nce_denver = {
+		icon = mission_rubble_1
+		position = 3
+
+		required_missions = {
+			NCR_new_mexico
+		}
+
+		trigger = {
+			owns = 1251
+			if = {
+				limit = { has_flashpoint = { NAME = denver TAG = CAE } }
+				army_tradition = 50
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1251
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = denver TAG = CAE } }
+				add_prestige = 20
+			}
+			else = {
+				set_flashpoint_winner = { NAME = denver TAG = NCR }
+			}
+			1251 = {
+				add_core = ROOT
+				add_base_production = 1
+			}
+		}
+	}
+
+	NCR_the_texas_frontier = {
+		icon = mission_wasteland_1
+		position = 4
+
+		required_missions = {
+			NCR_nce_denver
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 5
+				region = texas_region
+			}
+		}
+		provinces_to_highlight = {
+			region = texas_region
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			texas_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	NCR_the_great_river = {
+		icon = mission_river
+		position = 5
+
+		required_missions = {
+			NCR_the_texas_frontier
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 8
+				OR = {
+					region = kansas_region
+					region = nebraska_region
+					region = oklahoma_region
+					region = missouri_region
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nce_great_river
+				duration = 10950
+			}
+		}
+	}
+
+	# Optional: a foothold on the east coast
+	NCR_sea_to_sea = {
+		icon = mission_blockade
+		position = 6
+
+		required_missions = {
+			NCR_the_great_river
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 1
+				superregion = east_coast_superregion
+			}
+		}
+
+		effect = {
+			add_prestige = 50
+			add_country_modifier = {
+				name = mission_nce_sea_to_sea
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The Pacific
+#--------------------------------------
+fallout_nce_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_new_california_empire
+	}
+
+	has_country_shield = yes
+
+	NCR_san_francisco = {
+		icon = mission_street_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			OR = {
+				1120 = { owned_by_root_or_subject = yes }
+				any_country = {
+					is_shi_power = yes
+					is_subject_of = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1120
+		}
+
+		effect = {
+			set_global_flag = hook_shi_sf_taken_by_ncr
+			add_dip_power = 75
+			add_prestige = 15
+		}
+	}
+
+	NCR_navarro_and_the_enclave = {
+		icon = mission_enclave
+		position = 2
+
+		required_missions = {
+			NCR_san_francisco
+		}
+
+		trigger = {
+			871 = { owned_by_root_or_subject = yes }
+		}
+		provinces_to_highlight = {
+			province_id = 871
+		}
+
+		effect = {
+			set_global_flag = hook_enclave_navarro_taken
+			if = {
+				limit = { NOT = { has_country_flag = schematic_vertibird } }
+				set_country_flag = schematic_vertibird
+			}
+			else = {
+				add_mil_power = 100
+			}
+		}
+	}
+
+	NCR_oregon_and_washington = {
+		icon = mission_woods_1
+		position = 3
+
+		required_missions = {
+			NCR_navarro_and_the_enclave
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				OR = {
+					region = oregon_region
+					region = washington_region
+				}
+			}
+		}
+
+		effect = {
+			add_prestige = 20
+			add_country_modifier = {
+				name = mission_nce_pacific_northwest
+				duration = 10950
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: The Imperial Army
+#--------------------------------------
+fallout_nce_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_new_california_empire
+	}
+
+	has_country_shield = yes
+
+	NCR_vertibird_squadrons = {
+		icon = mission_hangers
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			has_country_flag = schematic_vertibird
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nce_vertibirds
+				duration = -1
+			}
+		}
+	}
+
+	NCR_power_armour_corps = {
+		icon = mission_bos_power_armour
+		position = 2
+
+		required_missions = {
+			NCR_vertibird_squadrons
+		}
+
+		trigger = {
+			OR = {
+				has_country_flag = schematic_t51_power_armor
+				has_country_flag = schematic_t60_power_armor
+				has_country_flag = schematic_t65_power_armor
+				has_country_flag = schematic_x01_power_armor
+				has_country_flag = schematic_hellfire_power_armor
+				has_country_flag = schematic_tesla_power_armor
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nce_power_armour_corps
+				duration = -1
+			}
+		}
+	}
+
+	NCR_nce_the_bomb = {
+		icon = mission_repconn_rocket
+		position = 3
+
+		required_missions = {
+			NCR_power_armour_corps
+		}
+
+		trigger = {
+			has_country_modifier = nuclear_weapons_programme
+			check_variable = {
+				which = nuke_stockpile
+				value = 1
+			}
+		}
+
+		effect = {
+			change_variable = {
+				which = nuke_stockpile
+				value = 1
+			}
+			custom_tooltip = MOJAVE_ADD_WARHEAD_TT
+			add_prestige = 20
+		}
+	}
+
+	NCR_imperial_legions = {
+		icon = mission_army_barracks
+		position = 4
+
+		required_missions = {
+			NCR_nce_the_bomb
+		}
+
+		trigger = {
+			army_size_percentage = 1
+			army_tradition = 60
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nce_imperial_legions
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 5: Old Enemies
+#--------------------------------------
+fallout_nce_column_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_new_california_empire
+	}
+
+	has_country_shield = yes
+
+	NCR_the_brotherhood_submits = {
+		icon = mission_bos_power_armour_head
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NCR_BROTHERHOOD_SUBMITS_TT
+				NOT = {
+					any_country = {
+						is_brotherhood_power = yes
+						NOT = { is_subject_of = ROOT }
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						1205 = { owned_by_root_or_subject = yes }
+						424 = { owned_by_root_or_subject = yes }
+					}
+				}
+				set_global_flag = hook_bos_lost_hills_taken
+			}
+			if = {
+				limit = { NOT = { has_country_flag = schematic_t51_power_armor } }
+				set_country_flag = schematic_t51_power_armor
+			}
+			else = {
+				add_mil_power = 100
+			}
+		}
+	}
+
+	# Flashpoint: third_battle. Hold the Dam after a war with the Legion (or with no Legion left).
+	# If the Legion took the Dam first, take it back.
+	NCR_third_battle_of_hoover_dam = {
+		icon = mission_hoover_dam_patrol
+		position = 2
+
+		required_missions = {
+			NCR_the_brotherhood_submits
+		}
+
+		trigger = {
+			owns = 267
+			NOT = {
+				any_country = {
+					is_mojave_legion = yes
+					war_with = ROOT
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = MOJAVE_WON_WAR_OR_NO_LEGION_TT
+				OR = {
+					NOT = { mojave_role_exists = { ROLE = legion_reborn } }
+					any_country = {
+						is_mojave_legion = yes
+						truce_with = ROOT
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = third_battle TAG = CAE } }
+				add_prestige = 30
+				add_army_tradition = 15
+			}
+			else = {
+				set_flashpoint_winner = { NAME = third_battle TAG = NCR }
+				add_prestige = 20
+			}
+		}
+	}
+
+	NCR_the_legions_end = {
+		icon = mission_legion_skeleton
+		position = 3
+
+		required_missions = {
+			NCR_third_battle_of_hoover_dam
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NCR_THE_LEGIONS_END_TT
+				NOT = {
+					any_country = {
+						is_mojave_legion = yes
+						num_of_cities = 10
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_prestige = 50
+			add_legitimacy = 20
+			set_global_flag = mojave_legion_ended
+		}
+	}
+}

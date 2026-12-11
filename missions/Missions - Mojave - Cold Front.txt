@@ -540,14 +540,34 @@ fallout_cae_cold_column_2 = {
 			treasury = 200
 		}
 
+		# Offer to the raiders (fallout_mission_hooks.9): if one takes the coin, the NCR side
+		# gets the raider malus. With no raider nation left, the Legion arms raiders directly.
 		effect = {
 			add_treasury = -100
-			set_global_flag = hook_raiders_armed_by_legion
-			every_country = {
-				limit = { is_mojave_ncr = yes }
-				add_country_modifier = {
-					name = mission_ncr_cf_raiders_armed
-					duration = 3650
+			if = {
+				limit = {
+					any_country = {
+						is_mojave_raider = yes
+						NOT = { war_with = ROOT }
+					}
+				}
+				custom_tooltip = HOOK_OFFER_SENT_TT
+				every_country = {
+					limit = {
+						is_mojave_raider = yes
+						NOT = { war_with = ROOT }
+					}
+					country_event = { id = fallout_mission_hooks.9 }
+				}
+			}
+			else = {
+				set_global_flag = hook_raiders_armed_by_legion
+				every_country = {
+					limit = { is_mojave_ncr = yes }
+					add_country_modifier = {
+						name = mission_ncr_cf_raiders_armed
+						duration = 3650
+					}
 				}
 			}
 		}

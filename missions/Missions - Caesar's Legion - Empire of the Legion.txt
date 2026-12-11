@@ -1,0 +1,698 @@
+#--------------------------------------
+# Caesar's Legion - Tree 3: Empire of the Legion (from Mars Triumphant or Legion Reborn)
+# Design: .Claude/Plans/Design - Mission Trees - NCR and Legion.md, section 11.4
+# Paired with Missions - NCR - NCR State.txt
+# Flashpoints: shady_sands_reconquest, the_bomb, brotherhood_alliance
+# Keyed to the role mission_role_empire_of_the_legion (survives the change to X01).
+# The tree ends with Pax Martis.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Imperial Rome
+#--------------------------------------
+fallout_eotl_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_empire_of_the_legion
+	}
+
+	has_country_shield = yes
+
+	# Choice event: Shady Sands, New Vegas or Flagstaff
+	CAE_the_imperial_capital = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			OR = {
+				owns = 1202
+				owns = 1200
+				owns = 879
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1202
+				province_id = 1200
+				province_id = 879
+			}
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave.52 }
+		}
+	}
+
+	CAE_eotl_imperial_succession = {
+		icon = mission_legion_cross
+		position = 2
+
+		required_missions = {
+			CAE_the_imperial_capital
+		}
+
+		trigger = {
+			has_heir = yes
+			legitimacy = 80
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_eotl_imperial_succession
+				duration = -1
+			}
+		}
+	}
+
+	CAE_deification_of_caesar = {
+		icon = mission_legion_fire
+		position = 3
+
+		required_missions = {
+			CAE_eotl_imperial_succession
+		}
+
+		trigger = {
+			legitimacy = 90
+			prestige = 50
+		}
+
+		effect = {
+			add_government_power = {
+				mechanic_type = legion_bloodlust_mechanic
+				power_type = legion_bloodlust
+				value = 25
+			}
+			add_country_modifier = {
+				name = mission_eotl_divine_caesar
+				duration = -1
+			}
+		}
+	}
+
+	# Capstone: the tree ends here
+	CAE_pax_martis = {
+		icon = mission_legion_camp
+		position = 6
+
+		required_missions = {
+			CAE_deification_of_caesar
+			CAE_eotl_hold_shady_sands
+			CAE_bread_and_games
+		}
+
+		trigger = {
+			stability = 2
+			legitimacy = 90
+			is_at_war = no
+		}
+
+		effect = {
+			add_prestige = 50
+			add_country_modifier = {
+				name = mission_eotl_pax_martis
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Pacify the West Coast
+#--------------------------------------
+fallout_eotl_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_empire_of_the_legion
+	}
+
+	has_country_shield = yes
+
+	CAE_core_california = {
+		icon = mission_legion_skeleton
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				region = california_region
+			}
+		}
+		provinces_to_highlight = {
+			region = california_region
+			NOT = { owned_by = ROOT }
+		}
+
+		effect = {
+			california_region = {
+				limit = {
+					owned_by = ROOT
+					NOT = { is_core = ROOT }
+				}
+				add_core = ROOT
+			}
+		}
+	}
+
+	# Flashpoint: shady_sands_reconquest. Fortify Shady Sands before the NCR State retakes it;
+	# if it already has, take it back.
+	CAE_eotl_hold_shady_sands = {
+		icon = mission_barbed_wall
+		position = 2
+
+		required_missions = {
+			CAE_core_california
+		}
+
+		trigger = {
+			owns = 1202
+			if = {
+				limit = { NOT = { has_flashpoint = { NAME = shady_sands_reconquest TAG = NCR } } }
+				1202 = { has_fort_building = yes }
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1202
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = shady_sands_reconquest TAG = NCR } }
+				add_prestige = 25
+				add_legitimacy = 10
+			}
+			else = {
+				set_flashpoint_winner = { NAME = shady_sands_reconquest TAG = CAE }
+				1202 = { add_base_manpower = 1 }
+			}
+		}
+	}
+
+	CAE_hub_and_boneyard = {
+		icon = mission_rubble_2
+		position = 3
+
+		required_missions = {
+			CAE_eotl_hold_shady_sands
+		}
+
+		trigger = {
+			owns = 1207
+			owns = 409
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1207
+				province_id = 409
+			}
+		}
+
+		effect = {
+			custom_tooltip = HOOK_OFFER_SENT_TT
+			every_country = {
+				limit = {
+					is_shi_power = yes
+					NOT = { war_with = ROOT }
+					NOT = { is_subject_of = ROOT }
+				}
+				country_event = { id = fallout_mission_hooks.5 }
+			}
+			add_country_modifier = {
+				name = mission_eotl_hub_trade
+				duration = 10950
+			}
+		}
+	}
+
+	CAE_eotl_san_francisco = {
+		icon = mission_street_1
+		position = 4
+
+		required_missions = {
+			CAE_hub_and_boneyard
+		}
+
+		trigger = {
+			OR = {
+				1120 = { owned_by_root_or_subject = yes }
+				any_country = {
+					is_shi_power = yes
+					is_subject_of = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1120
+		}
+
+		effect = {
+			set_global_flag = hook_shi_sf_taken_by_legion
+			add_prestige = 20
+			add_dip_power = 50
+		}
+	}
+
+	CAE_the_north = {
+		icon = mission_vault_entrance
+		position = 5
+
+		required_missions = {
+			CAE_eotl_san_francisco
+		}
+
+		trigger = {
+			1227 = { owned_by_root_or_subject = yes }
+			1223 = { owned_by_root_or_subject = yes }
+			1216 = { owned_by_root_or_subject = yes }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1227
+				province_id = 1223
+				province_id = 1216
+			}
+		}
+
+		effect = {
+			set_global_flag = hook_north_legion_invasion
+			add_prestige = 20
+			oregon_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	CAE_eotl_oregon = {
+		icon = mission_woods_1
+		position = 6
+
+		required_missions = {
+			CAE_the_north
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 8
+				region = oregon_region
+			}
+		}
+		provinces_to_highlight = {
+			region = oregon_region
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_eotl_northern_frontier
+				duration = 10950
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The Slave Empire
+#--------------------------------------
+fallout_eotl_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_empire_of_the_legion
+	}
+
+	has_country_shield = yes
+
+	CAE_colonies_of_legionaries = {
+		icon = mission_shelters
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 15
+				region = california_region
+			}
+		}
+
+		effect = {
+			custom_tooltip = CAE_COLONIES_OF_LEGIONARIES_TT
+			hidden_effect = {
+				every_owned_province = {
+					limit = { region = california_region }
+					upgrade_pop = { TYPE = legion }
+				}
+			}
+		}
+	}
+
+	CAE_roads_of_the_empire = {
+		icon = mission_road
+		position = 2
+
+		required_missions = {
+			CAE_colonies_of_legionaries
+		}
+
+		trigger = {
+			owns = 266
+			treasury = 400
+		}
+		provinces_to_highlight = {
+			province_id = 266
+		}
+
+		effect = {
+			add_treasury = -200
+			add_country_modifier = {
+				name = mission_eotl_roads_of_the_empire
+				duration = -1
+			}
+		}
+	}
+
+	# Event: suppress the revolt or free the slaves
+	CAE_great_slave_revolt = {
+		icon = mission_prisoner_2
+		position = 3
+
+		required_missions = {
+			CAE_roads_of_the_empire
+		}
+
+		trigger = {
+			has_slavery_allowed = yes
+			army_size_percentage = 0.9
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave.53 }
+		}
+	}
+
+	CAE_bread_and_games = {
+		icon = mission_slot_machine
+		position = 4
+
+		required_missions = {
+			CAE_great_slave_revolt
+		}
+
+		trigger = {
+			stability = 2
+			NOT = { num_of_rebel_armies = 1 }
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_eotl_bread_and_games
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Enemies of Rome
+#--------------------------------------
+fallout_eotl_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_empire_of_the_legion
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: brotherhood_alliance. Bring every Brotherhood to heel; if the NCR State signed
+	# a pact with them first, take Lost Hills by force.
+	CAE_lost_hills = {
+		icon = mission_bos_scientist
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = brotherhood_alliance TAG = NCR } }
+				1205 = { owned_by_root_or_subject = yes }
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NCR_BROTHERHOOD_SUBMITS_TT
+					NOT = {
+						any_country = {
+							is_brotherhood_power = yes
+							NOT = { is_subject_of = ROOT }
+						}
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1205
+		}
+
+		effect = {
+			if = {
+				limit = { NOT = { has_flashpoint = { NAME = brotherhood_alliance TAG = NCR } } }
+				set_flashpoint_winner = { NAME = brotherhood_alliance TAG = CAE }
+			}
+			if = {
+				limit = { 1205 = { owned_by_root_or_subject = yes } }
+				set_global_flag = hook_bos_lost_hills_taken
+			}
+			if = {
+				limit = { NOT = { has_country_flag = schematic_t51_power_armor } }
+				set_country_flag = schematic_t51_power_armor
+			}
+			else_if = {
+				limit = { NOT = { has_country_flag = schematic_t60_power_armor } }
+				set_country_flag = schematic_t60_power_armor
+			}
+			else = {
+				add_mil_power = 100
+			}
+		}
+	}
+
+	# Flashpoint: the_bomb. Deny the NCR State the bomb, or seize a program of our own.
+	# Reaction "Caesar's Fear": if the NCR State struck us, rebuild.
+	CAE_eotl_the_bomb = {
+		icon = mission_repconn_rocket
+		position = 2
+
+		required_missions = {
+			CAE_lost_hills
+		}
+
+		trigger = {
+			if = {
+				limit = { has_global_flag = mojave_ncr_nuked_legion }
+				stability = 1
+				army_tradition = 40
+			}
+			else_if = {
+				limit = { has_flashpoint = { NAME = the_bomb TAG = NCR } }
+				has_country_modifier = nuclear_weapons_programme
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = CAE_DENY_THE_BOMB_TT
+					OR = {
+						NOT = {
+							any_country = {
+								has_country_modifier = mission_role_ncr_state
+								has_country_modifier = nuclear_weapons_programme
+							}
+						}
+						has_country_modifier = nuclear_weapons_programme
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = mojave_ncr_nuked_legion }
+				capital_scope = {
+					add_base_tax = 2
+					add_base_production = 2
+					add_base_manpower = 1
+				}
+				add_legitimacy = 10
+			}
+			else_if = {
+				limit = { has_flashpoint = { NAME = the_bomb TAG = NCR } }
+				add_mil_power = 100
+			}
+			else = {
+				set_flashpoint_winner = { NAME = the_bomb TAG = CAE }
+				add_prestige = 25
+			}
+		}
+	}
+
+	CAE_the_last_republicans = {
+		icon = mission_dead_man
+		position = 3
+
+		required_missions = {
+			CAE_eotl_the_bomb
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = CAE_THE_LAST_REPUBLICANS_TT
+				NOT = {
+					any_country = {
+						is_mojave_ncr = yes
+						num_of_cities = 10
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_prestige = 50
+			add_legitimacy = 20
+			set_global_flag = mojave_republic_ended
+		}
+	}
+}
+
+#--------------------------------------
+# Column 5: The East
+#--------------------------------------
+fallout_eotl_column_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_empire_of_the_legion
+	}
+
+	has_country_shield = yes
+
+	CAE_the_enclave_question = {
+		icon = mission_enclave
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = CAE_THE_ENCLAVE_QUESTION_TT
+				NOT = {
+					any_country = {
+						is_enclave_power = yes
+						NOT = { alliance_with = ROOT }
+						NOT = { truce_with = ROOT }
+						NOT = { is_subject_of = ROOT }
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_mil_power = 75
+			add_dip_power = 50
+		}
+	}
+
+	CAE_eotl_texas = {
+		icon = mission_wasteland_4
+		position = 2
+
+		required_missions = {
+			CAE_the_enclave_question
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 8
+				region = texas_region
+			}
+		}
+		provinces_to_highlight = {
+			region = texas_region
+			NOT = { owned_by_root_or_subject = yes }
+		}
+
+		effect = {
+			add_prestige = 20
+			texas_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	CAE_eotl_denver = {
+		icon = mission_rubble_1
+		position = 3
+
+		required_missions = {
+			CAE_eotl_texas
+		}
+
+		trigger = {
+			owns = 1251
+		}
+		provinces_to_highlight = {
+			province_id = 1251
+		}
+
+		effect = {
+			1251 = {
+				add_core = ROOT
+				add_base_tax = 1
+				add_base_production = 1
+			}
+		}
+	}
+
+	CAE_the_mississippi = {
+		icon = mission_river
+		position = 4
+
+		required_missions = {
+			CAE_eotl_denver
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 8
+				OR = {
+					region = kansas_region
+					region = nebraska_region
+					region = oklahoma_region
+					region = missouri_region
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_eotl_mississippi
+				duration = 10950
+			}
+		}
+	}
+}

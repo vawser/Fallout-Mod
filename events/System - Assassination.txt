@@ -22,6 +22,20 @@ country_event = {
                 limit = { tag = NCR FROM = { tag = CAE } }
                 set_global_flag = mojave_cae_killed_ncr_leader
             }
+            if = {
+                limit = {
+                    is_mojave_ncr = yes
+                    FROM = { is_mojave_legion = yes }
+                }
+                set_global_flag = mojave_legion_killed_ncr_ruler
+            }
+            if = {
+                limit = {
+                    is_mojave_legion = yes
+                    FROM = { is_mojave_ncr = yes }
+                }
+                set_global_flag = mojave_ncr_killed_legion_ruler
+            }
         }
         kill_ruler = yes
 	}
@@ -48,6 +62,20 @@ country_event = {
             else_if = {
                 limit = { tag = NCR FROM = { tag = CAE } }
                 set_global_flag = mojave_cae_killed_ncr_leader
+            }
+            if = {
+                limit = {
+                    is_mojave_ncr = yes
+                    FROM = { is_mojave_legion = yes }
+                }
+                set_global_flag = mojave_legion_killed_ncr_ruler
+            }
+            if = {
+                limit = {
+                    is_mojave_legion = yes
+                    FROM = { is_mojave_ncr = yes }
+                }
+                set_global_flag = mojave_ncr_killed_legion_ruler
             }
         }
         kill_ruler = yes

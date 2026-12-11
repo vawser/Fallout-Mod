@@ -159,11 +159,7 @@ fallout_ncr_bear_column_1 = {
 				limit = { has_country_modifier = mission_ncr_oligarchic_focus }
 				custom_tooltip = NCR_REPUBLIC_OF_THE_WEST_HAWK_TT
 				add_prestige = 25
-				add_country_modifier = {
-					name = mission_role_new_california_empire
-					duration = -1
-				}
-				swap_non_generic_missions = yes
+				add_mojave_role = { ROLE = new_california_empire }
 			}
 			else = {
 				custom_tooltip = NCR_REPUBLIC_OF_THE_WEST_DOVE_TT
@@ -727,7 +723,7 @@ fallout_ncr_bear_column_5 = {
 							NOT = { is_subject_of_type = tributary_state }
 							NOT = { war_with = ROOT }
 						}
-						set_member_of_faction = { faction = ncr }
+						country_event = { id = fallout_mission_hooks.8 }
 					}
 				}
 			}

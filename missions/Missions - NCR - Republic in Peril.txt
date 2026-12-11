@@ -140,11 +140,7 @@ fallout_ncr_peril_column_1 = {
 					REFORM = ncr_state_reform
 					LEGACY = ncr_state_legacy
 				}
-				add_country_modifier = {
-					name = mission_role_ncr_state
-					duration = -1
-				}
-				swap_non_generic_missions = yes
+				add_mojave_role = { ROLE = ncr_state }
 			}
 			else = {
 				custom_tooltip = NCR_SAVE_THE_REPUBLIC_RALLY_TT
@@ -576,6 +572,15 @@ fallout_ncr_peril_column_5 = {
 		}
 
 		effect = {
+			custom_tooltip = HOOK_OFFER_SENT_TT
+			every_country = {
+				limit = {
+					is_great_khans = yes
+					NOT = { war_with = ROOT }
+					NOT = { is_subject_of = ROOT }
+				}
+				country_event = { id = fallout_mission_hooks.1 }
+			}
 			if = {
 				limit = {
 					any_country = {

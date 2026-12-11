@@ -157,11 +157,7 @@ fallout_cae_triumph_column_1 = {
 				}
 			}
 			add_prestige = 50
-			add_country_modifier = {
-				name = mission_role_empire_of_the_legion
-				duration = -1
-			}
-			swap_non_generic_missions = yes
+			add_mojave_role = { ROLE = empire_of_the_legion }
 		}
 	}
 }
@@ -711,6 +707,15 @@ fallout_cae_triumph_column_5 = {
 		}
 
 		effect = {
+			custom_tooltip = HOOK_OFFER_SENT_TT
+			every_country = {
+				limit = {
+					is_brotherhood_power = yes
+					NOT = { war_with = ROOT }
+					NOT = { is_subject_of = ROOT }
+				}
+				country_event = { id = fallout_mission_hooks.3 }
+			}
 			set_global_flag = hook_zion_white_legs_unleashed
 			every_country = {
 				limit = { is_mojave_ncr = yes }
@@ -730,20 +735,26 @@ fallout_cae_triumph_column_5 = {
 			CAE_white_legs_unleashed
 		}
 
+		# Offer sent by CAE_white_legs_unleashed (fallout_mission_hooks.3); acceptance completes it
 		trigger = {
-			NOT = {
-				any_country = {
-					is_brotherhood_power = yes
-					OR = {
-						war_with = ROOT
-						alliance_with = ROOT
+			OR = {
+				has_global_flag = hook_bos_nonaggression_accepted
+				AND = {
+					NOT = {
+						any_country = {
+							is_brotherhood_power = yes
+							OR = {
+								war_with = ROOT
+								alliance_with = ROOT
+							}
+						}
 					}
-				}
-			}
-			NOT = {
-				any_country = {
-					is_brotherhood_power = yes
-					any_ally = { is_mojave_ncr = yes }
+					NOT = {
+						any_country = {
+							is_brotherhood_power = yes
+							any_ally = { is_mojave_ncr = yes }
+						}
+					}
 				}
 			}
 		}

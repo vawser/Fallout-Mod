@@ -200,3 +200,18 @@ start_cold_front = {
         country_event = { id = fallout_mission_mojave.22 }
     }
 }
+
+# Tree 3: give ROOT a Mojave War role and swap its missions. ROLE is new_california_empire,
+# ncr_state, legion_reborn or empire_of_the_legion. Clears the role-based assassination flags
+# so an assassination from an earlier tree does not complete a Tree 3 mission.
+add_mojave_role = {
+    add_country_modifier = {
+        name = mission_role_$ROLE$
+        duration = -1
+    }
+    hidden_effect = {
+        clr_global_flag = mojave_legion_killed_ncr_ruler
+        clr_global_flag = mojave_ncr_killed_legion_ruler
+    }
+    swap_non_generic_missions = yes
+}
