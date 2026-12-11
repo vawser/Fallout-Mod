@@ -95,6 +95,14 @@ country_event = {
         ai_chance = {
             factor = 40
             modifier = {
+                factor = 0
+                is_isolationist_brotherhood = yes
+            }
+            modifier = {
+                factor = 2
+                is_outreach_brotherhood = yes
+            }
+            modifier = {
                 factor = 2
                 has_opinion = { who = FROM value = 50 }
             }
@@ -150,6 +158,14 @@ country_event = {
 
         ai_chance = {
             factor = 30
+            modifier = {
+                factor = 0
+                is_isolationist_brotherhood = yes
+            }
+            modifier = {
+                factor = 2
+                is_outreach_brotherhood = yes
+            }
             modifier = {
                 factor = 0
                 OR = {
@@ -503,6 +519,352 @@ country_event = {
 	}
 }
 
+
+#--------------------------------------
+# Mojave pack offers (design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 2.3)
+#--------------------------------------
+
+# "House's Protection (New Vegas asks a Mojave town)"
+country_event = {
+	id = fallout_mission_hooks.10
+	title = fallout_mission_hooks.10.title
+	desc = fallout_mission_hooks.10.desc
+    picture = STRIP_CASINO_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.10 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.10.option.a
+
+        set_global_flag = hook_house_protection_accepted
+        clr_global_flag = hook_house_protection_refused
+        FROM = {
+            create_subject = {
+                subject_type = vassal
+                subject = ROOT
+            }
+        }
+        mojave_town_choose_protector = { PROTECTOR = house }
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 30
+            modifier = {
+                factor = 0
+                OR = {
+                    is_subject = yes
+                    has_mojave_protector = { PROTECTOR = ncr }
+                    has_mojave_protector = { PROTECTOR = legion }
+                }
+            }
+            modifier = {
+                factor = 2
+                has_global_flag = mojave_cae_nipton_lottery
+            }
+            modifier = {
+                factor = 0
+                war_with = FROM
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.10.option.b
+
+        set_global_flag = hook_house_protection_refused
+
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "The Nellis Contract (New Vegas asks the Boomers)"
+country_event = {
+	id = fallout_mission_hooks.11
+	title = fallout_mission_hooks.11.title
+	desc = fallout_mission_hooks.11.desc
+    picture = STRIP_CASINO_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.11 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.11.option.a
+
+        set_global_flag = hook_nellis_contract_accepted
+        clr_global_flag = hook_nellis_contract_refused
+        create_alliance = FROM
+        add_country_modifier = {
+            name = mission_nellis_contract
+            duration = 7300
+        }
+        set_flashpoint_winner = { NAME = nellis TAG = NVG }
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 0
+                any_ally = { OR = { is_mojave_ncr = yes is_mojave_legion = yes } }
+            }
+            modifier = {
+                factor = 0
+                war_with = FROM
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.11.option.b
+
+        set_global_flag = hook_nellis_contract_refused
+
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "The Chem Deal (the Great Khans ask a raider band)"
+country_event = {
+	id = fallout_mission_hooks.12
+	title = fallout_mission_hooks.12.title
+	desc = fallout_mission_hooks.12.desc
+    picture = RAIDERS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.12 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.12.option.a
+
+        set_global_flag = hook_chem_deal_accepted
+        clr_global_flag = hook_chem_deal_refused
+        add_country_modifier = {
+            name = mission_khan_chem_deal
+            duration = 7300
+        }
+        FROM = {
+            add_country_modifier = {
+                name = mission_khan_chem_deal
+                duration = 7300
+            }
+        }
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 60
+            modifier = {
+                factor = 0
+                has_narcotics_forbidden = yes
+            }
+            modifier = {
+                factor = 0
+                war_with = FROM
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.12.option.b
+
+        set_global_flag = hook_chem_deal_refused
+
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "Peace at Red Rock (Jacobstown asks the Great Khans)"
+country_event = {
+	id = fallout_mission_hooks.13
+	title = fallout_mission_hooks.13.title
+	desc = fallout_mission_hooks.13.desc
+    picture = JACOBSTOWN_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.13 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.13.option.a
+
+        set_global_flag = hook_red_rock_peace_accepted
+        clr_global_flag = hook_red_rock_peace_refused
+        add_country_modifier = {
+            name = mission_red_rock_shared
+            duration = -1
+        }
+        FROM = {
+            add_country_modifier = {
+                name = mission_red_rock_shared
+                duration = -1
+            }
+        }
+        add_truce_with = FROM
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 0
+                has_global_flag = flashpoint_red_rock_GRK
+            }
+            modifier = {
+                factor = 0
+                war_with = FROM
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.13.option.b
+
+        set_global_flag = hook_red_rock_peace_refused
+
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "Ranger Unification (the Desert Rangers ask the NCR)"
+country_event = {
+	id = fallout_mission_hooks.14
+	title = fallout_mission_hooks.14.title
+	desc = fallout_mission_hooks.14.desc
+    picture = NCR_RANGER_CAMP_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.14 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.14.option.a
+
+        set_global_flag = hook_ranger_unification_accepted
+        clr_global_flag = hook_ranger_unification_refused
+        create_subject = {
+            subject_type = vassal
+            subject = FROM
+        }
+        FROM = { set_member_of_faction = { faction = ncr } }
+        set_global_flag = hook_rangers_unified
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 80
+            modifier = {
+                factor = 0
+                has_global_flag = flashpoint_desert_rangers_CAE
+            }
+            modifier = {
+                factor = 0
+                war_with = FROM
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.14.option.b
+
+        set_global_flag = hook_ranger_unification_refused
+
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "Hidden Valley Truce (the Mojave Chapter asks New Vegas)"
+country_event = {
+	id = fallout_mission_hooks.15
+	title = fallout_mission_hooks.15.title
+	desc = fallout_mission_hooks.15.desc
+    picture = BOS_BUNKER_ENTRANCE_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.15 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.15.option.a
+
+        set_global_flag = hook_hidden_valley_truce_accepted
+        clr_global_flag = hook_hidden_valley_truce_refused
+        add_truce_with = FROM
+        set_global_flag = hook_bos_vegas_truce
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 30
+            modifier = {
+                factor = 0
+                has_global_flag = flashpoint_hidden_valley_NVG
+            }
+            modifier = {
+                factor = 0
+                war_with = FROM
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.15.option.b
+
+        set_global_flag = hook_hidden_valley_truce_refused
+        add_casus_belli = {
+            target = FROM
+            type = cb_border_war
+            months = 120
+        }
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 50 }
+	}
+}
 #--------------------------------------
 # Replies to the asker (FROM is the country that answered)
 #--------------------------------------

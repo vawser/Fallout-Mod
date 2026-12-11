@@ -1,0 +1,22 @@
+namespace = test_rejected
+
+# Self-test: 'num_of_vassals' (documented, rejected by the game) and 'add' in ai_chance
+country_event = {
+	id = test_rejected.1
+	title = test_rejected.1.title
+	desc = test_rejected.1.desc
+	is_triggered_only = yes
+	trigger = {
+		num_of_vassals = 3
+	}
+	option = {
+		name = test_rejected.1.a
+		ai_chance = {
+			factor = 0
+			modifier = {
+				add = 100
+				war_exhaustion = 5
+			}
+		}
+	}
+}

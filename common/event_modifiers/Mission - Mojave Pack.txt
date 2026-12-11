@@ -1,0 +1,176 @@
+#--------------------------------------
+# Mojave pack missions (design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md)
+#--------------------------------------
+
+#--------------------------------------
+# Roles: permanent, keyed by the is_* hook triggers and the tree potentials
+#--------------------------------------
+mission_role_house_ascendant = {
+    global_tax_modifier = 0.05
+}
+mission_role_house_endures = {
+    defensiveness = 0.10
+}
+mission_role_khan_homeland = {
+    manpower_recovery_speed = 0.05
+}
+mission_role_khan_confederacy = {
+    land_morale = 0.05
+}
+mission_role_bos_isolationist = {
+    technology_cost = -0.03
+}
+mission_role_bos_outreach = {
+    improve_relation_modifier = 0.15
+}
+
+#--------------------------------------
+# Offer results (events/Mission - Hooks.txt .10-.15)
+#--------------------------------------
+mission_khan_chem_deal = {
+    trade_efficiency = 0.05
+}
+mission_red_rock_shared = {
+    global_manpower_modifier = 0.05
+}
+mission_nellis_contract = {
+    siege_ability = 0.05
+}
+
+#--------------------------------------
+# Choose a protector (mojave_town_choose_protector)
+#--------------------------------------
+mission_town_protector_ncr = {
+    global_tax_modifier = 0.10
+}
+mission_town_protector_legion = {
+    global_unrest = -2
+}
+mission_town_protector_house = {
+    trade_efficiency = 0.10
+}
+mission_town_protector_none = {
+    defensiveness = 0.15
+    global_manpower_modifier = 0.10
+}
+
+#--------------------------------------
+# New Vegas Tree 1 (missions/Missions - New Vegas.txt, events .1-.5)
+#--------------------------------------
+mission_nvg_open_for_business = {
+    trade_efficiency = 0.05
+    global_tax_modifier = 0.05
+}
+mission_nvg_favour_omertas = {
+    land_morale = 0.05
+}
+mission_nvg_favour_chairmen = {
+    trade_efficiency = 0.05
+}
+mission_nvg_favour_white_glove = {
+    diplomatic_reputation = 1
+}
+mission_nvg_lucky_38_penthouse = {
+    global_tax_modifier = 0.05
+    advisor_cost = -0.10
+}
+mission_nvg_freeside_wall = {
+    local_tax_modifier = 0.25
+    local_unrest = 2
+}
+mission_nvg_vegas_lights = {
+    trade_efficiency = 0.10
+}
+mission_nvg_city_of_lights = {
+    global_tax_modifier = 0.10
+    global_trade_power = 0.10
+}
+mission_nvg_platinum_chip = {
+    land_morale = 0.05
+}
+mission_nvg_mark_ii = {
+    discipline = 0.05
+}
+mission_nvg_missile_defence = {
+    defensiveness = 0.10
+}
+mission_nvg_house_army = {
+    land_morale = 0.10
+}
+mission_nvg_mccarran_garrison = {
+    local_defensiveness = 0.20
+}
+mission_nvg_boulder_city = {
+    defensiveness = 0.10
+}
+mission_nvg_play_both_sides = {
+    diplomatic_reputation = 1
+    spy_offence = 0.10
+}
+mission_nvg_dam_garrison = {
+    local_defensiveness = 0.25
+}
+mission_nvg_house_neutral = {
+    defensiveness = 0.10
+    diplomatic_reputation = 1
+}
+mission_nvg_battle_for_the_dam = {
+    land_morale = 0.10
+}
+mission_nvg_mojave_towns = {
+    vassal_income = 0.20
+}
+mission_nvg_contain_the_bunker = {
+    defensiveness = 0.10
+}
+mission_nvg_bitter_springs_garrison = {
+    local_defensiveness = 0.20
+}
+mission_nvg_hh_tools = {
+    production_efficiency = 0.10
+}
+mission_nvg_vault_21 = {
+    global_tax_modifier = 0.05
+}
+mission_nvg_future_of_mankind = {
+    global_institution_spread = 0.05
+    technology_cost = -0.05
+}
+
+#--------------------------------------
+# Great Khans Tree 1 (missions/Missions - Great Khans.txt, events .10-.11)
+#--------------------------------------
+mission_grk_frogwhip_camp = {
+    global_manpower_modifier = 0.10
+}
+mission_grk_khan_leather = {
+    infantry_power = 0.05
+}
+mission_grk_khan_armour = {
+    infantry_power = 0.10
+}
+mission_grk_bitter_springs_war = {
+    land_morale = 0.10
+}
+mission_grk_bitter_springs_avenged = {
+    shock_damage = 0.05
+}
+mission_grk_legions_reward = {
+    manpower_recovery_speed = 0.10
+}
+mission_grk_bitter_springs_memorial = {
+    stability_cost_modifier = -0.10
+}
+mission_grk_chem_trade = {
+    trade_efficiency = 0.10
+}
+mission_grk_chairmen_deal = {
+    trade_efficiency = 0.05
+}
+mission_grk_jet_and_psycho = {
+    land_morale = 0.05
+    shock_damage = 0.05
+}
+mission_grk_utah_tribes = {
+    diplomatic_reputation = 1
+}

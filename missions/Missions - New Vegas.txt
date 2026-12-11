@@ -1,0 +1,883 @@
+#--------------------------------------
+# New Vegas - Tree 1: The House Always Wins
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 3.1
+# House keeps New Vegas neutral, plays the NCR and the Legion against each other, and waits for
+# the battle for Hoover Dam. The Dam column reads the Mojave War flags (mojave_tension_*,
+# mojave_campaign_started, mojave_hoover_decided, mojave_cold_front). Its last mission swaps to
+# House Ascendant (NVG holds the Dam) or The House Endures (it does not).
+# Events: fallout_mission_mojave_pack.1-5. Offers sent: fallout_mission_hooks.10 and .11.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Strip
+#--------------------------------------
+fallout_nvg_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = NVG
+		NOT = { has_country_modifier = mission_role_house_ascendant }
+		NOT = { has_country_modifier = mission_role_house_endures }
+	}
+
+	has_country_shield = yes
+
+	NVG_open_for_business = {
+		icon = mission_casino
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			has_gambling_allowed = yes
+			1200 = { development = 15 }
+		}
+
+		effect = {
+			add_treasury = 100
+			add_country_modifier = {
+				name = mission_nvg_open_for_business
+				duration = 7300
+			}
+		}
+	}
+
+	# Event: favour one of the three Families
+	NVG_three_families = {
+		icon = mission_poker_table
+		position = 2
+
+		required_missions = {
+			NVG_open_for_business
+		}
+
+		trigger = {
+			stability = 1
+			NOT = { faction_influence = { faction = the_omertas influence = 60 } }
+			NOT = { faction_influence = { faction = the_chairmen influence = 60 } }
+			NOT = { faction_influence = { faction = the_white_glove_society influence = 60 } }
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave_pack.1 }
+		}
+	}
+
+	# Reacts to the Omerta plot (new_vegas.5 / .6)
+	NVG_omerta_plot = {
+		icon = mission_gomorrah
+		position = 3
+
+		required_missions = {
+			NVG_three_families
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVG_OMERTA_PLOT_TT
+				OR = {
+					has_country_flag = omerta_stopped
+					has_country_flag = omerta_removed
+					NOT = { faction_influence = { faction = the_omertas influence = 40 } }
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = omerta_removed }
+				add_stability = 1
+			}
+			else = {
+				add_faction_influence = {
+					faction = the_omertas
+					influence = -10
+				}
+			}
+			add_mil_power = 50
+		}
+	}
+
+	NVG_lucky_38_penthouse = {
+		icon = mission_lucky_38
+		position = 4
+
+		required_missions = {
+			NVG_omerta_plot
+		}
+
+		trigger = {
+			treasury = 1000
+			1200 = { development = 20 }
+		}
+
+		effect = {
+			add_treasury = -500
+			add_country_modifier = {
+				name = mission_nvg_lucky_38_penthouse
+				duration = -1
+			}
+		}
+	}
+
+	# Event: wall Freeside off, or bring it in
+	NVG_freeside_question = {
+		icon = mission_freeside
+		position = 5
+
+		required_missions = {
+			NVG_lucky_38_penthouse
+		}
+
+		trigger = {
+			owns = 261
+			owns = 284
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave_pack.2 }
+		}
+	}
+
+	NVG_vegas_lights = {
+		icon = mission_slot_machine
+		position = 6
+
+		required_missions = {
+			NVG_freeside_question
+		}
+
+		trigger = {
+			monthly_income = 25
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nvg_vegas_lights
+				duration = 7300
+			}
+		}
+	}
+
+	NVG_biggest_jackpot = {
+		icon = mission_casino
+		position = 7
+
+		required_missions = {
+			NVG_vegas_lights
+		}
+
+		trigger = {
+			has_gambling_allowed = yes
+			1200 = { development = 25 }
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nvg_city_of_lights
+				duration = -1
+			}
+			add_prestige = 25
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Securitrons
+#--------------------------------------
+fallout_nvg_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = NVG
+		NOT = { has_country_modifier = mission_role_house_ascendant }
+		NOT = { has_country_modifier = mission_role_house_endures }
+	}
+
+	has_country_shield = yes
+
+	NVG_securitron_production = {
+		icon = mission_victor
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			mil_power = 100
+		}
+
+		effect = {
+			add_mil_power = -100
+			1200 = { upgrade_pop = { TYPE = robot } }
+		}
+	}
+
+	# The Courier's chip (courier.4), or buy it
+	NVG_platinum_chip = {
+		icon = mission_console
+		position = 2
+
+		required_missions = {
+			NVG_securitron_production
+		}
+
+		trigger = {
+			OR = {
+				has_country_modifier = power_of_the_courier
+				treasury = 1500
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { NOT = { has_country_modifier = power_of_the_courier } }
+				add_treasury = -1000
+			}
+			set_country_flag = nvg_platinum_chip
+			add_mil_power = 100
+			add_country_modifier = {
+				name = mission_nvg_platinum_chip
+				duration = -1
+			}
+		}
+	}
+
+	# Sends House's Protection (fallout_mission_hooks.10) to the Mojave towns
+	NVG_securitrons_on_patrol = {
+		icon = mission_street_1
+		position = 3
+
+		required_missions = {
+			NVG_platinum_chip
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 3
+				has_any_robot_pop = yes
+			}
+		}
+
+		effect = {
+			custom_tooltip = HOOK_OFFER_SENT_TT
+			every_country = {
+				limit = {
+					is_mojave_town = yes
+					NOT = { war_with = ROOT }
+					is_subject = no
+				}
+				country_event = { id = fallout_mission_hooks.10 }
+			}
+			add_army_tradition = 10
+		}
+	}
+
+	NVG_mark_ii_upgrade = {
+		icon = mission_military_store
+		position = 4
+
+		required_missions = {
+			NVG_securitrons_on_patrol
+		}
+
+		trigger = {
+			OR = {
+				mil_tech = 15
+				has_country_flag = schematic_laser_rifle
+				has_country_flag = schematic_minigun
+			}
+			mil_power = 200
+		}
+
+		effect = {
+			add_mil_power = -200
+			add_country_modifier = {
+				name = mission_nvg_mark_ii
+				duration = -1
+			}
+			1200 = { upgrade_pop = { TYPE = robot } }
+		}
+	}
+
+	NVG_lucky_38_launch = {
+		icon = mission_repconn_rocket
+		position = 5
+
+		required_missions = {
+			NVG_mark_ii_upgrade
+		}
+
+		trigger = {
+			OR = {
+				has_country_modifier = nuclear_weapons_programme
+				mil_tech = 25
+			}
+		}
+
+		effect = {
+			set_global_flag = hook_vegas_lucky38_launched
+			add_country_modifier = {
+				name = mission_nvg_missile_defence
+				duration = -1
+			}
+		}
+	}
+
+	NVG_house_army = {
+		icon = mission_army_barracks
+		position = 6
+
+		required_missions = {
+			NVG_lucky_38_launch
+		}
+
+		trigger = {
+			army_size = 25
+			num_of_owned_provinces_with = {
+				value = 2
+				OR = {
+					has_province_modifier = pop_robot_med
+					has_province_modifier = pop_robot_high
+				}
+			}
+		}
+
+		effect = {
+			add_army_tradition = 20
+			add_country_modifier = {
+				name = mission_nvg_house_army
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The Dam (the third side of the Hoover Dam flashpoint)
+#--------------------------------------
+fallout_nvg_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = NVG
+		NOT = { has_country_modifier = mission_role_house_ascendant }
+		NOT = { has_country_modifier = mission_role_house_endures }
+	}
+
+	has_country_shield = yes
+
+	# Event: lease the camp to the NCR, or keep it
+	NVG_camp_mccarran = {
+		icon = mission_ncr_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			owns = 263
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave_pack.3 }
+		}
+	}
+
+	NVG_boulder_city = {
+		icon = mission_barbed_wall
+		position = 2
+
+		required_missions = {
+			NVG_camp_mccarran
+		}
+
+		trigger = {
+			owns = 260
+			OR = {
+				260 = { fort_level = 1 }
+				mojave_tension_at_least = { TIER = 2 }
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nvg_boulder_city
+				duration = 7300
+			}
+		}
+	}
+
+	NVG_play_both_sides = {
+		icon = mission_seedy_man
+		position = 3
+
+		required_missions = {
+			NVG_boulder_city
+		}
+
+		trigger = {
+			mojave_tension_at_least = { TIER = 2 }
+			NOT = {
+				any_ally = {
+					OR = {
+						is_mojave_ncr = yes
+						is_mojave_legion = yes
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = NVG_PLAY_BOTH_SIDES_TT
+				NOT = {
+					any_country = {
+						OR = {
+							is_mojave_ncr = yes
+							is_mojave_legion = yes
+						}
+						NOT = { has_opinion = { who = ROOT value = 0 } }
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_dip_power = 50
+			add_country_modifier = {
+				name = mission_nvg_play_both_sides
+				duration = 7300
+			}
+		}
+	}
+
+	NVG_dam_garrison = {
+		icon = mission_hoover_dam_patrol
+		position = 4
+
+		required_missions = {
+			NVG_play_both_sides
+		}
+
+		trigger = {
+			OR = {
+				AND = {
+					owns = 267
+					267 = { fort_level = 1 }
+					army_size = 15
+				}
+				has_global_flag = mojave_hoover_decided
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { owns = 267 }
+				267 = {
+					add_permanent_province_modifier = {
+						name = mission_nvg_dam_garrison
+						duration = -1
+					}
+				}
+			}
+			else = {
+				add_mil_power = 100
+			}
+		}
+	}
+
+	# Event: side with the NCR, side with the Legion, or stay neutral
+	NVG_house_alliance = {
+		icon = mission_comms_tower
+		position = 5
+
+		required_missions = {
+			NVG_dam_garrison
+		}
+
+		trigger = {
+			OR = {
+				mojave_tension_at_least = { TIER = 3 }
+				has_global_flag = mojave_campaign_started
+				has_global_flag = mojave_hoover_decided
+			}
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave_pack.4 }
+		}
+	}
+
+	NVG_battle_for_the_dam = {
+		icon = mission_artillery
+		position = 6
+
+		required_missions = {
+			NVG_house_alliance
+		}
+
+		trigger = {
+			OR = {
+				has_global_flag = mojave_campaign_started
+				has_global_flag = mojave_hoover_decided
+				has_global_flag = mojave_cold_front
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nvg_battle_for_the_dam
+				duration = 3650
+			}
+		}
+	}
+
+	# Swap: House Ascendant if NVG holds the Dam, The House Endures if not
+	NVG_fate_of_the_dam = {
+		icon = mission_hoover_dam_patrol
+		position = 7
+
+		required_missions = {
+			NVG_battle_for_the_dam
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVG_FATE_OF_THE_DAM_TT
+				OR = {
+					has_global_flag = mojave_hoover_decided
+					has_global_flag = mojave_cold_front
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { owns = 267 }
+				set_global_flag = hook_vegas_house_ascendant
+				add_prestige = 25
+				add_mission_role = { ROLE = house_ascendant }
+			}
+			else = {
+				add_stability = 1
+				add_mission_role = { ROLE = house_endures }
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: The Mojave
+#--------------------------------------
+fallout_nvg_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = NVG
+		NOT = { has_country_modifier = mission_role_house_ascendant }
+		NOT = { has_country_modifier = mission_role_house_endures }
+	}
+
+	has_country_shield = yes
+
+	# Answers House's Protection (fallout_mission_hooks.10)
+	NVG_the_mojave_towns = {
+		icon = mission_goodsprings
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVG_THE_MOJAVE_TOWNS_TT
+				OR = {
+					calc_true_if = {
+						all_subject_country = {
+							is_mojave_town = yes
+						}
+						amount = 2
+					}
+					AND = {
+						owns = 117
+						owns = 118
+						owns = 251
+					}
+				}
+			}
+		}
+
+		effect = {
+			set_global_flag = hook_towns_house_protected
+			add_country_modifier = {
+				name = mission_nvg_mojave_towns
+				duration = 7300
+			}
+		}
+	}
+
+	# Flashpoint: nellis. Answers The Nellis Contract (fallout_mission_hooks.11)
+	NVG_nellis_contract = {
+		icon = mission_artillery
+		position = 2
+
+		required_missions = {
+			NVG_the_mojave_towns
+		}
+
+		trigger = {
+			OR = {
+				has_flashpoint = { NAME = nellis TAG = NVG }
+				owns = 1212
+				any_country = {
+					is_boomers = yes
+					OR = {
+						alliance_with = ROOT
+						is_subject_of = ROOT
+						has_opinion = { who = ROOT value = 100 }
+					}
+				}
+			}
+		}
+
+		effect = {
+			set_flashpoint_winner = { NAME = nellis TAG = NVG }
+			if = {
+				limit = { NOT = { has_country_modifier = mission_nellis_contract } }
+				add_country_modifier = {
+					name = mission_nellis_contract
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# Flashpoint: hidden_valley (1210). If the Mojave Chapter won it, contain the bunker instead.
+	NVG_brotherhood_problem = {
+		icon = mission_bos_power_armour_head
+		position = 3
+
+		required_missions = {
+			NVG_nellis_contract
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = hidden_valley TAG = MCT } }
+				custom_trigger_tooltip = {
+					tooltip = NVG_CONTAIN_THE_BUNKER_TT
+					army_size = 20
+					NOT = { any_country = { is_brotherhood_power = yes war_with = ROOT } }
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NVG_BROTHERHOOD_PROBLEM_TT
+					OR = {
+						1210 = { owned_by_root_or_subject = yes }
+						has_global_flag = hook_bos_vegas_truce
+						NOT = { any_country = { is_brotherhood_power = yes capital_scope = { region = nevada_region } } }
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = hidden_valley TAG = MCT } }
+				add_country_modifier = {
+					name = mission_nvg_contain_the_bunker
+					duration = 7300
+				}
+			}
+			else = {
+				set_flashpoint_winner = { NAME = hidden_valley TAG = NVG }
+				add_mil_power = 100
+			}
+		}
+	}
+
+	NVG_clear_the_fiends = {
+		icon = mission_raider_2
+		position = 4
+
+		required_missions = {
+			NVG_brotherhood_problem
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVG_CLEAR_THE_FIENDS_TT
+				OR = {
+					owns = 1943
+					NOT = { any_country = { is_mojave_raider = yes } }
+				}
+			}
+		}
+
+		effect = {
+			add_stability = 1
+			add_mil_power = 50
+		}
+	}
+
+	# Event: give Bitter Springs back to the Khans, or garrison it
+	NVG_khans_question = {
+		icon = mission_encampment
+		position = 5
+
+		required_missions = {
+			NVG_clear_the_fiends
+		}
+
+		trigger = {
+			owns = 1209
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave_pack.5 }
+		}
+	}
+}
+
+#--------------------------------------
+# Column 5: The Future
+#--------------------------------------
+fallout_nvg_column_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = NVG
+		NOT = { has_country_modifier = mission_role_house_ascendant }
+		NOT = { has_country_modifier = mission_role_house_endures }
+	}
+
+	has_country_shield = yes
+
+	NVG_hh_tools = {
+		icon = mission_factory
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			1200 = { base_production = 6 }
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nvg_hh_tools
+				duration = 7300
+			}
+		}
+	}
+
+	NVG_repconn_rockets = {
+		icon = mission_repconn_rocket
+		position = 2
+
+		required_missions = {
+			NVG_hh_tools
+		}
+
+		trigger = {
+			OR = {
+				owns = 252
+				owns = 272
+				any_ally = { is_brotherhood_power = yes }
+			}
+		}
+
+		effect = {
+			add_adm_power = 50
+			1200 = {
+				add_institution_embracement = {
+					which = repconn
+					value = 25
+				}
+			}
+		}
+	}
+
+	NVG_vault_21 = {
+		icon = mission_vault_door
+		position = 3
+
+		required_missions = {
+			NVG_repconn_rockets
+		}
+
+		trigger = {
+			has_gambling_allowed = yes
+			1200 = { development = 20 }
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nvg_vault_21
+				duration = 7300
+			}
+		}
+	}
+
+	# The Courier's errand (courier.1-4). Sends The Nellis Contract (fallout_mission_hooks.11)
+	NVG_courier_errand = {
+		icon = mission_road
+		position = 4
+
+		required_missions = {
+			NVG_vault_21
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVG_COURIER_ERRAND_TT
+				OR = {
+					has_global_flag = courier_new_vegas_with_ncr
+					has_global_flag = courier_new_vegas_with_legion
+					has_global_flag = power_of_courier_given
+					is_year = 2295
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = HOOK_OFFER_SENT_TT
+			every_country = {
+				limit = {
+					is_boomers = yes
+					NOT = { war_with = ROOT }
+					NOT = { is_subject_of = ROOT }
+				}
+				country_event = { id = fallout_mission_hooks.11 }
+			}
+			add_dip_power = 50
+		}
+	}
+
+	NVG_future_of_mankind = {
+		icon = mission_satellite
+		position = 5
+
+		required_missions = {
+			NVG_courier_errand
+		}
+
+		trigger = {
+			num_of_cities = 20
+			adm_tech = 20
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nvg_future_of_mankind
+				duration = -1
+			}
+		}
+	}
+}

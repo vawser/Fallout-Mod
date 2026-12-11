@@ -1,0 +1,376 @@
+namespace = fallout_mission_mojave_pack
+
+#--------------------------------------
+# Mojave pack mission events (design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md)
+# .1-.5   New Vegas Tree 1 (missions/Missions - New Vegas.txt)
+# .10-.11 Great Khans Tree 1 (missions/Missions - Great Khans.txt)
+#--------------------------------------
+
+# "The Three Families" (NVG_three_families)
+country_event = {
+	id = fallout_mission_mojave_pack.1
+	title = fallout_mission_mojave_pack.1.title
+	desc = fallout_mission_mojave_pack.1.desc
+    picture = STRIP_CASINO_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave_pack.1" }
+        }
+	}
+
+    # The Omertas
+	option = {
+		name = fallout_mission_mojave_pack.1.option.a
+        add_faction_influence = {
+            faction = the_omertas
+            influence = 15
+        }
+        add_country_modifier = {
+            name = mission_nvg_favour_omertas
+            duration = 7300
+        }
+        ai_chance = { factor = 30 }
+	}
+
+    # The Chairmen
+	option = {
+		name = fallout_mission_mojave_pack.1.option.b
+        add_faction_influence = {
+            faction = the_chairmen
+            influence = 15
+        }
+        add_country_modifier = {
+            name = mission_nvg_favour_chairmen
+            duration = 7300
+        }
+        ai_chance = { factor = 40 }
+	}
+
+    # The White Glove Society
+	option = {
+		name = fallout_mission_mojave_pack.1.option.c
+        add_faction_influence = {
+            faction = the_white_glove_society
+            influence = 15
+        }
+        add_country_modifier = {
+            name = mission_nvg_favour_white_glove
+            duration = 7300
+        }
+        ai_chance = { factor = 30 }
+	}
+}
+
+# "The Freeside Question" (NVG_freeside_question)
+country_event = {
+	id = fallout_mission_mojave_pack.2
+	title = fallout_mission_mojave_pack.2.title
+	desc = fallout_mission_mojave_pack.2.desc
+    picture = THE_STRIP_WALL_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave_pack.2" }
+        }
+	}
+
+    # Wall it off
+	option = {
+		name = fallout_mission_mojave_pack.2.option.a
+        every_owned_province = {
+            limit = {
+                OR = {
+                    province_id = 261
+                    province_id = 284
+                }
+            }
+            add_province_modifier = {
+                name = mission_nvg_freeside_wall
+                duration = 7300
+            }
+        }
+        ai_chance = { factor = 50 }
+	}
+
+    # Bring it in
+	option = {
+		name = fallout_mission_mojave_pack.2.option.b
+        every_owned_province = {
+            limit = {
+                OR = {
+                    province_id = 261
+                    province_id = 284
+                }
+            }
+            add_base_tax = 1
+            upgrade_pop = { TYPE = wastelander }
+        }
+        add_stability = -1
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "Camp McCarran" (NVG_camp_mccarran)
+country_event = {
+	id = fallout_mission_mojave_pack.3
+	title = fallout_mission_mojave_pack.3.title
+	desc = fallout_mission_mojave_pack.3.desc
+    picture = NCR_CAMP_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave_pack.3" }
+        }
+	}
+
+    # Lease it to the NCR
+	option = {
+		name = fallout_mission_mojave_pack.3.option.a
+        trigger = {
+            any_country = {
+                is_mojave_ncr = yes
+                NOT = { war_with = ROOT }
+            }
+        }
+        add_treasury = 300
+        add_dip_power = 25
+        set_global_flag = hook_vegas_ncr_deal
+        ai_chance = { factor = 40 }
+	}
+
+    # Keep it
+	option = {
+		name = fallout_mission_mojave_pack.3.option.b
+        263 = {
+            add_province_modifier = {
+                name = mission_nvg_mccarran_garrison
+                duration = 7300
+            }
+        }
+        ai_chance = { factor = 60 }
+	}
+}
+
+# "The House's Alliance" (NVG_house_alliance)
+country_event = {
+	id = fallout_mission_mojave_pack.4
+	title = fallout_mission_mojave_pack.4.title
+	desc = fallout_mission_mojave_pack.4.desc
+    picture = LUCKY_BISON_CASINO_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave_pack.4" }
+        }
+	}
+
+    # The Republic
+	option = {
+		name = fallout_mission_mojave_pack.4.option.a
+        trigger = {
+            any_country = {
+                is_mojave_ncr = yes
+                NOT = { war_with = ROOT }
+            }
+        }
+        random_country = {
+            limit = {
+                is_mojave_ncr = yes
+                NOT = { war_with = ROOT }
+            }
+            create_alliance = ROOT
+        }
+        set_global_flag = hook_vegas_ncr_deal
+        ai_chance = {
+            factor = 30
+            modifier = {
+                factor = 2
+                any_country = { is_mojave_legion = yes war_with = ROOT }
+            }
+        }
+	}
+
+    # The Legion
+	option = {
+		name = fallout_mission_mojave_pack.4.option.b
+        trigger = {
+            any_country = {
+                is_mojave_legion = yes
+                NOT = { war_with = ROOT }
+            }
+        }
+        random_country = {
+            limit = {
+                is_mojave_legion = yes
+                NOT = { war_with = ROOT }
+            }
+            create_alliance = ROOT
+        }
+        set_global_flag = hook_vegas_legion_deal
+        ai_chance = {
+            factor = 10
+            modifier = {
+                factor = 3
+                any_country = { is_mojave_ncr = yes war_with = ROOT }
+            }
+        }
+	}
+
+    # Neither
+	option = {
+		name = fallout_mission_mojave_pack.4.option.c
+        add_country_modifier = {
+            name = mission_nvg_house_neutral
+            duration = 7300
+        }
+        ai_chance = { factor = 60 }
+	}
+}
+
+# "The Khans Question" (NVG_khans_question)
+country_event = {
+	id = fallout_mission_mojave_pack.5
+	title = fallout_mission_mojave_pack.5.title
+	desc = fallout_mission_mojave_pack.5.desc
+    picture = ENCAMPMENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave_pack.5" }
+        }
+	}
+
+    # Give Bitter Springs back to the Khans
+	option = {
+		name = fallout_mission_mojave_pack.5.option.a
+        trigger = {
+            any_country = {
+                is_great_khans = yes
+                NOT = { war_with = ROOT }
+            }
+        }
+        random_country = {
+            limit = {
+                is_great_khans = yes
+                NOT = { war_with = ROOT }
+            }
+            1209 = { cede_province = PREV }
+            create_alliance = ROOT
+        }
+        set_global_flag = hook_vegas_bitter_springs_returned
+        add_prestige = 10
+        ai_chance = { factor = 30 }
+	}
+
+    # Garrison it
+	option = {
+		name = fallout_mission_mojave_pack.5.option.b
+        1209 = {
+            add_province_modifier = {
+                name = mission_nvg_bitter_springs_garrison
+                duration = 7300
+            }
+        }
+        add_mil_power = 50
+        ai_chance = { factor = 70 }
+	}
+}
+
+# "The Chairmen" (GRK_the_chairmen)
+country_event = {
+	id = fallout_mission_mojave_pack.10
+	title = fallout_mission_mojave_pack.10.title
+	desc = fallout_mission_mojave_pack.10.desc
+    picture = STRIP_CASINO_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave_pack.10" }
+        }
+	}
+
+    # Punish them
+	option = {
+		name = fallout_mission_mojave_pack.10.option.a
+        add_army_tradition = 10
+        every_country = {
+            limit = { is_new_vegas_power = yes }
+            ROOT = {
+                add_casus_belli = {
+                    target = PREV
+                    type = cb_border_war
+                    months = 120
+                }
+            }
+        }
+        ai_chance = { factor = 40 }
+	}
+
+    # Make a deal
+	option = {
+		name = fallout_mission_mojave_pack.10.option.b
+        add_treasury = 100
+        add_country_modifier = {
+            name = mission_grk_chairmen_deal
+            duration = 7300
+        }
+        ai_chance = { factor = 60 }
+	}
+}
+
+# "A New Home?" (GRK_a_new_home): the Great Khans' swap
+country_event = {
+	id = fallout_mission_mojave_pack.11
+	title = fallout_mission_mojave_pack.11.title
+	desc = fallout_mission_mojave_pack.11.desc
+    picture = ZION_ROCKY_PASS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave_pack.11" }
+        }
+	}
+
+    # Go North
+	option = {
+		name = fallout_mission_mojave_pack.11.option.a
+        set_global_flag = hook_khans_went_north
+        add_mission_role = { ROLE = khan_homeland }
+        ai_chance = {
+            factor = 50
+            modifier = {
+                factor = 2
+                num_of_owned_provinces_with = {
+                    value = 3
+                    OR = {
+                        region = idaho_region
+                        region = oregon_region
+                    }
+                }
+            }
+        }
+	}
+
+    # Stay
+	option = {
+		name = fallout_mission_mojave_pack.11.option.b
+        set_global_flag = hook_khans_confederacy
+        add_mission_role = { ROLE = khan_confederacy }
+        ai_chance = { factor = 50 }
+	}
+}

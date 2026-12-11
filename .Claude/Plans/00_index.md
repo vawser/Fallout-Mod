@@ -11,6 +11,8 @@ topic file that matches the task.
 | [05_mod_map_history_assets.md](05_mod_map_history_assets.md) | Adding tags, provinces, history, localisation files, GFX/icons/event pictures; using the Python tools |
 | [06_known_issues.md](06_known_issues.md) | Looking for existing bugs (dead on_actions, flag mismatches, missing loc/pictures) before or while fixing things |
 | [07_validator_design.md](07_validator_design.md) | Extending the static validator (`.Claude/Tools/PdxValidator`, usage in its README.md) |
+| [Design - Mission Trees - Mojave Pack.md](Design%20-%20Mission%20Trees%20-%20Mojave%20Pack.md) | Working on the Mojave pack trees (New Vegas, Great Khans, Rangers, Fiends, the towns): design, flashpoints, offers |
+| [Coverage - Mission Trees.md](Coverage%20-%20Mission%20Trees.md) | Generated: every tag with region, size, suggested pack/class and mission tree status (`.Claude/Tools/CoverageReport`) |
 
 (There is no 02 file; the base-game layout and load model are covered here and in 01 §2.)
 

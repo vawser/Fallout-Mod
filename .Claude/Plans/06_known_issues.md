@@ -101,3 +101,9 @@ For a current, complete list, run the validator (`.Claude/Tools/PdxValidator/REA
 
 - FIXED: `text.log` reported localisation hash collisions. Vanilla 1.37's `winds_of_change_l_english.yml` (which the mod doesn't shadow) defines `GMA`/`GMA_ADJ` (Great Moravia) and `LNS`/`LNS_ADJ` (La Serenissima), clashing with the mod's Gammorin's Army and Lone Star. They now live in `localisation/replace/fallout_vanilla_overrides_l_english.yml`, which loads last. PdxValidator's `loc-dup` check now reports any mod key that collides with an unshadowed vanilla file.
 - `error.log` is otherwise free of mod script errors. Remaining entries are engine/UI: 7 textures with "forbidden compression" (`tech_group_strip.dds`, `government_mechanics_bg.dds`, `ncr_authority_ability_1-6.dds`; re-save as DXT3/DXT5), 5 "No font with name" and one GUI object with an empty sprite type.
+
+## Found from the game's own logs (2026-12-11)
+
+- FIXED: `num_of_vassals` is listed in `# Development/script_docs/triggers.txt` but the game rejects it ("Unknown trigger type"). Use `vassal = <int>` or `num_of_subjects = <int>` (both used by vanilla). PdxValidator now reports it (`EngineRejected` in `ScriptChecks.cs`; add any other documented-but-rejected keys there).
+- FIXED: `add = N` inside an event option's `ai_chance` modifier is read as an unknown trigger (`fallout_mission_mojave.54`). Use `factor` only. PdxValidator now reports it.
+- Still logged: "Localization hash collision found, more info in text.log!". The `loc-dup` check finds no collision, so the cause needs the matching lines from `text.log`.

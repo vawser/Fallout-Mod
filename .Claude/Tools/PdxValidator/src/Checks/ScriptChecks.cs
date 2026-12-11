@@ -97,7 +97,15 @@ public static class ScriptChecks
                         }
                         else if (!IsSkippableKey(n.Key))
                         {
-                            if (ModDatabase.IsTagLike(n.Key) && !ReservedUpper.Contains(n.Key))
+                            if (EngineRejected.TryGetValue(n.Key, out var instead))
+                                sink.Add("unknown-key", Severity.Error, n,
+                                    $"'{n.Key}' is listed in script_docs but the game rejects it (\"Unknown trigger type\"); use {instead}");
+                            else if (n.Key.Equals("add", StringComparison.OrdinalIgnoreCase)
+                                && n.Parent?.Key?.Equals("modifier", StringComparison.OrdinalIgnoreCase) == true
+                                && n.Parent.Parent?.Key?.Equals("ai_chance", StringComparison.OrdinalIgnoreCase) == true)
+                                sink.Add("unknown-key", Severity.Error, n,
+                                    "'add' is not allowed in an event option's ai_chance modifier (the game reads it as an unknown trigger); use 'factor'");
+                            else if (ModDatabase.IsTagLike(n.Key) && !ReservedUpper.Contains(n.Key))
                             {
                                 if (reportTags && !db.CountryTags.ContainsKey(n.Key))
                                     sink.Add("unknown-tag", Severity.Warning, n, $"'{n.Key}' looks like a country scope but is not a defined tag");
@@ -114,6 +122,15 @@ public static class ScriptChecks
     }
 
     /// <summary>Uppercase three-letter keywords that are not country tags.</summary>
+    /// <summary>
+    /// Keys that script_docs lists but the game rejects at load (seen in error.log), with the replacement.
+    /// Add to this when error.log reports "Unknown trigger type" for a documented key.
+    /// </summary>
+    private static readonly Dictionary<string, string> EngineRejected = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["num_of_vassals"] = "'vassal = <int>' (number of vassals) or 'num_of_subjects = <int>'",
+    };
+
     private static readonly HashSet<string> ReservedUpper = new(StringComparer.Ordinal)
         { "AND", "NOT", "NOR", "ADM", "DIP", "MIL", "ROOT", "FROM", "PREV", "THIS" };
 

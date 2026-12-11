@@ -1056,15 +1056,21 @@ country_event = {
         }
         country_event = { id = fallout_nuclear_strike.1 }
 
+        # AI strikes only at war with the Legion and with war exhaustion 5 or more
         ai_chance = {
-            factor = 0
+            factor = 100
             modifier = {
-                add = 100
-                any_country = {
-                    is_mojave_legion = yes
-                    war_with = ROOT
+                factor = 0
+                NOT = {
+                    any_country = {
+                        is_mojave_legion = yes
+                        war_with = ROOT
+                    }
                 }
-                war_exhaustion = 5
+            }
+            modifier = {
+                factor = 0
+                NOT = { war_exhaustion = 5 }
             }
         }
 	}

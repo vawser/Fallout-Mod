@@ -21,7 +21,7 @@ Common invocations:
 | Just the file you edited | `--path "Flavour - Primm" --min warn` |
 | Only some checks | `--only parse,event-loc,event-ref` |
 | Hide noisy info | `--min warn` |
-| Self-test | `--mod testdata/broken_mod --skip tags` (expect 5 errors, 4 warnings) |
+| Self-test | `--mod testdata/broken_mod --skip tags` (expect 10 errors, 4 warnings; `events/engine_rejected.txt` adds the engine-rejected key and `add` in ai_chance, plus 3 missing loc) |
 
 ## Checks
 

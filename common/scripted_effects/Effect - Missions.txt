@@ -215,3 +215,65 @@ add_mojave_role = {
     }
     swap_non_generic_missions = yes
 }
+
+#--------------------------------------
+# Mojave pack (design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md)
+#--------------------------------------
+# A Mojave town picks its protector. PROTECTOR = ncr, legion, house or none.
+# Each town's own "Choose a Protector" mission calls this; the reward differs by protector:
+#   ncr: joins the NCR Faction (if an NCR-side country exists)
+#   legion: becomes a tributary of the Legion side
+#   house: (subject status comes from offer fallout_mission_hooks.10)
+#   none: independence modifier only
+# Sets country flag mojave_protector_<PROTECTOR> (read with has_mojave_protector) and
+# global flag hook_town_chose_<PROTECTOR>.
+mojave_town_choose_protector = {
+    clr_country_flag = mojave_protector_ncr
+    clr_country_flag = mojave_protector_legion
+    clr_country_flag = mojave_protector_house
+    clr_country_flag = mojave_protector_none
+    remove_country_modifier = mission_town_protector_ncr
+    remove_country_modifier = mission_town_protector_legion
+    remove_country_modifier = mission_town_protector_house
+    remove_country_modifier = mission_town_protector_none
+    set_country_flag = mojave_protector_$PROTECTOR$
+    set_global_flag = hook_town_chose_$PROTECTOR$
+    add_country_modifier = {
+        name = mission_town_protector_$PROTECTOR$
+        duration = -1
+    }
+    if = {
+        limit = {
+            has_country_flag = mojave_protector_ncr
+            NOT = { has_country_modifier = member_of_ncr }
+            any_country = { is_mojave_ncr = yes }
+        }
+        set_member_of_faction = { faction = ncr }
+    }
+    else_if = {
+        limit = {
+            has_country_flag = mojave_protector_legion
+            is_subject = no
+            any_country = { is_mojave_legion = yes NOT = { war_with = ROOT } }
+        }
+        random_country = {
+            limit = { is_mojave_legion = yes NOT = { war_with = ROOT } }
+            create_subject = {
+                subject_type = tributary_state
+                subject = ROOT
+            }
+        }
+    }
+}
+
+# A tree reaches a major change and swaps to its next tree: adds the permanent role
+# modifier mission_role_<ROLE> (read by the next tree's potential and the is_* hook
+# triggers) and swaps missions. For the Mojave War trees use add_mojave_role instead,
+# which also clears their assassination flags.
+add_mission_role = {
+    add_country_modifier = {
+        name = mission_role_$ROLE$
+        duration = -1
+    }
+    swap_non_generic_missions = yes
+}

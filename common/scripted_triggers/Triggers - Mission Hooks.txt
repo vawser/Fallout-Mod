@@ -9,12 +9,16 @@
 
 is_great_khans = {
     OR = {
+        has_country_modifier = mission_role_khan_homeland
+        has_country_modifier = mission_role_khan_confederacy
         tag = GRK
     }
 }
 
 is_new_vegas_power = {
     OR = {
+        has_country_modifier = mission_role_house_ascendant
+        has_country_modifier = mission_role_house_endures
         tag = NVG
     }
 }
@@ -24,6 +28,7 @@ is_mojave_town = {
         tag = PRI
         tag = GDS
         tag = NOV
+        tag = SLN
     }
 }
 
@@ -41,6 +46,8 @@ is_boomers = {
 
 is_brotherhood_power = {
     OR = {
+        has_country_modifier = mission_role_bos_isolationist
+        has_country_modifier = mission_role_bos_outreach
         tag = BOS
         tag = MCT
         tag = X05
@@ -183,4 +190,19 @@ mojave_role_exists = {
     any_country = {
         has_country_modifier = mission_role_$ROLE$
     }
+}
+#--------------------------------------
+# Mojave pack (design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md)
+#--------------------------------------
+# A Brotherhood chapter that chose to lock itself away: refuses outside offers
+is_isolationist_brotherhood = {
+    has_country_modifier = mission_role_bos_isolationist
+}
+# A Brotherhood chapter that chose to reach out
+is_outreach_brotherhood = {
+    has_country_modifier = mission_role_bos_outreach
+}
+# The country chose PROTECTOR (ncr, legion, house or none) with mojave_town_choose_protector
+has_mojave_protector = {
+    has_country_flag = mojave_protector_$PROTECTOR$
 }

@@ -1,0 +1,695 @@
+#--------------------------------------
+# Great Khans - Tree 1: Papa Khan's Riders
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 4.1
+# Column 2 branches on how the NCR/Legion trees settled Bitter Springs:
+#   hook_khans_massacred (revenge), hook_khans_ncr_treaty (riders of the Republic),
+#   hook_khans_legion_allies (riders for Caesar), or none yet (undecided).
+# The last mission is the Go North choice (fallout_mission_mojave_pack.11), which swaps to
+# New Homeland (mission_role_khan_homeland) or Khan Confederacy (mission_role_khan_confederacy).
+# Events: fallout_mission_mojave_pack.10-11. Offer sent: fallout_mission_hooks.12.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Camps
+#--------------------------------------
+fallout_grk_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = GRK
+		NOT = { has_country_modifier = mission_role_khan_homeland }
+		NOT = { has_country_modifier = mission_role_khan_confederacy }
+	}
+
+	has_country_shield = yes
+
+	GRK_frogwhip_camp = {
+		icon = mission_encampment
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			capital_scope = { development = 10 }
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_grk_frogwhip_camp
+				duration = 7300
+			}
+		}
+	}
+
+	GRK_khan_leather = {
+		icon = mission_raider_1
+		position = 2
+
+		required_missions = {
+			GRK_frogwhip_camp
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 2
+				OR = {
+					has_province_modifier = pop_tribal_med
+					has_province_modifier = pop_tribal_high
+					has_province_modifier = pop_raider_med
+					has_province_modifier = pop_raider_high
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_grk_khan_leather
+				duration = 7300
+			}
+		}
+	}
+
+	# Flashpoint: red_rock (285, owned by Jacobstown at start). Peace at Red Rock
+	# (fallout_mission_hooks.13, sent by Jacobstown) also completes it.
+	GRK_return_to_red_rock = {
+		icon = mission_valley
+		position = 3
+
+		required_missions = {
+			GRK_khan_leather
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = red_rock TAG = JAC } }
+				custom_trigger_tooltip = {
+					tooltip = GRK_RAID_THE_CANYON_TT
+					OR = {
+						285 = { controlled_by = ROOT }
+						has_global_flag = hook_red_rock_peace_accepted
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = GRK_RETURN_TO_RED_ROCK_TT
+					OR = {
+						owns = 285
+						has_global_flag = hook_red_rock_peace_accepted
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { owns = 285 }
+				set_flashpoint_winner = { NAME = red_rock TAG = GRK }
+				add_prestige = 20
+				285 = { add_core = ROOT }
+			}
+			else = {
+				add_army_tradition = 15
+			}
+		}
+	}
+
+	GRK_great_camp = {
+		icon = mission_encampment
+		position = 4
+
+		required_missions = {
+			GRK_return_to_red_rock
+		}
+
+		trigger = {
+			num_of_cities = 15
+		}
+
+		effect = {
+			add_prestige = 15
+			change_government_reform_progress = 50
+		}
+	}
+
+	GRK_khan_armour = {
+		icon = mission_military_store
+		position = 5
+
+		required_missions = {
+			GRK_great_camp
+		}
+
+		trigger = {
+			OR = {
+				has_country_flag = schematic_tesla_power_armor
+				mil_tech = 15
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_grk_khan_armour
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Bitter Springs (branches on the NCR/Legion outcome)
+#--------------------------------------
+fallout_grk_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = GRK
+		NOT = { has_country_modifier = mission_role_khan_homeland }
+		NOT = { has_country_modifier = mission_role_khan_confederacy }
+	}
+
+	has_country_shield = yes
+
+	GRK_memory_of_bitter_springs = {
+		icon = mission_grave
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_global_flag = hook_khans_massacred }
+				custom_trigger_tooltip = {
+					tooltip = GRK_REMEMBER_BITTER_SPRINGS_TT
+					army_tradition = 20
+				}
+			}
+			else_if = {
+				limit = { has_global_flag = hook_khans_ncr_treaty }
+				custom_trigger_tooltip = {
+					tooltip = GRK_THE_TREATY_TT
+					has_country_modifier = member_of_ncr
+				}
+			}
+			else_if = {
+				limit = { has_global_flag = hook_khans_legion_allies }
+				custom_trigger_tooltip = {
+					tooltip = GRK_CAESARS_ENVOY_TT
+					any_ally = { is_mojave_legion = yes }
+				}
+			}
+			else = {
+				stability = 1
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = hook_khans_massacred }
+				add_army_tradition = 10
+				every_country = {
+					limit = { is_mojave_ncr = yes }
+					ROOT = {
+						add_casus_belli = {
+							target = PREV
+							type = cb_border_war
+							months = 120
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { has_global_flag = hook_khans_ncr_treaty }
+				add_dip_power = 75
+			}
+			else_if = {
+				limit = { has_global_flag = hook_khans_legion_allies }
+				add_mil_power = 75
+			}
+			else = {
+				add_stability = 1
+			}
+		}
+	}
+
+	GRK_bitter_springs_war = {
+		icon = mission_raider_4
+		position = 2
+
+		required_missions = {
+			GRK_memory_of_bitter_springs
+		}
+
+		trigger = {
+			if = {
+				limit = { has_global_flag = hook_khans_massacred }
+				custom_trigger_tooltip = {
+					tooltip = GRK_BLOOD_FOR_BLOOD_TT
+					any_country = {
+						is_mojave_ncr = yes
+						truce_with = ROOT
+					}
+				}
+			}
+			else_if = {
+				limit = { has_global_flag = hook_khans_ncr_treaty }
+				custom_trigger_tooltip = {
+					tooltip = GRK_RIDERS_OF_THE_REPUBLIC_TT
+					OR = {
+						has_global_flag = hook_khans_call_accepted
+						any_country = {
+							is_mojave_legion = yes
+							OR = {
+								war_with = ROOT
+								truce_with = ROOT
+							}
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { has_global_flag = hook_khans_legion_allies }
+				custom_trigger_tooltip = {
+					tooltip = GRK_RIDERS_FOR_CAESAR_TT
+					any_country = {
+						is_mojave_ncr = yes
+						OR = {
+							war_with = ROOT
+							truce_with = ROOT
+						}
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = GRK_WAIT_AND_SEE_TT
+					is_year = 2300
+					NOT = {
+						any_country = {
+							OR = {
+								is_mojave_ncr = yes
+								is_mojave_legion = yes
+							}
+							war_with = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_army_tradition = 15
+			add_country_modifier = {
+				name = mission_grk_bitter_springs_war
+				duration = 3650
+			}
+		}
+	}
+
+	GRK_bitter_springs_fate = {
+		icon = mission_graveyard
+		position = 3
+
+		required_missions = {
+			GRK_bitter_springs_war
+		}
+
+		trigger = {
+			if = {
+				limit = { has_global_flag = hook_khans_massacred }
+				custom_trigger_tooltip = {
+					tooltip = GRK_TAKE_BACK_BITTER_SPRINGS_TT
+					owns = 1209
+				}
+			}
+			else_if = {
+				limit = { has_global_flag = hook_khans_ncr_treaty }
+				custom_trigger_tooltip = {
+					tooltip = GRK_BITTER_SPRINGS_MEMORIAL_TT
+					1209 = {
+						owner = {
+							OR = {
+								tag = ROOT
+								alliance_with = ROOT
+								is_mojave_ncr = yes
+							}
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { has_global_flag = hook_khans_legion_allies }
+				custom_trigger_tooltip = {
+					tooltip = GRK_LEGIONS_REWARD_TT
+					any_country = {
+						is_mojave_legion = yes
+						has_opinion = { who = ROOT value = 100 }
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = GRK_BITTER_SPRINGS_PILGRIMAGE_TT
+					1209 = {
+						owner = {
+							OR = {
+								tag = ROOT
+								alliance_with = ROOT
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = hook_khans_massacred }
+				add_country_modifier = {
+					name = mission_grk_bitter_springs_avenged
+					duration = -1
+				}
+			}
+			else_if = {
+				limit = { has_global_flag = hook_khans_legion_allies }
+				add_treasury = 300
+				add_country_modifier = {
+					name = mission_grk_legions_reward
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_grk_bitter_springs_memorial
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The Chem Trade
+#--------------------------------------
+fallout_grk_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = GRK
+		NOT = { has_country_modifier = mission_role_khan_homeland }
+		NOT = { has_country_modifier = mission_role_khan_confederacy }
+	}
+
+	has_country_shield = yes
+
+	# Sends The Chem Deal (fallout_mission_hooks.12) to the raider bands
+	GRK_chem_cooks = {
+		icon = mission_drug_dealer
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			has_narcotics_allowed = yes
+		}
+
+		effect = {
+			custom_tooltip = HOOK_OFFER_SENT_TT
+			every_country = {
+				limit = {
+					is_mojave_raider = yes
+					NOT = { war_with = ROOT }
+				}
+				country_event = { id = fallout_mission_hooks.12 }
+			}
+			add_treasury = 50
+		}
+	}
+
+	# Answers The Chem Deal
+	GRK_the_chem_trade = {
+		icon = mission_market
+		position = 2
+
+		required_missions = {
+			GRK_chem_cooks
+		}
+
+		trigger = {
+			OR = {
+				has_country_modifier = mission_khan_chem_deal
+				num_of_owned_provinces_with = {
+					value = 2
+					trade_goods = drugs
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_grk_chem_trade
+				duration = 7300
+			}
+		}
+	}
+
+	# Event: punish the Chairmen for Benny's betrayal, or make a deal with New Vegas
+	GRK_the_chairmen = {
+		icon = mission_seedy_man
+		position = 3
+
+		required_missions = {
+			GRK_the_chem_trade
+		}
+
+		trigger = {
+			stability = 1
+			dip_power = 50
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave_pack.10 }
+		}
+	}
+
+	GRK_jet_and_psycho = {
+		icon = mission_toxic_pool
+		position = 4
+
+		required_missions = {
+			GRK_the_chairmen
+		}
+
+		trigger = {
+			has_narcotics_allowed = yes
+			treasury = 300
+		}
+
+		effect = {
+			add_treasury = -150
+			add_country_modifier = {
+				name = mission_grk_jet_and_psycho
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Khan Kin
+#--------------------------------------
+fallout_grk_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = GRK
+		NOT = { has_country_modifier = mission_role_khan_homeland }
+		NOT = { has_country_modifier = mission_role_khan_confederacy }
+	}
+
+	has_country_shield = yes
+
+	GRK_jerry_the_punk = {
+		icon = mission_raider_3
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			prestige = 20
+		}
+
+		effect = {
+			add_dip_power = 50
+			add_prestige = 10
+		}
+	}
+
+	GRK_utah_tribes = {
+		icon = mission_wasteland_2
+		position = 2
+
+		required_missions = {
+			GRK_jerry_the_punk
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = GRK_UTAH_TRIBES_TT
+				calc_true_if = {
+					all_country = {
+						capital_scope = { region = utah_region }
+						is_zion_tribe = no
+						NOT = { tag = ROOT }
+						OR = {
+							alliance_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					amount = 2
+				}
+			}
+		}
+
+		effect = {
+			add_dip_power = 75
+			add_country_modifier = {
+				name = mission_grk_utah_tribes
+				duration = 7300
+			}
+		}
+	}
+
+	# Men of the Wolf (Great Basin pack). Named by tag until that pack adds a hook trigger.
+	GRK_the_wolves = {
+		icon = mission_yao_guai
+		position = 3
+
+		required_missions = {
+			GRK_utah_tribes
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = GRK_THE_WOLVES_TT
+				OR = {
+					NOT = { exists = MOW }
+					MOW = {
+						OR = {
+							alliance_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_mil_power = 75
+			add_army_tradition = 10
+		}
+	}
+
+	GRK_khan_law = {
+		icon = mission_kings
+		position = 4
+
+		required_missions = {
+			GRK_the_wolves
+		}
+
+		trigger = {
+			OR = {
+				num_of_cities = 20
+				vassal = 3
+			}
+		}
+
+		effect = {
+			change_government_reform_progress = 100
+			add_stability = 1
+		}
+	}
+}
+
+#--------------------------------------
+# Column 5: A New Home (capstone)
+#--------------------------------------
+fallout_grk_column_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = GRK
+		NOT = { has_country_modifier = mission_role_khan_homeland }
+		NOT = { has_country_modifier = mission_role_khan_confederacy }
+	}
+
+	has_country_shield = yes
+
+	# Owning an Idaho province also fires great_khans.8 ("A New Home In Idaho?")
+	GRK_scouts_to_the_north = {
+		icon = mission_road
+		position = 5
+
+		required_missions = {
+			GRK_great_camp
+		}
+
+		trigger = {
+			any_owned_province = { region = idaho_region }
+		}
+
+		effect = {
+			every_province = {
+				limit = {
+					OR = {
+						region = idaho_region
+						region = oregon_region
+					}
+					NOT = { owned_by = ROOT }
+					is_city = yes
+				}
+				add_claim = ROOT
+			}
+		}
+	}
+
+	# Swap: Go North (New Homeland) or Stay (Khan Confederacy), chosen in event .11
+	GRK_a_new_home = {
+		icon = mission_wasteland_4
+		position = 7
+
+		required_missions = {
+			GRK_scouts_to_the_north
+			GRK_bitter_springs_fate
+			GRK_khan_law
+		}
+
+		trigger = {
+			OR = {
+				num_of_owned_provinces_with = {
+					value = 3
+					OR = {
+						region = idaho_region
+						region = oregon_region
+					}
+				}
+				num_of_cities = 25
+			}
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_mojave_pack.11 }
+		}
+	}
+}

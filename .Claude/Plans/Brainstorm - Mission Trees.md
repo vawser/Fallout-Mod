@@ -155,7 +155,7 @@ A shared regional tree, with tag-specific capstones:
 
 ## 3. Scaling to a unique tree for every nation
 
-357 tags is too many to write one at a time with no structure. The plan is to make each tree unique
+354 tags (242 on the map at start, 112 formable or releasable; see `Coverage - Mission Trees.md`) is too many to write one at a time with no structure. The plan is to make each tree unique
 in its content but cheap to build, by sharing infrastructure and building in **regional packs**.
 
 ### 3.0 Depth rule (all trees)
@@ -179,21 +179,27 @@ fully unique column carries the tag's own story.
 
 ### 3.2 Regional packs
 A pack is a set of neighbouring tags whose trees reference each other (like NCR and Legion). Build a
-pack together so its cross-links are designed once. Initial pack list (to be confirmed with a coverage
-report, see 3.4):
+pack together so its cross-links are designed once. Confirmed 2026-12-11 from the coverage report
+(`Coverage - Mission Trees.md`, which lists every tag per pack). Numbers are tags on the map at start;
+formable and releasable tags are listed in the report under their region.
 
-1. **Mojave War**: NCR, CAE. *(first, in progress)*
-2. **Mojave**: NVG, GRK, BOO, MCT, JAC, PRI, GDS, NOV, POW, FIE, DRG, SLN, Westside, The Kings.
-3. **Arizona and the Legion's tribes**: BKF, TWH, FRE, HAN, KAI, RID, SUN, and the other tribes
-   the Legion conquers. They get a "resist or submit" column tied to the Legion tree.
-4. **Zion**: SOR, DED, WLS.
-5. **Core California**: SHA, FOA, Boneyard, Junktown, Hub, Necropolis, BOS (Lost Hills), and the
-   NCR states. They get "join the Republic or stay independent".
-6. **Northern California**: DEN, VAU, Modoc, Klamath, Arroyo, New Reno, Redding, Gecko, Broken Hills.
-7. **San Francisco**: SHI, HUB, LPN, YAK, VBO, Chinese Remnant.
-8. **Capital Wasteland**: BEC, MEG, RIV, LLL, PAF, V11, BIG, FAM, BRO, CRM, Enclave links.
-9. **Enclave rework**: already has trees; refit to the shared library and cross-links.
-10. **Midwest, Texas, Pacific Northwest, Utah/Colorado** and the remaining regions.
+1. **Mojave War** (2): NCR, CAE. *(Trees 1-3 and offer events scripted)*
+2. **Mojave** (14): NVG, GRK, BOO, MCT, JAC, PRI, GDS, NOV, SLN, POW, FIE, DRG, RNC, SOU.
+3. **Arizona and the Legion's tribes** (8): SUN, TWH, SOJ, KAI, RID, BKF, HAN, FRE. They get a
+   "resist or submit" column tied to the Legion tree.
+4. **Zion** (8): BRK, EHT, CLI, DED, BKA, RPC, WLS, SOR.
+5. **Great Basin** (10): BCA, BBN, BVS, MOW, NGH, RAD, WTO, SKY, and the Divide's Marked Men
+   (GD1, GD2). Northern Nevada raiders and tribes, split off the Mojave pack.
+6. **Core California** (6): FOA, BOS (Lost Hills), NEC, BBR, MAR, SPL, plus SHA and the NCR states
+   when released. They get "join the Republic or stay independent".
+7. **Northern California** (13): NRN, DEN, VAU, DMT, ARR, VIP, WND, RTS, WSK, GEC, MOD, SLG, VB1.
+8. **San Francisco** (5): SHI, YAK, HUB, ST1, VBO (LPN when released).
+9. **Capital Wasteland** (25): BEC and the Capital Wasteland towns (mostly 1-province Class 3), Enclave links.
+10. **Enclave rework** (1): already has trees; refit to the shared library and cross-links.
+11. **Outer regions**, one pack per region group in the report: Mountain West (19), Texas (20),
+    Plains (15: IL, MO, KS), Appalachia (9: WV, KY, OH, IN), Deep South (15: LA, MS, AL, AR),
+    Southeast (14: GA, FL, TN, Carolinas), East Coast (14), Commonwealth (21), Mexico (9, with Baja),
+    Pacific Northwest (8), and the small groups (Big MT, Canada, Caribbean: 2 each).
 
 ### 3.3 Shared infrastructure (build once, during the NCR/Legion work)
 - **Mission library**: extend the existing `common/scripted_triggers/Triggers - Missions.txt`
@@ -227,6 +233,10 @@ report, see 3.4):
   wait on art.
 
 ### 3.4 Tracking
+**Built:** `.Claude/Tools/CoverageReport` writes `.Claude/Plans/Coverage - Mission Trees.md`. On the
+map at start: Class 1 **13**, Class 2 **54** (7-14 provinces), Class 3 **175** (1-6). 3 tags have a tree
+(NCR, CAE, ENC). The PdxValidator checks below are not done yet.
+
 Build a C# tool in `.Claude/Tools/` that writes a **coverage report**: every registered tag with its
 capital region, tech group, government, start size, pack, class, and whether it has a tree. This gives
 the real pack lists and shows progress. It could also be added to PdxValidator as a check
@@ -247,9 +257,9 @@ These no longer stand in for unique trees. They become regional columns or inspi
 
 1. **Mojave War pack (NCR + CAE)**: Tree 1, Tree 2 (outcome pairs + Cold Front) and Tree 3 (follow-ons) scripted. Built with the shared library, flag convention and act swaps as
    part of it.
-2. **Coverage report tool**, to fix the pack lists and classes.
+2. **Coverage report tool** (built, see 3.4); pack lists confirmed (3.2).
 3. **Generic fallback** wired to `has_unique_mission_tree`.
-4. **Mojave pack**, then **Arizona tribes** and **Zion** (they react to NCR/Legion flags directly).
+4. **Mojave pack** (designed: `Design - Mission Trees - Mojave Pack.md`), then **Arizona tribes**, **Zion** and **Great Basin** (they react to NCR/Legion flags directly).
 5. **Core California** and **Northern California** (react to NCR).
 6. Remaining packs, Class 1 nations first in each.
 
