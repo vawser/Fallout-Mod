@@ -1,0 +1,282 @@
+#--------------------------------------
+# State of Utobitha - Tabitha's Kingdom (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 7
+# Column 1: flashpoint black_mountain (268 Black Mountain) against Novac.
+# Column 2: Rhonda and Raul; Raul's Escape is the reaction if Novac won Black Mountain.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Tabitha's Kingdom (flashpoint black_mountain)
+#--------------------------------------
+fallout_sou_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = SOU
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: black_mountain (268). Utobitha owns it at start, so it must also be fortified,
+	# or Novac must be gone.
+	SOU_tabithas_kingdom = {
+		icon = mission_comms_tower
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = black_mountain TAG = NOV } }
+				custom_trigger_tooltip = {
+					tooltip = SOU_TABITHAS_LAST_STAND_TT
+					army_tradition = 10
+					stability = 0
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = SOU_TABITHAS_KINGDOM_TT
+					owns = 268
+					OR = {
+						268 = { fort_level = 1 }
+						NOT = { exists = NOV }
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 268
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = black_mountain TAG = NOV } }
+				add_army_tradition = 10
+			}
+			else = {
+				set_flashpoint_winner = { NAME = black_mountain TAG = SOU }
+				add_prestige = 15
+			}
+		}
+	}
+
+	SOU_radio_black_mountain = {
+		icon = mission_satellite
+		position = 2
+
+		required_missions = {
+			SOU_tabithas_kingdom
+		}
+
+		trigger = {
+			OR = {
+				any_owned_province = { has_building = fbs_propaganda_centre }
+				prestige = 30
+			}
+		}
+
+		effect = {
+			add_prestige = 15
+			add_country_modifier = {
+				name = mission_sou_radio_black_mountain
+				duration = 7300
+			}
+		}
+	}
+
+	SOU_utobitha_rising = {
+		icon = mission_encampment
+		position = 3
+
+		required_missions = {
+			SOU_radio_black_mountain
+		}
+
+		trigger = {
+			num_of_cities = 3
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sou_utobitha_rising
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Rhonda
+#--------------------------------------
+fallout_sou_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = SOU
+	}
+
+	has_country_shield = yes
+
+	SOU_the_robot_rhonda = {
+		icon = mission_console
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			treasury = 100
+		}
+
+		effect = {
+			add_treasury = -75
+			capital_scope = { upgrade_pop = { TYPE = robot } }
+			add_country_modifier = {
+				name = mission_sou_rhonda
+				duration = 7300
+			}
+		}
+	}
+
+	# Neutral title: Raul's Escape if Novac won Black Mountain, Raul's Workshop otherwise
+	SOU_raul = {
+		icon = mission_factory
+		position = 2
+
+		required_missions = {
+			SOU_the_robot_rhonda
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = black_mountain TAG = NOV } }
+				custom_trigger_tooltip = {
+					tooltip = SOU_RAULS_ESCAPE_TT
+					treasury = 100
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = SOU_RAULS_WORKSHOP_TT
+					268 = {
+						owned_by = ROOT
+						development = 6
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = black_mountain TAG = NOV } }
+				add_treasury = -75
+				add_country_modifier = {
+					name = mission_sou_new_mechanics
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_sou_rauls_workshop
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	SOU_nightkin_army = {
+		icon = mission_army_barracks
+		position = 3
+
+		required_missions = {
+			SOU_raul
+		}
+
+		trigger = {
+			army_tradition = 25
+			manpower = 2
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sou_nightkin_army
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Enemies Everywhere
+#--------------------------------------
+fallout_sou_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = SOU
+	}
+
+	has_country_shield = yes
+
+	# Novac, the Legion and New Vegas all want Black Mountain gone
+	SOU_enemies_everywhere = {
+		icon = mission_barbed_wall
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = SOU_ENEMIES_EVERYWHERE_TT
+				OR = {
+					war_score_against = { who = NOV value = 15 }
+					war_score_against = { who = CAE value = 15 }
+					war_score_against = { who = NVG value = 15 }
+					AND = {
+						army_tradition = 25
+						is_at_war = no
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_army_tradition = 10
+			add_country_modifier = {
+				name = mission_sou_enemies_everywhere
+				duration = 7300
+			}
+		}
+	}
+
+	# End of the tree
+	SOU_utobitha_endures = {
+		icon = mission_kings
+		position = 4
+
+		required_missions = {
+			SOU_enemies_everywhere
+			SOU_utobitha_rising
+			SOU_nightkin_army
+		}
+
+		trigger = {
+			stability = 1
+			prestige = 30
+		}
+
+		effect = {
+			add_prestige = 20
+			add_country_modifier = {
+				name = mission_sou_utobitha_endures
+				duration = -1
+			}
+		}
+	}
+}

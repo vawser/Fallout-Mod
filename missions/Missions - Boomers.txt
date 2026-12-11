@@ -1,0 +1,336 @@
+#--------------------------------------
+# Boomers - The Lady of the Lake (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 7
+# Column 1: The Nellis Question answers New Vegas's Nellis Contract (fallout_mission_hooks.11)
+#   or an NCR alliance, and decides the nellis flashpoint (NVG or NCR) when it is still open.
+# Column 2: the B-29 in Lake Mead; The Lady Flies sets hook_boomers_b29_raised.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Nellis
+#--------------------------------------
+fallout_boo_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = BOO
+	}
+
+	has_country_shield = yes
+
+	BOO_mother_pearls_rule = {
+		icon = mission_vault_computer
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			stability = 1
+			republican_tradition = 50
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_boo_mother_pearl
+				duration = 7300
+			}
+		}
+	}
+
+	BOO_artillery_range = {
+		icon = mission_artillery
+		position = 2
+
+		required_missions = {
+			BOO_mother_pearls_rule
+		}
+
+		trigger = {
+			owns = 1212
+			1426 = { fort_level = 1 }
+			num_of_artillery = 3
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1212
+				province_id = 1426
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_boo_artillery_range
+				duration = 7300
+			}
+		}
+	}
+
+	# Neutral title: Open Nellis (New Vegas's contract or an NCR alliance) or Keep Them Out
+	BOO_the_nellis_question = {
+		icon = mission_hangers
+		position = 3
+
+		required_missions = {
+			BOO_artillery_range
+		}
+
+		trigger = {
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = hook_nellis_contract_accepted
+						any_ally = { is_mojave_ncr = yes }
+						has_country_modifier = member_of_ncr
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = BOO_OPEN_NELLIS_TT
+					OR = {
+						any_ally = { is_new_vegas_power = yes }
+						any_ally = { is_mojave_ncr = yes }
+						has_country_modifier = member_of_ncr
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = BOO_KEEP_THEM_OUT_TT
+					1212 = { fort_level = 1 }
+					army_tradition = 15
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						any_ally = { is_new_vegas_power = yes }
+						any_ally = { is_mojave_ncr = yes }
+						has_country_modifier = member_of_ncr
+					}
+				}
+				add_country_modifier = {
+					name = mission_boo_open_nellis
+					duration = 7300
+				}
+				if = {
+					limit = {
+						NOT = { has_flashpoint = { NAME = nellis TAG = NVG } }
+						NOT = { has_flashpoint = { NAME = nellis TAG = NCR } }
+						OR = {
+							any_ally = { is_mojave_ncr = yes }
+							has_country_modifier = member_of_ncr
+						}
+					}
+					set_flashpoint_winner = { NAME = nellis TAG = NCR }
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_boo_keep_them_out
+					duration = 7300
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: The B-29
+#--------------------------------------
+fallout_boo_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = BOO
+	}
+
+	has_country_shield = yes
+
+	# Lake Mead (1110) is water: the bomber is raised from the Hoover Dam shore
+	BOO_raise_the_lady = {
+		icon = mission_river
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = BOO_RAISE_THE_LADY_TT
+				267 = {
+					OR = {
+						owned_by = ROOT
+						owner = { alliance_with = ROOT }
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			add_prestige = 10
+			add_country_modifier = {
+				name = mission_boo_raise_the_lady
+				duration = 3650
+			}
+		}
+	}
+
+	BOO_restore_the_b29 = {
+		icon = mission_factory
+		position = 2
+
+		required_missions = {
+			BOO_raise_the_lady
+		}
+
+		trigger = {
+			treasury = 1000
+		}
+
+		effect = {
+			add_treasury = -750
+			add_prestige = 15
+		}
+	}
+
+	BOO_the_lady_flies = {
+		icon = mission_hangers
+		position = 3
+
+		required_missions = {
+			BOO_restore_the_b29
+		}
+
+		trigger = {
+			artillery_fraction = 0.3
+			army_tradition = 25
+		}
+
+		effect = {
+			set_global_flag = hook_boomers_b29_raised
+			add_prestige = 25
+			add_country_modifier = {
+				name = mission_boo_the_lady_flies
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Vault 34 Legacy
+#--------------------------------------
+fallout_boo_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = BOO
+	}
+
+	has_country_shield = yes
+
+	BOO_powder_and_shells = {
+		icon = mission_military_store
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			num_of_artillery = 4
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_boo_powder_and_shells
+				duration = 7300
+			}
+		}
+	}
+
+	# Rolls one undiscovered heavy weapon schematic, or pays out if all are taken
+	BOO_explosive_ordnance = {
+		icon = mission_artillery
+		position = 2
+
+		required_missions = {
+			BOO_powder_and_shells
+		}
+
+		trigger = {
+			treasury = 300
+			adm_power = 50
+		}
+
+		effect = {
+			add_treasury = -200
+			add_adm_power = -50
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_global_flag = discovered_schematic_minigun }
+						NOT = { has_global_flag = discovered_schematic_flamer }
+						NOT = { has_global_flag = discovered_schematic_incinerator }
+						NOT = { has_global_flag = discovered_schematic_megaloader }
+					}
+				}
+				custom_tooltip = BOO_EXPLOSIVE_ORDNANCE_TT
+				random_list = {
+					1 = {
+						trigger = { NOT = { has_global_flag = discovered_schematic_minigun } }
+						country_event = { id = fallout_schematic.14 }
+					}
+					1 = {
+						trigger = { NOT = { has_global_flag = discovered_schematic_flamer } }
+						country_event = { id = fallout_schematic.15 }
+					}
+					1 = {
+						trigger = { NOT = { has_global_flag = discovered_schematic_incinerator } }
+						country_event = { id = fallout_schematic.16 }
+					}
+					1 = {
+						trigger = { NOT = { has_global_flag = discovered_schematic_megaloader } }
+						country_event = { id = fallout_schematic.10 }
+					}
+				}
+			}
+			else = {
+				add_mil_power = 150
+			}
+		}
+	}
+
+	# End of the tree
+	BOO_nellis_forever = {
+		icon = mission_usa_flag
+		position = 4
+
+		required_missions = {
+			BOO_explosive_ordnance
+			BOO_the_lady_flies
+			BOO_the_nellis_question
+		}
+
+		trigger = {
+			stability = 2
+			prestige = 40
+		}
+
+		effect = {
+			add_prestige = 20
+			add_country_modifier = {
+				name = mission_boo_nellis_forever
+				duration = -1
+			}
+		}
+	}
+}

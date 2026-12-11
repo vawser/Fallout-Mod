@@ -1,0 +1,331 @@
+#--------------------------------------
+# Novac - Dino Town (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 7
+# Column 2: flashpoint black_mountain (268 Black Mountain) against the State of Utobitha.
+# Column 3: REPCONN ghouls (Bright Brotherhood), then Choose a Protector
+#   (fallout_mission_mojave_pack.30, shared by the Mojave towns) and Boone's Vigil, which reacts
+#   to the Legion's Nipton lottery (mojave_cae_nipton_lottery).
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Dinky the Dinosaur
+#--------------------------------------
+fallout_nov_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = NOV
+	}
+
+	has_country_shield = yes
+
+	NOV_tourist_trap = {
+		icon = mission_road
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			treasury = 50
+			stability = 1
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nov_tourist_trap
+				duration = 7300
+			}
+		}
+	}
+
+	NOV_dino_bite_gift_shop = {
+		icon = mission_shopkeeper
+		position = 2
+
+		required_missions = {
+			NOV_tourist_trap
+		}
+
+		trigger = {
+			251 = {
+				owned_by = ROOT
+				has_building = fbs_marketplace
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 251
+		}
+
+		effect = {
+			add_treasury = 50
+			add_country_modifier = {
+				name = mission_nov_dino_bite
+				duration = 7300
+			}
+		}
+	}
+
+	NOV_novac_motel = {
+		icon = mission_shelters
+		position = 3
+
+		required_missions = {
+			NOV_dino_bite_gift_shop
+		}
+
+		trigger = {
+			251 = {
+				owned_by = ROOT
+				development = 9
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 251
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nov_novac_motel
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Black Mountain (flashpoint black_mountain)
+#--------------------------------------
+fallout_nov_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = NOV
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: black_mountain (268, Utobitha's capital). Won by owning it, or if Utobitha is gone.
+	NOV_black_mountain = {
+		icon = mission_comms_tower
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = black_mountain TAG = SOU } }
+				custom_trigger_tooltip = {
+					tooltip = NOV_RANGERS_ON_THE_RIDGE_TT
+					251 = { fort_level = 1 }
+					army_tradition = 10
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NOV_SILENCE_THE_RADIO_TT
+					OR = {
+						owns = 268
+						NOT = { exists = SOU }
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 268
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = black_mountain TAG = SOU } }
+				add_country_modifier = {
+					name = mission_nov_rangers_on_the_ridge
+					duration = 7300
+				}
+			}
+			else = {
+				set_flashpoint_winner = { NAME = black_mountain TAG = NOV }
+				add_prestige = 15
+				if = {
+					limit = { owns = 268 }
+					268 = { add_core = ROOT }
+				}
+			}
+		}
+	}
+
+	NOV_ridge_watch = {
+		icon = mission_ncr_outpost
+		position = 2
+
+		required_missions = {
+			NOV_black_mountain
+		}
+
+		trigger = {
+			army_tradition = 20
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nov_ridge_watch
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Come Fly With Me
+#--------------------------------------
+fallout_nov_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = NOV
+	}
+
+	has_country_shield = yes
+
+	# REPCONN's ghouls want to fly to the Far Beyond: friends of the Bright Brotherhood (BBR)
+	NOV_come_fly_with_me = {
+		icon = mission_repconn_rocket
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NOV_COME_FLY_WITH_ME_TT
+				OR = {
+					NOT = { exists = BBR }
+					alliance_with = BBR
+					BBR = { has_opinion = { who = ROOT value = 100 } }
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nov_come_fly_with_me
+				duration = 7300
+			}
+			capital_scope = { upgrade_pop = { TYPE = ghoul } }
+		}
+	}
+
+	# Event: fallout_mission_mojave_pack.30, unless House's offer already chose for us
+	NOV_choose_a_protector = {
+		icon = mission_goodsprings
+		position = 2
+
+		required_missions = {
+			NOV_come_fly_with_me
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = TOWN_CHOOSE_A_PROTECTOR_TT
+				OR = {
+					has_country_flag = mojave_protector_ncr
+					has_country_flag = mojave_protector_legion
+					has_country_flag = mojave_protector_house
+					has_country_flag = mojave_protector_none
+					has_global_flag = flashpoint_mojave_towns_NCR
+					has_global_flag = flashpoint_mojave_towns_CAE
+					is_year = 2295
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = mojave_protector_ncr }
+					NOT = { has_country_flag = mojave_protector_legion }
+					NOT = { has_country_flag = mojave_protector_house }
+					NOT = { has_country_flag = mojave_protector_none }
+				}
+				custom_tooltip = TOWN_CHOOSE_A_PROTECTOR_EVENT_TT
+				country_event = { id = fallout_mission_mojave_pack.30 }
+			}
+			else = {
+				add_prestige = 10
+			}
+		}
+	}
+
+	# Reaction to the Legion's Nipton lottery: a CB on the Legion
+	NOV_boones_vigil = {
+		icon = mission_ncr_trooper
+		position = 3
+
+		required_missions = {
+			NOV_choose_a_protector
+		}
+
+		trigger = {
+			if = {
+				limit = { has_global_flag = mojave_cae_nipton_lottery }
+				custom_trigger_tooltip = {
+					tooltip = NOV_BOONES_VIGIL_TT
+					army_tradition = 15
+					NOT = { has_mojave_protector = { PROTECTOR = legion } }
+				}
+			}
+			else = {
+				251 = { fort_level = 1 }
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nov_boones_vigil
+				duration = 7300
+			}
+			if = {
+				limit = { has_global_flag = mojave_cae_nipton_lottery }
+				every_country = {
+					limit = { is_mojave_legion = yes }
+					ROOT = {
+						add_casus_belli = {
+							target = PREV
+							type = cb_border_war
+							months = 120
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# End of the tree
+	NOV_dino_town = {
+		icon = mission_market
+		position = 4
+
+		required_missions = {
+			NOV_boones_vigil
+			NOV_novac_motel
+			NOV_ridge_watch
+		}
+
+		trigger = {
+			stability = 2
+			prestige = 30
+		}
+
+		effect = {
+			add_prestige = 20
+			add_country_modifier = {
+				name = mission_nov_dino_town
+				duration = -1
+			}
+		}
+	}
+}

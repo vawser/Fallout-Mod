@@ -855,10 +855,12 @@ country_event = {
 		name = fallout_mission_hooks.15.option.b
 
         set_global_flag = hook_hidden_valley_truce_refused
-        add_casus_belli = {
-            target = FROM
-            type = cb_border_war
-            months = 120
+        FROM = {
+            add_casus_belli = {
+                target = ROOT
+                type = cb_border_war
+                months = 120
+            }
         }
         FROM = { country_event = { id = fallout_mission_hooks.91 } }
 

@@ -1,0 +1,564 @@
+#--------------------------------------
+# New Vegas - Tree 2a: House Ascendant (New Vegas held Hoover Dam)
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 3.2
+# Potential: role mission_role_house_ascendant, set by NVG_fate_of_the_dam (Tree 1) or by
+# NVE_back_in_the_game (Tree 2b, The House Endures). Role modifiers survive tag changes.
+# Ends with The Space Program (hook_vegas_space_program).
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Power from the Dam
+#--------------------------------------
+fallout_nva_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_house_ascendant
+	}
+
+	has_country_shield = yes
+
+	NVA_sell_the_power = {
+		icon = mission_hoover_dam_patrol
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			owns = 267
+			NOT = { any_country = { is_mojave_ncr = yes war_with = ROOT } }
+			NOT = { any_country = { is_mojave_legion = yes war_with = ROOT } }
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nva_sell_the_power
+				duration = 7300
+			}
+		}
+	}
+
+	NVA_light_up_the_mojave = {
+		icon = mission_substation
+		position = 2
+
+		required_missions = {
+			NVA_sell_the_power
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 5
+				region = nevada_region
+				development = 10
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nva_light_up_the_mojave
+				duration = 7300
+			}
+		}
+	}
+
+	NVA_the_grid = {
+		icon = mission_comms_tower
+		position = 3
+
+		required_missions = {
+			NVA_light_up_the_mojave
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVA_THE_GRID_TT
+				num_of_owned_provinces_with = {
+					value = 12
+					region = nevada_region
+				}
+				NOT = {
+					any_owned_province = {
+						region = nevada_region
+						NOT = { development = 8 }
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nva_the_grid
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Neither NCR nor Legion
+#--------------------------------------
+fallout_nva_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_house_ascendant
+	}
+
+	has_country_shield = yes
+
+	# Also gives 10-year border-war CBs on both sides
+	NVA_recognition = {
+		icon = mission_lucky_38
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVA_RECOGNITION_TT
+				OR = {
+					any_country = {
+						OR = {
+							is_mojave_ncr = yes
+							is_mojave_legion = yes
+						}
+						has_opinion = { who = ROOT value = 100 }
+					}
+					AND = {
+						NOT = { any_country = { is_mojave_ncr = yes war_with = ROOT } }
+						NOT = { any_country = { is_mojave_legion = yes war_with = ROOT } }
+						prestige = 40
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_prestige = 15
+			every_country = {
+				limit = {
+					OR = {
+						is_mojave_ncr = yes
+						is_mojave_legion = yes
+					}
+				}
+				ROOT = {
+					add_casus_belli = {
+						target = PREV
+						type = cb_border_war
+						months = 120
+					}
+				}
+			}
+		}
+	}
+
+	NVA_the_border_war = {
+		icon = mission_barbed_wall
+		position = 2
+
+		required_missions = {
+			NVA_recognition
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVA_THE_BORDER_WAR_TT
+				any_country = {
+					OR = {
+						is_mojave_ncr = yes
+						is_mojave_legion = yes
+					}
+					ROOT = {
+						war_score_against = {
+							who = PREV
+							value = 25
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_army_tradition = 15
+			add_country_modifier = {
+				name = mission_nva_border_war
+				duration = 7300
+			}
+		}
+	}
+
+	NVA_neither_ncr_nor_legion = {
+		icon = mission_usa_flag
+		position = 3
+
+		required_missions = {
+			NVA_the_border_war
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVA_NEITHER_NCR_NOR_LEGION_TT
+				NOT = {
+					any_province = {
+						region = nevada_region
+						owner = {
+							OR = {
+								is_mojave_ncr = yes
+								is_mojave_legion = yes
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_prestige = 30
+			add_country_modifier = {
+				name = mission_nva_neither_ncr_nor_legion
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The Securitron State
+#--------------------------------------
+fallout_nva_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_house_ascendant
+	}
+
+	has_country_shield = yes
+
+	NVA_securitron_patrols = {
+		icon = mission_victor
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 6
+				has_any_robot_pop = yes
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nva_securitron_patrols
+				duration = 7300
+			}
+		}
+	}
+
+	NVA_mark_iii = {
+		icon = mission_military_store
+		position = 2
+
+		required_missions = {
+			NVA_securitron_patrols
+		}
+
+		trigger = {
+			mil_power = 300
+			OR = {
+				has_country_flag = schematic_securitron
+				mil_tech = 20
+			}
+		}
+
+		effect = {
+			add_mil_power = -300
+			add_country_modifier = {
+				name = mission_nva_mark_iii
+				duration = -1
+			}
+		}
+	}
+
+	NVA_the_securitron_state = {
+		icon = mission_console
+		position = 3
+
+		required_missions = {
+			NVA_mark_iii
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVA_THE_SECURITRON_STATE_TT
+				OR = {
+					is_robot_administration = yes
+					num_of_owned_provinces_with = {
+						value = 5
+						has_province_modifier = pop_robot_high
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nva_securitron_state
+				duration = 7300
+			}
+		}
+	}
+
+	NVA_securitron_vault = {
+		icon = mission_vault_door
+		position = 4
+
+		required_missions = {
+			NVA_the_securitron_state
+		}
+
+		trigger = {
+			1200 = { fort_level = 2 }
+			267 = { fort_level = 2 }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1200
+				province_id = 267
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nva_securitron_vault
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: The Mojave Protectorate
+#--------------------------------------
+fallout_nva_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_house_ascendant
+	}
+
+	has_country_shield = yes
+
+	# Goodsprings, Primm, Novac and Sloan
+	NVA_integrate_the_towns = {
+		icon = mission_goodsprings
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			117 = { owned_by_root_or_subject = yes }
+			118 = { owned_by_root_or_subject = yes }
+			251 = { owned_by_root_or_subject = yes }
+			1427 = { owned_by_root_or_subject = yes }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 117
+				province_id = 118
+				province_id = 251
+				province_id = 1427
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nva_town_protectorate
+				duration = 7300
+			}
+		}
+	}
+
+	NVA_nellis_and_the_mountain = {
+		icon = mission_artillery
+		position = 2
+
+		required_missions = {
+			NVA_integrate_the_towns
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVA_NELLIS_AND_THE_MOUNTAIN_TT
+				1212 = { owned_by_root_or_subject = yes }
+				1213 = { owned_by_root_or_subject = yes }
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1212
+				province_id = 1213
+			}
+		}
+
+		effect = {
+			add_army_tradition = 10
+			add_country_modifier = {
+				name = mission_nva_nellis_and_mountain
+				duration = 7300
+			}
+		}
+	}
+
+	NVA_great_basin_push = {
+		icon = mission_wasteland_2
+		position = 3
+
+		required_missions = {
+			NVA_nellis_and_the_mountain
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVA_GREAT_BASIN_PUSH_TT
+				num_of_owned_provinces_with = {
+					value = 30
+					region = nevada_region
+				}
+			}
+		}
+
+		effect = {
+			add_prestige = 20
+			add_country_modifier = {
+				name = mission_nva_great_basin
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 5: The Big Empty
+#--------------------------------------
+fallout_nva_column_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_house_ascendant
+	}
+
+	has_country_shield = yes
+
+	# The Think Tank (TNK) at Big MT
+	NVA_big_mt = {
+		icon = mission_satellite
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVA_BIG_MT_TT
+				OR = {
+					alliance_with = TNK
+					AND = {
+						exists = TNK
+						TNK = { is_subject_of = ROOT }
+					}
+					owns = 1388
+					owns = 1392
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nva_big_mt
+				duration = 7300
+			}
+		}
+	}
+
+	NVA_house_technologies = {
+		icon = mission_vault_computer
+		position = 2
+
+		required_missions = {
+			NVA_big_mt
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVA_HOUSE_TECHNOLOGIES_TT
+				calc_true_if = {
+					amount = 4
+					has_country_flag = schematic_securitron
+					has_country_flag = schematic_fusion_core
+					has_country_flag = schematic_microfusion_cell
+					has_country_flag = schematic_laser_rifle
+					has_country_flag = schematic_plasma_rifle
+					has_country_flag = schematic_hologram
+					has_country_flag = schematic_stealth_boy
+					has_country_flag = schematic_molecular_relay
+					has_country_flag = schematic_eyebot
+					has_country_flag = schematic_protectron
+					has_country_flag = schematic_mister_gutsy
+					has_country_flag = schematic_sentry_bot
+					has_country_flag = schematic_helios_solar_generator
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nva_house_technologies
+				duration = -1
+			}
+		}
+	}
+
+	# End of the tree
+	NVA_space_program = {
+		icon = mission_repconn_rocket
+		position = 7
+
+		required_missions = {
+			NVA_house_technologies
+			NVA_the_grid
+			NVA_neither_ncr_nor_legion
+			NVA_securitron_vault
+			NVA_great_basin_push
+		}
+
+		trigger = {
+			treasury = 5000
+			adm_tech = 25
+		}
+
+		effect = {
+			add_treasury = -4000
+			set_global_flag = hook_vegas_space_program
+			add_prestige = 100
+			add_country_modifier = {
+				name = mission_nva_space_program
+				duration = -1
+			}
+		}
+	}
+}

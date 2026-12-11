@@ -1,0 +1,306 @@
+#--------------------------------------
+# Great Khans - Tree 2a: New Homeland (the Khans rode north)
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 4.2
+# Potential: role mission_role_khan_homeland, set by GRK_a_new_home's Go North
+# (fallout_mission_mojave_pack.11). "North" is idaho_region and oregon_region.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Settle the North
+#--------------------------------------
+fallout_gkh_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_khan_homeland
+	}
+
+	has_country_shield = yes
+
+	GKH_move_the_camps = {
+		icon = mission_encampment
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = GKH_MOVE_THE_CAMPS_TT
+				capital_scope = {
+					OR = {
+						region = idaho_region
+						region = oregon_region
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_prestige = 15
+			add_country_modifier = {
+				name = mission_gkh_new_camps
+				duration = 7300
+			}
+		}
+	}
+
+	GKH_brahmin_lords = {
+		icon = mission_ranch
+		position = 2
+
+		required_missions = {
+			GKH_move_the_camps
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = GKH_BRAHMIN_LORDS_TT
+				num_of_owned_provinces_with = {
+					value = 3
+					OR = {
+						region = idaho_region
+						region = oregon_region
+					}
+					OR = {
+						trade_goods = meat
+						trade_goods = food
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_gkh_brahmin_lords
+				duration = 7300
+			}
+		}
+	}
+
+	GKH_the_great_northern_camp = {
+		icon = mission_shelters
+		position = 3
+
+		required_missions = {
+			GKH_brahmin_lords
+		}
+
+		trigger = {
+			capital_scope = { development = 15 }
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_gkh_great_northern_camp
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Mountain Passes
+#--------------------------------------
+fallout_gkh_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_khan_homeland
+	}
+
+	has_country_shield = yes
+
+	GKH_mountain_passes = {
+		icon = mission_barbed_wall
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = GKH_MOUNTAIN_PASSES_TT
+				num_of_owned_provinces_with = {
+					value = 3
+					OR = {
+						region = idaho_region
+						region = oregon_region
+					}
+					fort_level = 1
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_gkh_mountain_passes
+				duration = 7300
+			}
+		}
+	}
+
+	GKH_hold_the_north = {
+		icon = mission_woods_1
+		position = 2
+
+		required_missions = {
+			GKH_mountain_passes
+		}
+
+		trigger = {
+			army_tradition = 30
+			is_at_war = no
+		}
+
+		effect = {
+			add_army_tradition = 10
+			add_country_modifier = {
+				name = mission_gkh_hold_the_north
+				duration = 7300
+			}
+		}
+	}
+
+	GKH_riders_of_the_north = {
+		icon = mission_raider_1
+		position = 3
+
+		required_missions = {
+			GKH_hold_the_north
+		}
+
+		trigger = {
+			num_of_cavalry = 8
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_gkh_riders_of_the_north
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The Northern Tribes (Pacific Northwest pack hook)
+#--------------------------------------
+fallout_gkh_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_khan_homeland
+	}
+
+	has_country_shield = yes
+
+	GKH_meet_the_northern_tribes = {
+		icon = mission_foa_tent
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = GKH_NORTHERN_TRIBES_TT
+				calc_true_if = {
+					amount = 2
+					all_ally = {
+						capital_scope = {
+							OR = {
+								region = idaho_region
+								region = oregon_region
+							}
+						}
+					}
+					all_subject_country = {
+						capital_scope = {
+							OR = {
+								region = idaho_region
+								region = oregon_region
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_gkh_northern_tribes
+				duration = 7300
+			}
+		}
+	}
+
+	GKH_tribal_council = {
+		icon = mission_kings
+		position = 2
+
+		required_missions = {
+			GKH_meet_the_northern_tribes
+		}
+
+		trigger = {
+			stability = 2
+			num_of_cities = 15
+		}
+
+		effect = {
+			change_government_reform_progress = 75
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: The Northern Khanate (end)
+#--------------------------------------
+fallout_gkh_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_khan_homeland
+	}
+
+	has_country_shield = yes
+
+	# End of the tree
+	GKH_the_northern_khanate = {
+		icon = mission_kings
+		position = 4
+
+		required_missions = {
+			GKH_the_great_northern_camp
+			GKH_riders_of_the_north
+			GKH_tribal_council
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = GKH_NORTHERN_KHANATE_TT
+				num_of_owned_provinces_with = {
+					value = 15
+					OR = {
+						region = idaho_region
+						region = oregon_region
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_prestige = 40
+			add_country_modifier = {
+				name = mission_gkh_northern_khanate
+				duration = -1
+			}
+		}
+	}
+}

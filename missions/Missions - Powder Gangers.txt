@@ -1,0 +1,318 @@
+#--------------------------------------
+# Powder Gangers - Powder Kingdom (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 7
+# Column 1: flashpoint ncrcf (265 NCR Correctional Facility) against Primm.
+# Column 2: Goodsprings (war on GDS).
+# Column 3 answers the Legion's coin (fallout_mission_hooks.9) and ends the tree.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Breakout
+#--------------------------------------
+fallout_pow_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = POW
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: ncrcf (265, owned by Primm at start)
+	POW_break_out_the_prison = {
+		icon = mission_prisoner_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = ncrcf TAG = PRI } }
+				custom_trigger_tooltip = {
+					tooltip = POW_DYNAMITE_RAIDS_TT
+					OR = {
+						118 = { controlled_by = ROOT }
+						NOT = { exists = PRI }
+					}
+				}
+			}
+			else = {
+				owns = 265
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 265
+				province_id = 118
+			}
+			NOT = { owned_by = ROOT }
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = ncrcf TAG = PRI } }
+				add_treasury = 75
+				add_country_modifier = {
+					name = mission_pow_dynamite_raids
+					duration = 7300
+				}
+			}
+			else = {
+				set_flashpoint_winner = { NAME = ncrcf TAG = POW }
+				265 = { add_core = ROOT }
+				add_prestige = 15
+			}
+		}
+	}
+
+	POW_dynamite_stockpile = {
+		icon = mission_artillery
+		position = 2
+
+		required_missions = {
+			POW_break_out_the_prison
+		}
+
+		trigger = {
+			num_of_artillery = 3
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_pow_dynamite_stockpile
+				duration = 7300
+			}
+		}
+	}
+
+	POW_eddies_gang = {
+		icon = mission_raider_3
+		position = 3
+
+		required_missions = {
+			POW_dynamite_stockpile
+		}
+
+		trigger = {
+			army_tradition = 30
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_pow_eddies_gang
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Goodsprings
+#--------------------------------------
+fallout_pow_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = POW
+	}
+
+	has_country_shield = yes
+
+	POW_joe_cobbs_raid = {
+		icon = mission_raider_2
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = POW_JOE_COBBS_RAID_TT
+				OR = {
+					NOT = { exists = GDS }
+					war_score_against = {
+						who = GDS
+						value = 10
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 117
+		}
+
+		effect = {
+			add_army_tradition = 10
+			add_treasury = 50
+		}
+	}
+
+	POW_ghost_town_gunfight = {
+		icon = mission_goodsprings
+		position = 2
+
+		required_missions = {
+			POW_joe_cobbs_raid
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = POW_GHOST_TOWN_GUNFIGHT_TT
+				OR = {
+					owns = 117
+					AND = {
+						exists = GDS
+						GDS = { is_subject_of = ROOT }
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 117
+		}
+
+		effect = {
+			add_prestige = 15
+			add_country_modifier = {
+				name = mission_pow_ghost_town
+				duration = 7300
+			}
+		}
+	}
+
+	POW_the_mojave_road = {
+		icon = mission_road
+		position = 3
+
+		required_missions = {
+			POW_ghost_town_gunfight
+		}
+
+		trigger = {
+			1919 = {
+				owned_by = ROOT
+				OR = {
+					development = 8
+					has_building = fbs_highway
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1919
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_pow_mojave_road
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Whose Dogs? (answers fallout_mission_hooks.9)
+#--------------------------------------
+fallout_pow_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = POW
+	}
+
+	has_country_shield = yes
+
+	POW_the_legions_offer = {
+		icon = mission_sacked_caravan
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_global_flag = hook_raiders_coin_accepted }
+				custom_trigger_tooltip = {
+					tooltip = POW_COIN_ACCEPTED_TT
+					has_global_flag = hook_raiders_coin_accepted
+				}
+			}
+			else = {
+				army_tradition = 15
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = hook_raiders_coin_accepted }
+				add_treasury = 100
+				add_country_modifier = {
+					name = mission_pow_legion_dynamite
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_pow_our_own_masters
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# Vault 19 belongs to New Vegas at start
+	POW_vault_19_hideout = {
+		icon = mission_vault_entrance
+		position = 2
+
+		required_missions = {
+			POW_the_legions_offer
+		}
+
+		trigger = {
+			1428 = { controlled_by = ROOT }
+		}
+		provinces_to_highlight = {
+			province_id = 1428
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_pow_vault_19
+				duration = 7300
+			}
+			if = {
+				limit = { owns = 1428 }
+				1428 = { add_core = ROOT }
+			}
+		}
+	}
+
+	# End of the tree
+	POW_powder_kingdom = {
+		icon = mission_raider_4
+		position = 4
+
+		required_missions = {
+			POW_vault_19_hideout
+			POW_eddies_gang
+			POW_the_mojave_road
+		}
+
+		trigger = {
+			num_of_cities = 10
+		}
+
+		effect = {
+			add_prestige = 25
+			add_country_modifier = {
+				name = mission_pow_powder_kingdom
+				duration = -1
+			}
+		}
+	}
+}

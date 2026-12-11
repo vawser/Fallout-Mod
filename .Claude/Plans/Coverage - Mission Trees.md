@@ -1,10 +1,10 @@
 # Coverage - Mission Trees
 
-Generated 2026-12-11 17:52 by `.Claude/Tools/CoverageReport` (see its README). Do not edit by hand.
+Generated 2026-12-11 18:42 by `.Claude/Tools/CoverageReport` (see its README). Do not edit by hand.
 Pack and class are suggestions from the rules in the tool; the roadmap (`Brainstorm - Mission Trees.md` §3.1–3.2) is the authority.
 
 - Tags: **354** (242 on the map at 2290.1.1, 112 formable/releasable).
-- With their own tree: **5**.
+- With their own tree: **16**.
 - Classes on the map: Class 1 **13**, Class 2 **54**, Class 3 **175**.
 
 ## By pack
@@ -13,13 +13,13 @@ Pack and class are suggestions from the rules in the tool; the roadmap (`Brainst
 |---|---|---|---|---|
 | -- Not on the map at start | 61 | 0 | 0 / 0 / 0 | 0 |
 | 01 Mojave War | 2 | 2 | 2 / 0 / 0 | 2 |
-| 02 Mojave | 21 | 14 | 2 / 2 / 10 | 2 |
+| 02 Mojave | 20 | 13 | 2 / 2 / 9 | 13 |
 | 03 Arizona | 8 | 8 | 0 / 5 / 3 | 0 |
 | 04 Zion | 8 | 8 | 0 / 3 / 5 | 0 |
 | 04b Great Basin | 10 | 10 | 0 / 4 / 6 | 0 |
 | 05 Core California | 7 | 6 | 2 / 0 / 4 | 0 |
 | 05/06 California (formable/releasable) | 39 | 0 | 0 / 0 / 0 | 0 |
-| 06 Northern California | 14 | 13 | 2 / 6 / 5 | 0 |
+| 06 Northern California | 15 | 14 | 2 / 6 / 6 | 0 |
 | 07 San Francisco | 6 | 5 | 1 / 1 / 3 | 0 |
 | 08 Capital Wasteland | 25 | 25 | 1 / 0 / 24 | 0 |
 | 09 Enclave | 2 | 1 | 1 / 0 / 0 | 1 |
@@ -116,18 +116,17 @@ Pack and class are suggestions from the rules in the tool; the roadmap (`Brainst
 |---|---|---|---|---|---|---|---|---|
 | NVG | New Vegas | 1200 New Vegas | nevada | tech_new_vegas | new_vegas_reform | 21 | 1 | New Vegas |
 | GRK | Great Khans | 1364 Frogwhip | utah | tech_great_khan | great_khan_reform | 10 | 1 | Great Khans |
-| DRG | Desert Rangers | 78 Colnett | baja_california | tech_ncr | militia_reform | 9 | 2 |  |
-| FIE | Fiends | 1943 Fenner | california | tech_raider | raider_reform | 9 | 2 |  |
-| MCT | Mojave Chapter | 1210 Hidden Valley | nevada | tech_bos | brotherhood_reform | 6 | 3 |  |
-| POW | Powder Gangers | 1939 Ivanpah | california | tech_raider | raider_reform | 6 | 3 |  |
-| PRI | Primm | 118 Primm | nevada | tech_wastelander | settlement_reform | 3 | 3 |  |
-| BOO | Boomers | 1426 Nellis Array | nevada | tech_vault_dweller | settlement_reform | 2 | 3 |  |
-| JAC | Jacobstown | 1213 Mount Charleston | nevada | tech_super_mutant | super_mutant_reform | 2 | 3 |  |
-| GDS | Goodsprings | 117 Goodsprings | nevada | tech_wastelander | settlement_reform | 1 | 3 |  |
-| NOV | Novac | 251 Novac | nevada | tech_wastelander | settlement_reform | 1 | 3 |  |
-| RNC | Renewal Cult | 556 Junkyard | nevada | tech_ghoul | cult_reform | 1 | 3 |  |
-| SLN | Sloan | 1427 Sloan | nevada | tech_wastelander | settlement_reform | 1 | 3 |  |
-| SOU | State of Utobitha | 268 Black Mountain | nevada | tech_super_mutant | super_mutant_reform | 1 | 3 |  |
+| DRG | Desert Rangers | 78 Colnett | baja_california | tech_ncr | militia_reform | 9 | 2 | Desert Rangers |
+| FIE | Fiends | 1943 Fenner | california | tech_raider | raider_reform | 9 | 2 | Fiends |
+| MCT | Mojave Chapter | 1210 Hidden Valley | nevada | tech_bos | brotherhood_reform | 6 | 3 | Mojave Chapter |
+| POW | Powder Gangers | 1939 Ivanpah | california | tech_raider | raider_reform | 6 | 3 | Powder Gangers |
+| PRI | Primm | 118 Primm | nevada | tech_wastelander | settlement_reform | 3 | 3 | Primm |
+| BOO | Boomers | 1426 Nellis Array | nevada | tech_vault_dweller | settlement_reform | 2 | 3 | Boomers |
+| JAC | Jacobstown | 1213 Mount Charleston | nevada | tech_super_mutant | super_mutant_reform | 2 | 3 | Jacobstown |
+| GDS | Goodsprings | 117 Goodsprings | nevada | tech_wastelander | settlement_reform | 1 | 3 | Goodsprings |
+| NOV | Novac | 251 Novac | nevada | tech_wastelander | settlement_reform | 1 | 3 | Novac |
+| SLN | Sloan | 1427 Sloan | nevada | tech_wastelander | settlement_reform | 1 | 3 | Sloan |
+| SOU | State of Utobitha | 268 Black Mountain | nevada | tech_super_mutant | super_mutant_reform | 1 | 3 | State of Utobitha |
 | CAM | Camp McCarren | 263 Camp McCarran | nevada | tech_ncr | ncr_state_reform | 0 | - |  |
 | ELK | Elko | 1064 Elko | nevada | tech_ncr | ncr_state_reform | 0 | - |  |
 | HAT | Hawthorne | 1074 Hawthorne | nevada | tech_ncr | ncr_state_reform | 0 | - |  |
@@ -248,6 +247,7 @@ Pack and class are suggestions from the rules in the tool; the roadmap (`Brainst
 | GEC | Gecko | 1228 Gecko | nevada | tech_ghoul | settlement_reform | 4 | 3 |  |
 | VAU | Vault City | 1227 Vault City | nevada | tech_vault_dweller | vault_reform | 3 | 1 |  |
 | MOD | Modoc | 1226 Modoc | california | tech_wastelander | settlement_reform | 2 | 3 |  |
+| RNC | Renewal Cult | 556 Junkyard | nevada | tech_ghoul | cult_reform | 1 | 3 |  |
 | SLG | Slag | 555 Ghost Farm | california | tech_raider | raider_reform | 1 | 3 |  |
 | VB1 | Den Chapter | 1415 Den Outpost | california | tech_bos | brotherhood_reform | 1 | 3 |  |
 | RED | Redding | 1216 Redding | california | tech_ncr | ncr_state_reform | 0 | - |  |

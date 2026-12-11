@@ -184,7 +184,7 @@ pack together so its cross-links are designed once. Confirmed 2026-12-11 from th
 formable and releasable tags are listed in the report under their region.
 
 1. **Mojave War** (2): NCR, CAE. *(Trees 1-3 and offer events scripted)*
-2. **Mojave** (14): NVG, GRK, BOO, MCT, JAC, PRI, GDS, NOV, SLN, POW, FIE, DRG, RNC, SOU.
+2. **Mojave** (13): NVG, GRK, BOO, MCT, JAC, PRI, GDS, NOV, SLN, POW, FIE, DRG, SOU. (RNC moved to Northern California, 2026-12-11.)
 3. **Arizona and the Legion's tribes** (8): SUN, TWH, SOJ, KAI, RID, BKF, HAN, FRE. They get a
    "resist or submit" column tied to the Legion tree.
 4. **Zion** (8): BRK, EHT, CLI, DED, BKA, RPC, WLS, SOR.
@@ -192,7 +192,7 @@ formable and releasable tags are listed in the report under their region.
    (GD1, GD2). Northern Nevada raiders and tribes, split off the Mojave pack.
 6. **Core California** (6): FOA, BOS (Lost Hills), NEC, BBR, MAR, SPL, plus SHA and the NCR states
    when released. They get "join the Republic or stay independent".
-7. **Northern California** (13): NRN, DEN, VAU, DMT, ARR, VIP, WND, RTS, WSK, GEC, MOD, SLG, VB1.
+7. **Northern California** (14): NRN, DEN, VAU, DMT, ARR, VIP, WND, RTS, WSK, GEC, MOD, SLG, VB1, RNC (the Renewal Cult, next to Gecko).
 8. **San Francisco** (5): SHI, YAK, HUB, ST1, VBO (LPN when released).
 9. **Capital Wasteland** (25): BEC and the Capital Wasteland towns (mostly 1-province Class 3), Enclave links.
 10. **Enclave rework** (1): already has trees; refit to the shared library and cross-links.

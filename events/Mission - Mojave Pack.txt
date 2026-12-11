@@ -3,8 +3,59 @@ namespace = fallout_mission_mojave_pack
 #--------------------------------------
 # Mojave pack mission events (design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md)
 # .1-.5   New Vegas Tree 1 (missions/Missions - New Vegas.txt)
+# .6      New Vegas Tree 2b, The Terms (missions/Missions - New Vegas - House Endures.txt)
 # .10-.11 Great Khans Tree 1 (missions/Missions - Great Khans.txt)
+# .20     Fiends (missions/Missions - Fiends.txt)
+# .30     Mojave towns: Choose a Protector (Primm, Goodsprings, Novac, Sloan)
+# .40     Mojave Chapter (missions/Missions - Mojave Chapter.txt)
 #--------------------------------------
+
+# "The Terms" (NVE_the_terms, The House Endures)
+country_event = {
+	id = fallout_mission_mojave_pack.6
+	title = fallout_mission_mojave_pack.6.title
+	desc = fallout_mission_mojave_pack.6.desc
+    picture = STRIP_CASINO_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave_pack.6" }
+        }
+	}
+
+    # Become a client of the Dam's owner
+	option = {
+		name = fallout_mission_mojave_pack.6.option.a
+        trigger = {
+            267 = {
+                NOT = { owned_by = ROOT }
+                owner = { NOT = { war_with = ROOT } }
+            }
+        }
+        set_country_flag = nve_client
+        set_global_flag = hook_vegas_client
+        267 = {
+            owner = {
+                create_subject = {
+                    subject_type = vassal
+                    subject = ROOT
+                }
+            }
+        }
+        add_stability = 1
+        ai_chance = { factor = 50 }
+	}
+
+    # Resist
+	option = {
+		name = fallout_mission_mojave_pack.6.option.b
+        set_country_flag = nve_resist
+        add_army_tradition = 10
+        ai_chance = { factor = 50 }
+	}
+}
 
 # "The Three Families" (NVG_three_families)
 country_event = {
@@ -371,6 +422,158 @@ country_event = {
 		name = fallout_mission_mojave_pack.11.option.b
         set_global_flag = hook_khans_confederacy
         add_mission_role = { ROLE = khan_confederacy }
+        ai_chance = { factor = 50 }
+	}
+}
+
+#--------------------------------------
+# Fiends (missions/Missions - Fiends.txt)
+#--------------------------------------
+
+# "King of the Fiends" (FIE_king_of_the_fiends)
+country_event = {
+	id = fallout_mission_mojave_pack.20
+	title = fallout_mission_mojave_pack.20.title
+	desc = fallout_mission_mojave_pack.20.desc
+    picture = RAIDERS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave_pack.20" }
+        }
+	}
+
+    # Motor-Runner
+	option = {
+		name = fallout_mission_mojave_pack.20.option.a
+        add_country_modifier = {
+            name = mission_fie_king_motor_runner
+            duration = -1
+        }
+        ai_chance = { factor = 35 }
+	}
+
+    # Cook-Cook
+	option = {
+		name = fallout_mission_mojave_pack.20.option.b
+        add_country_modifier = {
+            name = mission_fie_king_cook_cook
+            duration = -1
+        }
+        ai_chance = { factor = 30 }
+	}
+
+    # Violet
+	option = {
+		name = fallout_mission_mojave_pack.20.option.c
+        add_country_modifier = {
+            name = mission_fie_king_violet
+            duration = -1
+        }
+        ai_chance = { factor = 35 }
+	}
+}
+
+#--------------------------------------
+# Mojave towns (shared by Primm, Goodsprings, Novac and Sloan)
+#--------------------------------------
+
+# "Choose a Protector" (PRI_choose_a_protector and the other towns' versions)
+country_event = {
+	id = fallout_mission_mojave_pack.30
+	title = fallout_mission_mojave_pack.30.title
+	desc = fallout_mission_mojave_pack.30.desc
+    picture = WASTELAND_HILLS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave_pack.30" }
+        }
+	}
+
+    # The Republic
+	option = {
+		name = fallout_mission_mojave_pack.30.option.a
+        trigger = { any_country = { is_mojave_ncr = yes NOT = { war_with = ROOT } } }
+        mojave_town_choose_protector = { PROTECTOR = ncr }
+        ai_chance = {
+            factor = 30
+            modifier = { factor = 3 has_global_flag = flashpoint_mojave_towns_NCR }
+        }
+	}
+
+    # The Legion
+	option = {
+		name = fallout_mission_mojave_pack.30.option.b
+        trigger = { any_country = { is_mojave_legion = yes NOT = { war_with = ROOT } } }
+        mojave_town_choose_protector = { PROTECTOR = legion }
+        ai_chance = {
+            factor = 10
+            modifier = { factor = 4 has_global_flag = flashpoint_mojave_towns_CAE }
+            modifier = { factor = 2 has_global_flag = mojave_cae_nipton_lottery }
+        }
+	}
+
+    # Mr. House
+	option = {
+		name = fallout_mission_mojave_pack.30.option.c
+        trigger = { any_country = { is_new_vegas_power = yes NOT = { war_with = ROOT } } }
+        mojave_town_choose_protector = { PROTECTOR = house }
+        ai_chance = { factor = 20 }
+	}
+
+    # No one
+	option = {
+		name = fallout_mission_mojave_pack.30.option.d
+        mojave_town_choose_protector = { PROTECTOR = none }
+        ai_chance = { factor = 20 }
+	}
+}
+
+#--------------------------------------
+# Mojave Chapter (missions/Missions - Mojave Chapter.txt)
+#--------------------------------------
+
+# "The Elder's Choice" (MCT_the_elders_choice)
+country_event = {
+	id = fallout_mission_mojave_pack.40
+	title = fallout_mission_mojave_pack.40.title
+	desc = fallout_mission_mojave_pack.40.desc
+    picture = BOS_BUNKER_ENTRANCE_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_mojave_pack.40" }
+        }
+	}
+
+    # Lockdown (Elder McNamara)
+	option = {
+		name = fallout_mission_mojave_pack.40.option.a
+        add_country_modifier = {
+            name = mission_role_bos_isolationist
+            duration = -1
+        }
+        set_global_flag = hook_mct_lockdown
+        add_stability = 1
+        ai_chance = { factor = 50 }
+	}
+
+    # Reconnect (Elder Hardin)
+	option = {
+		name = fallout_mission_mojave_pack.40.option.b
+        add_country_modifier = {
+            name = mission_role_bos_outreach
+            duration = -1
+        }
+        set_global_flag = hook_mct_outreach
+        add_dip_power = 50
         ai_chance = { factor = 50 }
 	}
 }

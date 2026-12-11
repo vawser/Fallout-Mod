@@ -13,12 +13,12 @@ string[] class1 = { "NCR", "CAE", "ENC", "BOS", "NVG", "SHI", "NRN", "VAU", "GRK
 var packOverrides = new Dictionary<string, string[]>
 {
     ["01 Mojave War"] = new[] { "NCR", "CAE" },
-    ["02 Mojave"] = new[] { "NVG", "GRK", "BOO", "MCT", "JAC", "PRI", "GDS", "NOV", "POW", "FIE", "DRG", "SLN", "RNC", "SOU" },
+    ["02 Mojave"] = new[] { "NVG", "GRK", "BOO", "MCT", "JAC", "PRI", "GDS", "NOV", "POW", "FIE", "DRG", "SLN", "SOU" },
     ["03 Arizona"] = new[] { "BKF", "TWH", "FRE", "HAN", "KAI", "RID", "SUN" },
     ["04 Zion"] = new[] { "SOR", "DED", "WLS" },
     ["04b Great Basin"] = new[] { "BCA", "BBN", "BVS", "MOW", "NGH", "RAD", "WTO", "SKY", "GD1", "GD2" },
     ["05 Core California"] = new[] { "SHA", "FOA", "BOS", "NEC", "BBR", "MAR", "SPL" },
-    ["06 Northern California"] = new[] { "DEN", "VAU", "NRN", "RED", "ARR", "WND", "VIP", "RTS", "MOD", "SLG", "VB1", "DMT", "WSK", "GEC" },
+    ["06 Northern California"] = new[] { "DEN", "VAU", "NRN", "RED", "ARR", "WND", "VIP", "RTS", "MOD", "SLG", "VB1", "DMT", "WSK", "GEC", "RNC" },
     ["07 San Francisco"] = new[] { "SHI", "HUB", "LPN", "YAK", "VBO", "ST1" },
     ["08 Capital Wasteland"] = new[] { "BEC", "MEG", "RIV", "LLL", "PAF", "V11", "BIG", "FAM", "BRO", "CRM" },
     ["09 Enclave"] = new[] { "ENC", "NAV" },

@@ -1,0 +1,514 @@
+#--------------------------------------
+# Desert Rangers - Rangers of the Wastes (Class 2, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 5
+# Column 2 answers the NCR/Legion desert_rangers flashpoint: The Ranger Question sends
+# Ranger Unification (fallout_mission_hooks.14) to the Republic, and The Ranger Pact branches on
+# the answer (hook_rangers_unified) into Rangers of the Republic or Rangers Stand Alone.
+# Column 4 reacts to the Legion's Break the Rangers (flashpoint_desert_rangers_CAE).
+# Offer sent: fallout_mission_hooks.14.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Rangers of the Wastes
+#--------------------------------------
+fallout_drg_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = DRG
+	}
+
+	has_country_shield = yes
+
+	DRG_patrol_the_roads = {
+		icon = mission_road
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			army_size_percentage = 0.9
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_drg_patrol_the_roads
+				duration = 7300
+			}
+		}
+	}
+
+	DRG_ranger_stations = {
+		icon = mission_ncr_outpost
+		position = 2
+
+		required_missions = {
+			DRG_patrol_the_roads
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 3
+				fort_level = 1
+			}
+		}
+
+		effect = {
+			add_army_tradition = 10
+			add_country_modifier = {
+				name = mission_drg_ranger_stations
+				duration = 7300
+			}
+		}
+	}
+
+	# The Fiends and Powder Gangers are gone, or we hold a Fiend camp at the Salton Sea
+	DRG_hunt_the_raiders = {
+		icon = mission_raider_2
+		position = 3
+
+		required_missions = {
+			DRG_ranger_stations
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DRG_HUNT_THE_RAIDERS_TT
+				OR = {
+					NOT = { any_country = { is_mojave_raider = yes } }
+					owns = 1949
+					owns = 1951
+					owns = 1952
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1949
+				province_id = 1951
+				province_id = 1952
+			}
+			NOT = { owned_by = ROOT }
+		}
+
+		effect = {
+			add_prestige = 15
+			add_country_modifier = {
+				name = mission_drg_hunt_the_raiders
+				duration = 7300
+			}
+		}
+	}
+
+	DRG_ranger_tradition = {
+		icon = mission_ncr_trooper
+		position = 4
+
+		required_missions = {
+			DRG_hunt_the_raiders
+		}
+
+		trigger = {
+			army_tradition = 50
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_drg_ranger_tradition
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: The Ranger Question (answers the desert_rangers flashpoint)
+#--------------------------------------
+fallout_drg_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = DRG
+	}
+
+	has_country_shield = yes
+
+	# Sends Ranger Unification (fallout_mission_hooks.14) to one Republic
+	DRG_the_ranger_question = {
+		icon = mission_ncr_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			stability = 1
+			prestige = 10
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = hook_ranger_unification_accepted }
+					any_country = {
+						is_mojave_ncr = yes
+						NOT = { war_with = ROOT }
+					}
+				}
+				custom_tooltip = HOOK_OFFER_SENT_TT
+				random_country = {
+					limit = {
+						is_mojave_ncr = yes
+						NOT = { war_with = ROOT }
+					}
+					country_event = { id = fallout_mission_hooks.14 }
+				}
+			}
+			add_prestige = 10
+		}
+	}
+
+	# Neutral title: Ranger Unification if the Republic accepted, Rangers Stand Alone otherwise
+	DRG_the_ranger_pact = {
+		icon = mission_ncr_statue
+		position = 2
+
+		required_missions = {
+			DRG_the_ranger_question
+		}
+
+		trigger = {
+			if = {
+				limit = { has_global_flag = hook_rangers_unified }
+				custom_trigger_tooltip = {
+					tooltip = DRG_RANGER_UNIFICATION_TT
+					has_global_flag = hook_rangers_unified
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = DRG_RANGERS_STAND_ALONE_TT
+					is_subject = no
+				}
+				army_tradition = 25
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = hook_rangers_unified }
+				add_country_modifier = {
+					name = mission_drg_ranger_unification
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_drg_rangers_stand_alone
+					duration = -1
+				}
+				every_country = {
+					limit = { is_mojave_legion = yes }
+					ROOT = {
+						add_casus_belli = {
+							target = PREV
+							type = cb_border_war
+							months = 120
+						}
+					}
+				}
+			}
+		}
+	}
+
+	DRG_the_ranger_badge = {
+		icon = mission_army_barracks
+		position = 3
+
+		required_missions = {
+			DRG_the_ranger_pact
+		}
+
+		trigger = {
+			army_tradition = 40
+			stability = 1
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = hook_rangers_unified }
+				add_country_modifier = {
+					name = mission_drg_rangers_of_the_republic
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_drg_desert_irregulars
+					duration = 7300
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Baja
+#--------------------------------------
+fallout_drg_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = DRG
+	}
+
+	has_country_shield = yes
+
+	DRG_tijuana_market = {
+		icon = mission_market
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			166 = {
+				owned_by = ROOT
+				development = 8
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 166
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_drg_tijuana_market
+				duration = 7300
+			}
+		}
+	}
+
+	DRG_ensenada_port = {
+		icon = mission_river
+		position = 2
+
+		required_missions = {
+			DRG_tijuana_market
+		}
+
+		trigger = {
+			1910 = {
+				owned_by = ROOT
+				has_building = fbs_dock
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1910
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_drg_ensenada_port
+				duration = 7300
+			}
+		}
+	}
+
+	# Mexicali and El Centro belong to the Bright Brotherhood at start
+	DRG_the_gulf_road = {
+		icon = mission_highway
+		position = 3
+
+		required_missions = {
+			DRG_ensenada_port
+		}
+
+		trigger = {
+			owns = 1953
+			owns = 1954
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1953
+				province_id = 1954
+			}
+			NOT = { owned_by = ROOT }
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_drg_gulf_road
+				duration = 7300
+			}
+			1953 = { add_core = ROOT }
+			1954 = { add_core = ROOT }
+		}
+	}
+
+	DRG_baja_heartland = {
+		icon = mission_ranch
+		position = 4
+
+		required_missions = {
+			DRG_the_gulf_road
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 5
+				development = 8
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_drg_baja_heartland
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: The Legion Border
+#--------------------------------------
+fallout_drg_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = DRG
+	}
+
+	has_country_shield = yes
+
+	DRG_hold_yuma = {
+		icon = mission_barbed_wall
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			88 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 88
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_drg_hold_yuma
+				duration = 7300
+			}
+		}
+	}
+
+	# Reaction to the Legion's Break the Rangers (flashpoint_desert_rangers_CAE)
+	DRG_ranger_ambushes = {
+		icon = mission_legion_skeleton
+		position = 2
+
+		required_missions = {
+			DRG_hold_yuma
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = desert_rangers TAG = CAE } }
+				custom_trigger_tooltip = {
+					tooltip = DRG_RANGER_AMBUSHES_REACTION_TT
+					any_country = {
+						is_mojave_legion = yes
+						ROOT = {
+							war_score_against = {
+								who = PREV
+								value = 25
+							}
+						}
+					}
+				}
+			}
+			else = {
+				88 = { controlled_by = ROOT }
+				army_tradition = 20
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = desert_rangers TAG = CAE } }
+				add_army_tradition = 15
+			}
+			add_country_modifier = {
+				name = mission_drg_ranger_ambushes
+				duration = 7300
+			}
+		}
+	}
+
+	# Needles belongs to the Legion at start
+	DRG_rangers_revenge = {
+		icon = mission_legion_cross
+		position = 3
+
+		required_missions = {
+			DRG_ranger_ambushes
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DRG_RANGERS_REVENGE_TT
+				OR = {
+					owns = 1915
+					NOT = { any_country = { is_mojave_legion = yes } }
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1915
+			NOT = { owned_by = ROOT }
+		}
+
+		effect = {
+			add_prestige = 20
+			add_country_modifier = {
+				name = mission_drg_rangers_revenge
+				duration = 7300
+			}
+		}
+	}
+
+	# Capstone (end of the tree)
+	DRG_rangers_forever = {
+		icon = mission_usa_flag
+		position = 5
+
+		required_missions = {
+			DRG_rangers_revenge
+			DRG_ranger_tradition
+			DRG_the_ranger_badge
+		}
+
+		trigger = {
+			stability = 2
+			prestige = 50
+		}
+
+		effect = {
+			add_prestige = 25
+			add_country_modifier = {
+				name = mission_drg_rangers_forever
+				duration = -1
+			}
+		}
+	}
+}

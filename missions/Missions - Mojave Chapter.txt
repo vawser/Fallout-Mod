@@ -1,0 +1,429 @@
+#--------------------------------------
+# Mojave Chapter - The Elder's Choice (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 7
+# Column 1: The Elder's Choice (fallout_mission_mojave_pack.40) adds the permanent role
+#   mission_role_bos_isolationist (Lockdown, hook_mct_lockdown) or mission_role_bos_outreach
+#   (Reconnect, hook_mct_outreach). No tree swap: the next two missions branch on the role.
+#   The role is read by is_brotherhood_power and the BoS offers' AI weights (fallout_mission_hooks.2/.3).
+# Column 3: flashpoint hidden_valley (1210) against New Vegas's The Brotherhood Problem;
+#   Scout the Strip sends Hidden Valley Truce (fallout_mission_hooks.15).
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Elder's Choice
+#--------------------------------------
+fallout_mct_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = MCT
+	}
+
+	has_country_shield = yes
+
+	# Event: Lockdown or Reconnect
+	MCT_the_elders_choice = {
+		icon = mission_bos_head_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			stability = 1
+		}
+
+		effect = {
+			custom_tooltip = MCT_THE_ELDERS_CHOICE_TT
+			country_event = { id = fallout_mission_mojave_pack.40 }
+		}
+	}
+
+	# Neutral title: Deepen the Bunker (Isolationist) or Lost Hills (Outreach)
+	MCT_the_chapters_path = {
+		icon = mission_hidden_bunker
+		position = 2
+
+		required_missions = {
+			MCT_the_elders_choice
+		}
+
+		trigger = {
+			if = {
+				limit = { has_country_modifier = mission_role_bos_isolationist }
+				custom_trigger_tooltip = {
+					tooltip = MCT_DEEPEN_THE_BUNKER_TT
+					1210 = {
+						owned_by = ROOT
+						check_variable = {
+							which = province_bunker_level
+							value = 3
+						}
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = MCT_LOST_HILLS_TT
+					OR = {
+						alliance_with = BOS
+						NOT = { exists = BOS }
+						BOS = { has_opinion = { who = ROOT value = 100 } }
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1210
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_modifier = mission_role_bos_isolationist }
+				add_country_modifier = {
+					name = mission_mct_deep_bunker
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_mct_lost_hills
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# Neutral title: Hoard the Schematics (Isolationist) or Truce with the Republic (Outreach)
+	MCT_the_chapters_strength = {
+		icon = mission_bos_goods
+		position = 3
+
+		required_missions = {
+			MCT_the_chapters_path
+		}
+
+		trigger = {
+			if = {
+				limit = { has_country_modifier = mission_role_bos_isolationist }
+				custom_trigger_tooltip = {
+					tooltip = MCT_HOARD_THE_SCHEMATICS_TT
+					calc_true_if = {
+						amount = 3
+						has_country_flag = schematic_laser_pistol
+						has_country_flag = schematic_laser_rifle
+						has_country_flag = schematic_laer
+						has_country_flag = schematic_gatling_laser
+						has_country_flag = schematic_recharger_rifle
+						has_country_flag = schematic_plasma_rifle
+						has_country_flag = schematic_plasma_caster
+						has_country_flag = schematic_tesla_cannon
+						has_country_flag = schematic_helios_solar_generator
+						has_country_flag = schematic_fusion_cell
+						has_country_flag = schematic_fusion_core
+						has_country_flag = schematic_microfusion_cell
+						has_country_flag = schematic_t45_power_armor
+						has_country_flag = schematic_t51_power_armor
+						has_country_flag = schematic_t60_power_armor
+						has_country_flag = schematic_stealth_boy
+						has_country_flag = schematic_vertibird
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = MCT_TRUCE_WITH_THE_REPUBLIC_TT
+					NOT = { any_country = { is_mojave_ncr = yes war_with = ROOT } }
+					OR = {
+						NOT = { any_country = { is_mojave_ncr = yes } }
+						any_country = {
+							is_mojave_ncr = yes
+							has_opinion = { who = ROOT value = 50 }
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_modifier = mission_role_bos_isolationist }
+				add_country_modifier = {
+					name = mission_mct_schematic_hoard
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_mct_republic_truce
+					duration = 7300
+				}
+				add_dip_power = 50
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: HELIOS One
+#--------------------------------------
+fallout_mct_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = MCT
+	}
+
+	has_country_shield = yes
+
+	# HELIOS One belongs to the Chapter at start; it must be built up first
+	MCT_restart_helios = {
+		icon = mission_substation
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			1211 = {
+				owned_by = ROOT
+				development = 8
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1211
+		}
+
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = discovered_schematic_helios_solar_generator } }
+				unlock_schematic = {
+					schematic = helios_solar_generator
+				}
+			}
+			else = {
+				add_mil_power = 100
+			}
+		}
+	}
+
+	MCT_operation_sunburst = {
+		icon = mission_satellite
+		position = 2
+
+		required_missions = {
+			MCT_restart_helios
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = MCT_OPERATION_SUNBURST_TT
+				OR = {
+					has_country_flag = schematic_helios_solar_generator
+					has_country_flag = schematic_laser_rifle
+					has_country_flag = schematic_laer
+					has_country_flag = schematic_gatling_laser
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_mct_operation_sunburst
+				duration = 7300
+			}
+		}
+	}
+
+	MCT_repconn_salvage = {
+		icon = mission_repconn_rocket
+		position = 3
+
+		required_missions = {
+			MCT_operation_sunburst
+		}
+
+		trigger = {
+			owns = 252
+			owns = 272
+			OR = {
+				252 = { has_building = fbs_research_lab }
+				272 = { has_building = fbs_research_lab }
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 252
+				province_id = 272
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_mct_repconn_salvage
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Survive Mr. House (flashpoint hidden_valley)
+#--------------------------------------
+fallout_mct_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = MCT
+	}
+
+	has_country_shield = yes
+
+	# Sends Hidden Valley Truce (fallout_mission_hooks.15) to New Vegas
+	MCT_scout_the_strip = {
+		icon = mission_bos_power_armour_head
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			army_tradition = 10
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = hook_bos_vegas_truce }
+					any_country = {
+						is_new_vegas_power = yes
+						NOT = { war_with = ROOT }
+					}
+				}
+				custom_tooltip = HOOK_OFFER_SENT_TT
+				random_country = {
+					limit = {
+						is_new_vegas_power = yes
+						NOT = { war_with = ROOT }
+					}
+					country_event = { id = fallout_mission_hooks.15 }
+				}
+			}
+			add_mil_power = 25
+		}
+	}
+
+	# Flashpoint: hidden_valley (1210). If New Vegas won it, the lockdown deepens instead.
+	MCT_survive_mr_house = {
+		icon = mission_hidden_bunker
+		position = 2
+
+		required_missions = {
+			MCT_scout_the_strip
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = hidden_valley TAG = NVG } }
+				custom_trigger_tooltip = {
+					tooltip = MCT_LOCKDOWN_DEEPENS_TT
+					1210 = { fort_level = 1 }
+					NOT = { any_country = { is_new_vegas_power = yes war_with = ROOT } }
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = MCT_SURVIVE_MR_HOUSE_TT
+					owns = 1210
+					OR = {
+						has_global_flag = hook_bos_vegas_truce
+						NOT = { any_country = { is_new_vegas_power = yes } }
+						AND = {
+							1210 = { fort_level = 1 }
+							army_tradition = 25
+							NOT = { any_country = { is_new_vegas_power = yes war_with = ROOT } }
+						}
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1210
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = hidden_valley TAG = NVG } }
+				add_country_modifier = {
+					name = mission_mct_lockdown_deepens
+					duration = 7300
+				}
+			}
+			else = {
+				set_flashpoint_winner = { NAME = hidden_valley TAG = MCT }
+				add_prestige = 15
+			}
+		}
+	}
+
+	MCT_paladins_of_the_mojave = {
+		icon = mission_bos_power_armour
+		position = 3
+
+		required_missions = {
+			MCT_survive_mr_house
+		}
+
+		trigger = {
+			army_tradition = 30
+			custom_trigger_tooltip = {
+				tooltip = MCT_PALADINS_TT
+				OR = {
+					has_country_flag = schematic_t45_power_armor
+					has_country_flag = schematic_t51_power_armor
+					has_country_flag = schematic_t60_power_armor
+					has_country_flag = schematic_t65_power_armor
+					has_country_flag = schematic_x01_power_armor
+					has_country_flag = schematic_tesla_power_armor
+					has_country_flag = schematic_hellfire_power_armor
+					mil_tech = 12
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_mct_paladins
+				duration = 7300
+			}
+		}
+	}
+
+	# End of the tree
+	MCT_hidden_valley_endures = {
+		icon = mission_vault_door
+		position = 4
+
+		required_missions = {
+			MCT_paladins_of_the_mojave
+			MCT_the_chapters_strength
+			MCT_repconn_salvage
+		}
+
+		trigger = {
+			stability = 2
+			prestige = 30
+		}
+
+		effect = {
+			add_prestige = 20
+			add_country_modifier = {
+				name = mission_mct_hidden_valley_endures
+				duration = -1
+			}
+		}
+	}
+}

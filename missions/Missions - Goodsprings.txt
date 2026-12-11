@@ -1,0 +1,363 @@
+#--------------------------------------
+# Goodsprings - Ain't That a Kick in the Head (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 7
+# Column 1 reacts to goodsprings.0 (startup): helping the Courier sets gds_helped_courier.
+# Column 2: survive the Powder Gangers (POW's Joe Cobb's Raid / Ghost Town Gunfight).
+# Column 3: Choose a Protector (fallout_mission_mojave_pack.30, shared by the Mojave towns).
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Ain't That a Kick in the Head
+#--------------------------------------
+fallout_gds_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = GDS
+	}
+
+	has_country_shield = yes
+
+	# Reaction to goodsprings.0: did we help the Courier?
+	GDS_kick_in_the_head = {
+		icon = mission_doc_mitchell
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_country_flag = gds_helped_courier }
+				custom_trigger_tooltip = {
+					tooltip = GDS_HELPED_THE_COURIER_TT
+					has_country_flag = gds_helped_courier
+				}
+			}
+			else = {
+				treasury = 50
+				stability = 1
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = gds_helped_courier }
+				add_prestige = 15
+			}
+			else = {
+				add_treasury = 25
+			}
+			add_country_modifier = {
+				name = mission_gds_kick_in_the_head
+				duration = 7300
+			}
+		}
+	}
+
+	GDS_doc_mitchells_clinic = {
+		icon = mission_vault_door
+		position = 2
+
+		required_missions = {
+			GDS_kick_in_the_head
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = GDS_DOC_MITCHELLS_CLINIC_TT
+				OR = {
+					has_country_flag = schematic_stimpak
+					has_country_flag = schematic_auto_doc
+					AND = {
+						treasury = 150
+						stability = 1
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = schematic_stimpak }
+					NOT = { has_country_flag = schematic_auto_doc }
+				}
+				add_treasury = -100
+			}
+			add_country_modifier = {
+				name = mission_gds_doc_mitchell
+				duration = 7300
+			}
+		}
+	}
+
+	# Victor is one of Mr. House's Securitrons
+	GDS_victors_watch = {
+		icon = mission_victor
+		position = 3
+
+		required_missions = {
+			GDS_doc_mitchells_clinic
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = GDS_VICTORS_WATCH_TT
+				OR = {
+					has_mojave_protector = { PROTECTOR = house }
+					has_country_flag = schematic_securitron
+					any_ally = { is_new_vegas_power = yes }
+					overlord = { is_new_vegas_power = yes }
+				}
+			}
+		}
+
+		effect = {
+			117 = { upgrade_pop = { TYPE = robot } }
+			add_country_modifier = {
+				name = mission_gds_victors_watch
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Ghost Town Gunfight
+#--------------------------------------
+fallout_gds_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = GDS
+	}
+
+	has_country_shield = yes
+
+	# Survive the Powder Gangers
+	GDS_ghost_town_gunfight = {
+		icon = mission_goodsprings
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = GDS_GHOST_TOWN_GUNFIGHT_TT
+				owns = 117
+				OR = {
+					NOT = { exists = POW }
+					war_score_against = { who = POW value = 25 }
+					AND = {
+						exists = POW
+						POW = { is_subject_of = ROOT }
+					}
+					AND = {
+						NOT = { war_with = POW }
+						117 = { fort_level = 1 }
+						army_tradition = 10
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 117
+		}
+
+		effect = {
+			add_army_tradition = 10
+			add_country_modifier = {
+				name = mission_gds_ghost_town_gunfight
+				duration = 7300
+			}
+		}
+	}
+
+	GDS_trudys_saloon = {
+		icon = mission_poker_table
+		position = 2
+
+		required_missions = {
+			GDS_ghost_town_gunfight
+		}
+
+		trigger = {
+			117 = {
+				owned_by = ROOT
+				OR = {
+					development = 9
+					has_building = fbs_marketplace
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 117
+		}
+
+		effect = {
+			add_treasury = 50
+			add_country_modifier = {
+				name = mission_gds_trudys_saloon
+				duration = 7300
+			}
+		}
+	}
+
+	GDS_goodsprings_militia = {
+		icon = mission_army_barracks
+		position = 3
+
+		required_missions = {
+			GDS_trudys_saloon
+		}
+
+		trigger = {
+			manpower = 3
+			117 = {
+				owned_by = ROOT
+				OR = {
+					has_building = fbs_police_station
+					has_building = fbs_military_camp
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 117
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_gds_militia
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Choose a Protector
+#--------------------------------------
+fallout_gds_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = GDS
+	}
+
+	has_country_shield = yes
+
+	# Event: fallout_mission_mojave_pack.30, unless House's offer already chose for us
+	GDS_choose_a_protector = {
+		icon = mission_goodsprings
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = TOWN_CHOOSE_A_PROTECTOR_TT
+				OR = {
+					has_country_flag = mojave_protector_ncr
+					has_country_flag = mojave_protector_legion
+					has_country_flag = mojave_protector_house
+					has_country_flag = mojave_protector_none
+					has_global_flag = flashpoint_mojave_towns_NCR
+					has_global_flag = flashpoint_mojave_towns_CAE
+					is_year = 2295
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = mojave_protector_ncr }
+					NOT = { has_country_flag = mojave_protector_legion }
+					NOT = { has_country_flag = mojave_protector_house }
+					NOT = { has_country_flag = mojave_protector_none }
+				}
+				custom_tooltip = TOWN_CHOOSE_A_PROTECTOR_EVENT_TT
+				country_event = { id = fallout_mission_mojave_pack.30 }
+			}
+			else = {
+				add_prestige = 10
+			}
+		}
+	}
+
+	# Each protector brings Goodsprings something different
+	GDS_the_protectors_due = {
+		icon = mission_ncr_outpost
+		position = 2
+
+		required_missions = {
+			GDS_choose_a_protector
+		}
+
+		trigger = {
+			stability = 1
+			is_at_war = no
+		}
+
+		effect = {
+			if = {
+				limit = { has_mojave_protector = { PROTECTOR = ncr } }
+				add_country_modifier = {
+					name = mission_gds_ncr_settlers
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = { has_mojave_protector = { PROTECTOR = legion } }
+				add_country_modifier = {
+					name = mission_gds_legion_order
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = { has_mojave_protector = { PROTECTOR = house } }
+				add_country_modifier = {
+					name = mission_gds_house_trade
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_gds_free_town
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# End of the tree
+	GDS_goodsprings_endures = {
+		icon = mission_ranch
+		position = 4
+
+		required_missions = {
+			GDS_the_protectors_due
+			GDS_victors_watch
+			GDS_goodsprings_militia
+		}
+
+		trigger = {
+			stability = 2
+			prestige = 25
+		}
+
+		effect = {
+			add_prestige = 20
+			add_country_modifier = {
+				name = mission_gds_goodsprings_endures
+				duration = -1
+			}
+		}
+	}
+}

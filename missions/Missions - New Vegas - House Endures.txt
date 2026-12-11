@@ -1,0 +1,493 @@
+#--------------------------------------
+# New Vegas - Tree 2b: The House Endures (New Vegas lost Hoover Dam)
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 3.3
+# Potential: role mission_role_house_endures without mission_role_house_ascendant.
+# The Terms (fallout_mission_mojave_pack.6) picks the client path (country flag nve_client,
+# global hook_vegas_client) or the resistance path (country flag nve_resist).
+# Column 2 branches on that choice. On the resistance path, Back in the Game (own 267) adds
+# mission_role_house_ascendant and swaps to House Ascendant: the only Tree 2 -> Tree 2 swap.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Terms
+#--------------------------------------
+fallout_nve_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_house_endures
+		NOT = { has_country_modifier = mission_role_house_ascendant }
+	}
+
+	has_country_shield = yes
+
+	# Event: client of the Dam's owner, or resist
+	NVE_the_terms = {
+		icon = mission_lucky_38
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			is_at_war = no
+		}
+
+		effect = {
+			custom_tooltip = NVE_THE_TERMS_TT
+			country_event = { id = fallout_mission_mojave_pack.6 }
+		}
+	}
+
+	# End of the tree: the reward follows the path
+	NVE_the_last_gamble = {
+		icon = mission_poker_table
+		position = 6
+
+		required_missions = {
+			NVE_the_houses_due
+			NVE_vegas_never_closes
+			NVE_securitrons_remain
+		}
+
+		trigger = {
+			stability = 2
+			prestige = 40
+		}
+
+		effect = {
+			add_prestige = 25
+			if = {
+				limit = { has_country_flag = nve_client }
+				add_country_modifier = {
+					name = mission_nve_last_gamble_client
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_nve_last_gamble_resist
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: The House's Path (client or resistance)
+#--------------------------------------
+fallout_nve_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_house_endures
+		NOT = { has_country_modifier = mission_role_house_ascendant }
+	}
+
+	has_country_shield = yes
+
+	# Client: Loyal Partner. Resist: Securitron Underground.
+	NVE_a_new_arrangement = {
+		icon = mission_seedy_man
+		position = 1
+
+		required_missions = {
+			NVE_the_terms
+		}
+
+		trigger = {
+			if = {
+				limit = { has_country_flag = nve_client }
+				custom_trigger_tooltip = {
+					tooltip = NVE_LOYAL_PARTNER_TT
+					OR = {
+						is_subject = no
+						overlord = { has_opinion = { who = ROOT value = 100 } }
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NVE_SECURITRON_UNDERGROUND_TT
+					num_of_owned_provinces_with = {
+						value = 3
+						has_any_robot_pop = yes
+					}
+					army_tradition = 15
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = nve_client }
+				add_country_modifier = {
+					name = mission_nve_loyal_partner
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_nve_securitron_underground
+					duration = 7300
+				}
+				267 = {
+					owner = {
+						ROOT = {
+							add_casus_belli = {
+								target = PREV
+								type = cb_border_war
+								months = 120
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Client: Tribute in Caps. Resist: Sabotage the Turbines.
+	NVE_caps_and_turbines = {
+		icon = mission_hoover_dam_patrol
+		position = 2
+
+		required_missions = {
+			NVE_a_new_arrangement
+		}
+
+		trigger = {
+			if = {
+				limit = { has_country_flag = nve_client }
+				custom_trigger_tooltip = {
+					tooltip = NVE_TRIBUTE_IN_CAPS_TT
+					treasury = 1000
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NVE_SABOTAGE_THE_TURBINES_TT
+					treasury = 500
+					mil_power = 150
+					NOT = { owns = 267 }
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 267
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = nve_client }
+				add_treasury = -500
+				if = {
+					limit = { is_subject = yes }
+					overlord = { add_treasury = 500 }
+				}
+				add_country_modifier = {
+					name = mission_nve_tribute_in_caps
+					duration = 7300
+				}
+			}
+			else = {
+				add_treasury = -300
+				add_mil_power = -150
+				267 = {
+					add_province_modifier = {
+						name = mission_nve_sabotaged_turbines
+						duration = 3650
+					}
+				}
+			}
+		}
+	}
+
+	# Client: A Seat at the Table. Resist: Back in the Game (swaps to House Ascendant).
+	NVE_the_houses_due = {
+		icon = mission_lucky_38
+		position = 3
+
+		required_missions = {
+			NVE_caps_and_turbines
+		}
+
+		trigger = {
+			if = {
+				limit = { has_country_flag = nve_client }
+				custom_trigger_tooltip = {
+					tooltip = NVE_SEAT_AT_THE_TABLE_TT
+					OR = {
+						is_subject = no
+						overlord = { has_opinion = { who = ROOT value = 150 } }
+					}
+					1200 = { development = 20 }
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NVE_BACK_IN_THE_GAME_TT
+					owns = 267
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 267
+				province_id = 1200
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = nve_client }
+				add_country_modifier = {
+					name = mission_nve_seat_at_the_table
+					duration = -1
+				}
+			}
+			else = {
+				set_global_flag = hook_vegas_house_ascendant
+				add_prestige = 25
+				add_mission_role = { ROLE = house_ascendant }
+			}
+		}
+	}
+
+	# For any subject: buy freedom. Otherwise prestige.
+	NVE_freedom_bought = {
+		icon = mission_casino
+		position = 4
+
+		required_missions = {
+			NVE_the_houses_due
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NVE_FREEDOM_BOUGHT_TT
+				OR = {
+					is_subject = no
+					treasury = 5000
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { is_subject = yes }
+				add_treasury = -5000
+				grant_independence = yes
+			}
+			else = {
+				add_prestige = 15
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The Strip Survives
+#--------------------------------------
+fallout_nve_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_house_endures
+		NOT = { has_country_modifier = mission_role_house_ascendant }
+	}
+
+	has_country_shield = yes
+
+	NVE_the_tables_stay_open = {
+		icon = mission_slot_machine
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			has_gambling_allowed = yes
+			1200 = {
+				owned_by = ROOT
+				development = 15
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1200
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nve_tables_stay_open
+				duration = 7300
+			}
+		}
+	}
+
+	NVE_the_families_again = {
+		icon = mission_gomorrah
+		position = 2
+
+		required_missions = {
+			NVE_the_tables_stay_open
+		}
+
+		trigger = {
+			stability = 1
+			NOT = { faction_influence = { faction = the_omertas influence = 60 } }
+			NOT = { faction_influence = { faction = the_chairmen influence = 60 } }
+			NOT = { faction_influence = { faction = the_white_glove_society influence = 60 } }
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nve_families_in_line
+				duration = 7300
+			}
+		}
+	}
+
+	NVE_freeside_rebuilt = {
+		icon = mission_freeside
+		position = 3
+
+		required_missions = {
+			NVE_the_families_again
+		}
+
+		trigger = {
+			261 = {
+				owned_by = ROOT
+				development = 8
+			}
+			284 = {
+				owned_by = ROOT
+				development = 8
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 261
+				province_id = 284
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nve_freeside_rebuilt
+				duration = 7300
+			}
+		}
+	}
+
+	NVE_vegas_never_closes = {
+		icon = mission_casino
+		position = 4
+
+		required_missions = {
+			NVE_freeside_rebuilt
+		}
+
+		trigger = {
+			1200 = { development = 25 }
+		}
+		provinces_to_highlight = {
+			province_id = 1200
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nve_vegas_never_closes
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: The Securitrons Remain
+#--------------------------------------
+fallout_nve_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_house_endures
+		NOT = { has_country_modifier = mission_role_house_ascendant }
+	}
+
+	has_country_shield = yes
+
+	NVE_securitron_repairs = {
+		icon = mission_victor
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			mil_power = 100
+			owns = 1200
+		}
+
+		effect = {
+			add_mil_power = -100
+			1200 = { upgrade_pop = { TYPE = robot } }
+		}
+	}
+
+	NVE_the_strip_wall = {
+		icon = mission_barbed_wall_2
+		position = 2
+
+		required_missions = {
+			NVE_securitron_repairs
+		}
+
+		trigger = {
+			1200 = { fort_level = 2 }
+		}
+		provinces_to_highlight = {
+			province_id = 1200
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nve_strip_wall
+				duration = 7300
+			}
+		}
+	}
+
+	NVE_securitrons_remain = {
+		icon = mission_military_store
+		position = 3
+
+		required_missions = {
+			NVE_the_strip_wall
+		}
+
+		trigger = {
+			army_tradition = 30
+			num_of_owned_provinces_with = {
+				value = 3
+				OR = {
+					has_province_modifier = pop_robot_med
+					has_province_modifier = pop_robot_high
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_nve_securitrons_remain
+				duration = 7300
+			}
+		}
+	}
+}

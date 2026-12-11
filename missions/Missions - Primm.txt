@@ -1,0 +1,371 @@
+#--------------------------------------
+# Primm - A Town on the Long 15 (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 7
+# Column 2: flashpoint ncrcf (265 NCR Correctional Facility) against the Powder Gangers.
+# Column 3: Choose a Protector (fallout_mission_mojave_pack.30, shared by the Mojave towns),
+#   which reads the NCR/Legion mojave_towns flashpoint and House's offer (fallout_mission_hooks.10),
+#   then reacts to the Legion's Nipton lottery (mojave_cae_nipton_lottery).
+# Fires primm.1 (A New Sheriff), which nothing else fires.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: A New Sheriff
+#--------------------------------------
+fallout_pri_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = PRI
+	}
+
+	has_country_shield = yes
+
+	# Event: primm.1 (A New Sheriff)
+	PRI_a_new_sheriff = {
+		icon = mission_ncr_trooper
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			treasury = 50
+		}
+
+		effect = {
+			custom_tooltip = PRI_A_NEW_SHERIFF_TT
+			country_event = { id = primm.1 }
+		}
+	}
+
+	PRI_law_in_primm = {
+		icon = mission_jail
+		position = 2
+
+		required_missions = {
+			PRI_a_new_sheriff
+		}
+
+		trigger = {
+			stability = 1
+			custom_trigger_tooltip = {
+				tooltip = PRI_LAW_IN_PRIMM_TT
+				OR = {
+					has_country_modifier = joe_eagle
+					has_country_modifier = sammy_tuck
+					has_country_modifier = lil_bot
+					has_country_modifier = randy
+					has_country_modifier = old_james
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_pri_law_in_primm
+				duration = 7300
+			}
+		}
+	}
+
+	PRI_bison_steve = {
+		icon = mission_casino
+		position = 3
+
+		required_missions = {
+			PRI_law_in_primm
+		}
+
+		trigger = {
+			118 = {
+				owned_by = ROOT
+				OR = {
+					has_building = fbs_casino
+					development = 8
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 118
+		}
+
+		effect = {
+			add_treasury = 75
+			add_country_modifier = {
+				name = mission_pri_bison_steve
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: The Prison Question (flashpoint ncrcf)
+#--------------------------------------
+fallout_pri_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = PRI
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: ncrcf (265). Primm owns it at start, so it must also be fortified.
+	PRI_the_prison_question = {
+		icon = mission_prisoner_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = ncrcf TAG = POW } }
+				custom_trigger_tooltip = {
+					tooltip = PRI_HOLD_THE_LINE_TT
+					118 = { fort_level = 1 }
+					NOT = { any_country = { is_mojave_raider = yes war_with = ROOT } }
+				}
+			}
+			else = {
+				265 = {
+					owned_by = ROOT
+					fort_level = 1
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 265
+				province_id = 118
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = ncrcf TAG = POW } }
+				add_country_modifier = {
+					name = mission_pri_hold_the_line
+					duration = 7300
+				}
+			}
+			else = {
+				set_flashpoint_winner = { NAME = ncrcf TAG = PRI }
+				add_prestige = 10
+			}
+		}
+	}
+
+	# Neutral title: Reform the Prison if we hold it, otherwise Primm Militia
+	PRI_the_prisons_future = {
+		icon = mission_prisoner_2
+		position = 2
+
+		required_missions = {
+			PRI_the_prison_question
+		}
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = ncrcf TAG = PRI } }
+				custom_trigger_tooltip = {
+					tooltip = PRI_REFORM_THE_PRISON_TT
+					265 = {
+						owned_by = ROOT
+						development = 6
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = PRI_PRIMM_MILITIA_TT
+					manpower = 2
+					army_tradition = 10
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = ncrcf TAG = PRI } }
+				add_country_modifier = {
+					name = mission_pri_reform_the_prison
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_pri_primm_militia
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	PRI_the_long_15 = {
+		icon = mission_highway
+		position = 3
+
+		required_missions = {
+			PRI_the_prisons_future
+		}
+
+		trigger = {
+			118 = {
+				owned_by = ROOT
+				has_building = fbs_highway
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 118
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_pri_the_long_15
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Choose a Protector
+#--------------------------------------
+fallout_pri_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = PRI
+	}
+
+	has_country_shield = yes
+
+	# Event: fallout_mission_mojave_pack.30, unless House's offer already chose for us
+	PRI_choose_a_protector = {
+		icon = mission_goodsprings
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = TOWN_CHOOSE_A_PROTECTOR_TT
+				OR = {
+					has_country_flag = mojave_protector_ncr
+					has_country_flag = mojave_protector_legion
+					has_country_flag = mojave_protector_house
+					has_country_flag = mojave_protector_none
+					has_global_flag = flashpoint_mojave_towns_NCR
+					has_global_flag = flashpoint_mojave_towns_CAE
+					is_year = 2295
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = mojave_protector_ncr }
+					NOT = { has_country_flag = mojave_protector_legion }
+					NOT = { has_country_flag = mojave_protector_house }
+					NOT = { has_country_flag = mojave_protector_none }
+				}
+				custom_tooltip = TOWN_CHOOSE_A_PROTECTOR_EVENT_TT
+				country_event = { id = fallout_mission_mojave_pack.30 }
+			}
+			else = {
+				add_prestige = 10
+			}
+		}
+	}
+
+	# Reaction to the Legion's Nipton lottery
+	PRI_niptons_shadow = {
+		icon = mission_legion_cross
+		position = 2
+
+		required_missions = {
+			PRI_choose_a_protector
+		}
+
+		trigger = {
+			if = {
+				limit = { has_global_flag = mojave_cae_nipton_lottery }
+				custom_trigger_tooltip = {
+					tooltip = TOWN_NIPTONS_SHADOW_TT
+					OR = {
+						has_mojave_protector = { PROTECTOR = legion }
+						118 = { fort_level = 1 }
+					}
+				}
+			}
+			else = {
+				stability = 1
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_mojave_protector = { PROTECTOR = ncr } }
+				add_country_modifier = {
+					name = mission_pri_republic_patrols
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = { has_mojave_protector = { PROTECTOR = legion } }
+				add_country_modifier = {
+					name = mission_pri_legion_peace
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = { has_mojave_protector = { PROTECTOR = house } }
+				add_country_modifier = {
+					name = mission_pri_securitron_patrols
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_pri_stand_alone
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# End of the tree
+	PRI_primm_prospers = {
+		icon = mission_market
+		position = 4
+
+		required_missions = {
+			PRI_niptons_shadow
+			PRI_bison_steve
+			PRI_the_long_15
+		}
+
+		trigger = {
+			stability = 2
+			num_of_owned_provinces_with = {
+				value = 2
+				development = 8
+			}
+		}
+
+		effect = {
+			add_prestige = 20
+			add_country_modifier = {
+				name = mission_pri_primm_prospers
+				duration = -1
+			}
+		}
+	}
+}

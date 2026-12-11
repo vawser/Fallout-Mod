@@ -1,0 +1,335 @@
+#--------------------------------------
+# Jacobstown - Marcus' Haven (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 7
+# Column 1: Marcus' Haven sends Peace at Red Rock (fallout_mission_hooks.13) to the Great Khans.
+# Column 3: flashpoint red_rock (285 Red Rock Canyon) against the Khans' Return to Red Rock;
+#   an accepted peace (hook_red_rock_peace_accepted) completes it on either side.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Marcus' Haven
+#--------------------------------------
+fallout_jac_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = JAC
+	}
+
+	has_country_shield = yes
+
+	# Sends Peace at Red Rock (fallout_mission_hooks.13) to the Great Khans
+	JAC_marcus_haven = {
+		icon = mission_shelters
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			stability = 1
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = hook_red_rock_peace_accepted }
+					NOT = { has_global_flag = flashpoint_red_rock_GRK }
+					any_country = {
+						is_great_khans = yes
+						NOT = { war_with = ROOT }
+					}
+				}
+				custom_tooltip = HOOK_OFFER_SENT_TT
+				random_country = {
+					limit = {
+						is_great_khans = yes
+						NOT = { war_with = ROOT }
+					}
+					country_event = { id = fallout_mission_hooks.13 }
+				}
+			}
+			add_prestige = 10
+		}
+	}
+
+	# Broken Hills, the other mutant town, belongs to New Reno at start
+	JAC_broken_hills = {
+		icon = mission_rubble_1
+		position = 2
+
+		required_missions = {
+			JAC_marcus_haven
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = JAC_BROKEN_HILLS_TT
+				1220 = {
+					OR = {
+						owned_by = ROOT
+						owner = { is_subject_of = ROOT }
+						owner = { alliance_with = ROOT }
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1220
+		}
+
+		effect = {
+			1220 = { upgrade_pop = { TYPE = super_mutant } }
+			add_country_modifier = {
+				name = mission_jac_broken_hills
+				duration = 7300
+			}
+		}
+	}
+
+	JAC_haven_for_mutants = {
+		icon = mission_encampment
+		position = 3
+
+		required_missions = {
+			JAC_broken_hills
+		}
+
+		trigger = {
+			1213 = {
+				owned_by = ROOT
+				has_province_modifier = pop_super_mutant_high
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1213
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_jac_haven_for_mutants
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: The Cure
+#--------------------------------------
+fallout_jac_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = JAC
+	}
+
+	has_country_shield = yes
+
+	JAC_dr_henrys_research = {
+		icon = mission_bos_scientist
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			treasury = 150
+		}
+
+		effect = {
+			add_treasury = -100
+			add_country_modifier = {
+				name = mission_jac_dr_henrys_research
+				duration = 7300
+			}
+		}
+	}
+
+	JAC_cure_for_nightkin = {
+		icon = mission_doc_mitchell
+		position = 2
+
+		required_missions = {
+			JAC_dr_henrys_research
+		}
+
+		trigger = {
+			stability = 2
+			OR = {
+				has_country_flag = schematic_stimpak
+				has_country_flag = schematic_mentats
+				has_country_flag = schematic_auto_doc
+				prestige = 30
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_jac_cure_for_nightkin
+				duration = -1
+			}
+		}
+	}
+
+	JAC_lilys_peace = {
+		icon = mission_woods_1
+		position = 3
+
+		required_missions = {
+			JAC_cure_for_nightkin
+		}
+
+		trigger = {
+			is_at_war = no
+			prestige = 25
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_jac_lilys_peace
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Red Rock Canyon (flashpoint red_rock)
+#--------------------------------------
+fallout_jac_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = JAC
+	}
+
+	has_country_shield = yes
+
+	# Flashpoint: red_rock (285). Jacobstown owns it at start, so it must also be fortified.
+	JAC_red_rock_canyon = {
+		icon = mission_valley
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_flashpoint = { NAME = red_rock TAG = GRK } }
+				custom_trigger_tooltip = {
+					tooltip = JAC_REFUGEES_FROM_THE_CANYON_TT
+					OR = {
+						stability = 1
+						has_global_flag = hook_red_rock_peace_accepted
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = JAC_RED_ROCK_CANYON_TT
+					OR = {
+						285 = {
+							owned_by = ROOT
+							fort_level = 1
+						}
+						has_global_flag = hook_red_rock_peace_accepted
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 285
+		}
+
+		effect = {
+			if = {
+				limit = { has_flashpoint = { NAME = red_rock TAG = GRK } }
+				1213 = { upgrade_pop = { TYPE = super_mutant } }
+				add_stability = 1
+			}
+			else_if = {
+				limit = { owns = 285 }
+				set_flashpoint_winner = { NAME = red_rock TAG = JAC }
+				add_prestige = 15
+			}
+			else = {
+				add_prestige = 10
+			}
+		}
+	}
+
+	JAC_canyon_peace = {
+		icon = mission_ranch
+		position = 2
+
+		required_missions = {
+			JAC_red_rock_canyon
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = JAC_CANYON_PEACE_TT
+				OR = {
+					has_global_flag = hook_red_rock_peace_accepted
+					NOT = { any_country = { is_great_khans = yes } }
+					AND = {
+						NOT = { any_country = { is_great_khans = yes war_with = ROOT } }
+						stability = 1
+						army_tradition = 15
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = hook_red_rock_peace_accepted }
+				add_country_modifier = {
+					name = mission_jac_canyon_peace
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_jac_canyon_guard
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# End of the tree
+	JAC_mountain_sanctuary = {
+		icon = mission_woods_1
+		position = 4
+
+		required_missions = {
+			JAC_canyon_peace
+			JAC_haven_for_mutants
+			JAC_lilys_peace
+		}
+
+		trigger = {
+			prestige = 40
+			num_of_owned_provinces_with = {
+				value = 2
+				OR = {
+					has_province_modifier = pop_super_mutant_med
+					has_province_modifier = pop_super_mutant_high
+				}
+			}
+		}
+
+		effect = {
+			add_prestige = 20
+			add_country_modifier = {
+				name = mission_jac_mountain_sanctuary
+				duration = -1
+			}
+		}
+	}
+}

@@ -1,0 +1,335 @@
+#--------------------------------------
+# Great Khans - Tree 2b: Khan Confederacy (the Khans stayed)
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 4.3
+# Potential: role mission_role_khan_confederacy, set by GRK_a_new_home's Stay
+# (fallout_mission_mojave_pack.11). Column 4 branches on the Bitter Springs outcome
+# (hook_khans_massacred / hook_khans_ncr_treaty / hook_khans_legion_allies).
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Council
+#--------------------------------------
+fallout_gkc_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_khan_confederacy
+	}
+
+	has_country_shield = yes
+
+	GKC_confederacy_council = {
+		icon = mission_foa_tent
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			vassal = 2
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_gkc_council
+				duration = 7300
+			}
+		}
+	}
+
+	GKC_law_of_the_desert = {
+		icon = mission_kings
+		position = 2
+
+		required_missions = {
+			GKC_confederacy_council
+		}
+
+		trigger = {
+			stability = 2
+			num_of_cities = 20
+		}
+
+		effect = {
+			change_government_reform_progress = 75
+			add_country_modifier = {
+				name = mission_gkc_law_of_the_desert
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Riders of the Basin (Great Basin pack hook)
+#--------------------------------------
+fallout_gkc_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_khan_confederacy
+	}
+
+	has_country_shield = yes
+
+	# The Great Basin raiders and tribes: allies, subjects or gone
+	GKC_great_basin_riders = {
+		icon = mission_raider_3
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = GKC_GREAT_BASIN_RIDERS_TT
+				calc_true_if = {
+					amount = 3
+					OR = { NOT = { exists = BCA } alliance_with = BCA BCA = { is_subject_of = ROOT } }
+					OR = { NOT = { exists = BBN } alliance_with = BBN BBN = { is_subject_of = ROOT } }
+					OR = { NOT = { exists = BVS } alliance_with = BVS BVS = { is_subject_of = ROOT } }
+					OR = { NOT = { exists = MOW } alliance_with = MOW MOW = { is_subject_of = ROOT } }
+					OR = { NOT = { exists = NGH } alliance_with = NGH NGH = { is_subject_of = ROOT } }
+					OR = { NOT = { exists = RAD } alliance_with = RAD RAD = { is_subject_of = ROOT } }
+					OR = { NOT = { exists = WTO } alliance_with = WTO WTO = { is_subject_of = ROOT } }
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_gkc_great_basin_riders
+				duration = 7300
+			}
+		}
+	}
+
+	GKC_ride_on_the_mojave = {
+		icon = mission_raider_2
+		position = 2
+
+		required_missions = {
+			GKC_great_basin_riders
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = GKC_RIDE_ON_THE_MOJAVE_TT
+				OR = {
+					1209 = { controlled_by = ROOT }
+					num_of_owned_provinces_with = {
+						value = 5
+						region = nevada_region
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1209
+		}
+
+		effect = {
+			add_army_tradition = 15
+			add_country_modifier = {
+				name = mission_gkc_ride_on_the_mojave
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Chem Empire
+#--------------------------------------
+fallout_gkc_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_khan_confederacy
+	}
+
+	has_country_shield = yes
+
+	GKC_chem_empire = {
+		icon = mission_drug_dealer
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			has_narcotics_allowed = yes
+			num_of_owned_provinces_with = {
+				value = 4
+				trade_goods = drugs
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_gkc_chem_empire
+				duration = 7300
+			}
+		}
+	}
+
+	GKC_jet_by_the_crate = {
+		icon = mission_seedy_man
+		position = 2
+
+		required_missions = {
+			GKC_chem_empire
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 2
+				has_building = fbs_chem_lab
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_gkc_jet_by_the_crate
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Bitter Springs Legacy (branches on the NCR/Legion outcome)
+#--------------------------------------
+fallout_gkc_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		has_country_modifier = mission_role_khan_confederacy
+	}
+
+	has_country_shield = yes
+
+	# Neutral title: Bitter Springs Avenged / Partners of the Republic / Caesar's Riders / Bitter Springs Remembered
+	GKC_bitter_springs_legacy = {
+		icon = mission_grave
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			if = {
+				limit = { has_global_flag = hook_khans_massacred }
+				custom_trigger_tooltip = {
+					tooltip = GKC_BITTER_SPRINGS_AVENGED_TT
+					OR = {
+						owns = 1209
+						any_country = {
+							is_mojave_ncr = yes
+							ROOT = {
+								war_score_against = {
+									who = PREV
+									value = 40
+								}
+							}
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { has_global_flag = hook_khans_ncr_treaty }
+				custom_trigger_tooltip = {
+					tooltip = GKC_PARTNERS_OF_THE_REPUBLIC_TT
+					OR = {
+						has_country_modifier = member_of_ncr
+						any_country = {
+							is_mojave_ncr = yes
+							has_opinion = { who = ROOT value = 100 }
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { has_global_flag = hook_khans_legion_allies }
+				custom_trigger_tooltip = {
+					tooltip = GKC_CAESARS_RIDERS_TT
+					any_ally = { is_mojave_legion = yes }
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = GKC_BITTER_SPRINGS_REMEMBERED_TT
+					1209 = {
+						OR = {
+							owned_by = ROOT
+							owner = { alliance_with = ROOT }
+						}
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1209
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = hook_khans_massacred }
+				add_country_modifier = {
+					name = mission_gkc_bitter_springs_avenged
+					duration = -1
+				}
+			}
+			else_if = {
+				limit = { has_global_flag = hook_khans_ncr_treaty }
+				add_country_modifier = {
+					name = mission_gkc_partners_of_the_republic
+					duration = -1
+				}
+			}
+			else_if = {
+				limit = { has_global_flag = hook_khans_legion_allies }
+				add_country_modifier = {
+					name = mission_gkc_caesars_riders
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_gkc_bitter_springs_remembered
+					duration = -1
+				}
+			}
+		}
+	}
+
+	# End of the tree
+	GKC_the_great_khan = {
+		icon = mission_kings
+		position = 4
+
+		required_missions = {
+			GKC_bitter_springs_legacy
+			GKC_law_of_the_desert
+			GKC_ride_on_the_mojave
+			GKC_jet_by_the_crate
+		}
+
+		trigger = {
+			num_of_cities = 30
+			prestige = 60
+		}
+
+		effect = {
+			add_prestige = 40
+			add_country_modifier = {
+				name = mission_gkc_the_great_khan
+				duration = -1
+			}
+		}
+	}
+}

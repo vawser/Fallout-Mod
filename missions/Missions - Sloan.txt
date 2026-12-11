@@ -1,0 +1,302 @@
+#--------------------------------------
+# Sloan - Quarry Town (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Mojave Pack.md, section 7
+# Column 1: the deathclaws at Quarry Junction (253, owned by New Vegas at start).
+# Column 2 reacts to sloan.1 (Chomps joins the Khans: chomps_path_sln; Jas takes the bar:
+#   wilkins_jas_rules; back to the quarry: sloan_event1_randomruleroption).
+# Column 3: Choose a Protector (fallout_mission_mojave_pack.30, shared by the Mojave towns).
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Quarry Junction
+#--------------------------------------
+fallout_sln_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = SLN
+	}
+
+	has_country_shield = yes
+
+	SLN_deathclaw_infestation = {
+		icon = mission_skeletons_on_pew
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			army_size_percentage = 0.9
+			1427 = { fort_level = 1 }
+		}
+		provinces_to_highlight = {
+			province_id = 1427
+		}
+
+		effect = {
+			add_army_tradition = 10
+		}
+	}
+
+	SLN_clear_the_quarry = {
+		icon = mission_rubble_2
+		position = 2
+
+		required_missions = {
+			SLN_deathclaw_infestation
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = SLN_CLEAR_THE_QUARRY_TT
+				253 = {
+					OR = {
+						owned_by = ROOT
+						owner = { alliance_with = ROOT }
+						owner = { ROOT = { is_subject_of = PREV } }
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 253
+		}
+
+		effect = {
+			add_prestige = 15
+			add_country_modifier = {
+				name = mission_sln_quarry_cleared
+				duration = 7300
+			}
+		}
+	}
+
+	SLN_back_to_work = {
+		icon = mission_factory
+		position = 3
+
+		required_missions = {
+			SLN_clear_the_quarry
+		}
+
+		trigger = {
+			1427 = {
+				owned_by = ROOT
+				development = 8
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1427
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sln_back_to_work
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Chomps' Crew (reacts to sloan.1)
+#--------------------------------------
+fallout_sln_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = SLN
+	}
+
+	has_country_shield = yes
+
+	# Completes once sloan.1 has been decided (or Chomps is gone); the reward follows the choice
+	SLN_chomps_crew = {
+		icon = mission_drug_dealer
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = SLN_CHOMPS_CREW_TT
+				OR = {
+					has_global_flag = chomps_path_sln
+					has_ruler_flag = wilkins_jas_rules
+					has_ruler_flag = sloan_event1_randomruleroption
+					NOT = { has_ruler_flag = chomps_living }
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = chomps_path_sln }
+				add_country_modifier = {
+					name = mission_sln_khan_friends
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = { has_ruler_flag = wilkins_jas_rules }
+				add_country_modifier = {
+					name = mission_sln_jas_bar
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_sln_quarry_crews
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	SLN_pitstop_to_new_vegas = {
+		icon = mission_highway
+		position = 2
+
+		required_missions = {
+			SLN_chomps_crew
+		}
+
+		trigger = {
+			1427 = {
+				owned_by = ROOT
+				OR = {
+					has_building = fbs_marketplace
+					has_building = fbs_highway
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1427
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sln_pitstop
+				duration = 7300
+			}
+		}
+	}
+
+	# The Crimson Caravan Company passes nearby, or we buy in
+	SLN_crimson_caravan_contract = {
+		icon = mission_sacked_caravan
+		position = 3
+
+		required_missions = {
+			SLN_pitstop_to_new_vegas
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = SLN_CRIMSON_CARAVAN_TT
+				OR = {
+					capital_scope = { has_province_modifier = crimson_caravans_marker }
+					capital_scope = { any_neighbor_province = { has_province_modifier = crimson_caravans_marker } }
+					treasury = 300
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = { capital_scope = { has_province_modifier = crimson_caravans_marker } }
+					NOT = { capital_scope = { any_neighbor_province = { has_province_modifier = crimson_caravans_marker } } }
+				}
+				add_treasury = -200
+			}
+			add_country_modifier = {
+				name = mission_sln_crimson_caravan
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Choose a Protector
+#--------------------------------------
+fallout_sln_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = SLN
+	}
+
+	has_country_shield = yes
+
+	# Event: fallout_mission_mojave_pack.30, unless House's offer already chose for us
+	SLN_choose_a_protector = {
+		icon = mission_goodsprings
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = TOWN_CHOOSE_A_PROTECTOR_TT
+				OR = {
+					has_country_flag = mojave_protector_ncr
+					has_country_flag = mojave_protector_legion
+					has_country_flag = mojave_protector_house
+					has_country_flag = mojave_protector_none
+					has_global_flag = flashpoint_mojave_towns_NCR
+					has_global_flag = flashpoint_mojave_towns_CAE
+					is_year = 2295
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = mojave_protector_ncr }
+					NOT = { has_country_flag = mojave_protector_legion }
+					NOT = { has_country_flag = mojave_protector_house }
+					NOT = { has_country_flag = mojave_protector_none }
+				}
+				custom_tooltip = TOWN_CHOOSE_A_PROTECTOR_EVENT_TT
+				country_event = { id = fallout_mission_mojave_pack.30 }
+			}
+			else = {
+				add_prestige = 10
+			}
+		}
+	}
+
+	# End of the tree
+	SLN_sloan_stands = {
+		icon = mission_ranch_2
+		position = 4
+
+		required_missions = {
+			SLN_choose_a_protector
+			SLN_back_to_work
+			SLN_crimson_caravan_contract
+		}
+
+		trigger = {
+			stability = 2
+			prestige = 20
+		}
+
+		effect = {
+			add_prestige = 20
+			add_country_modifier = {
+				name = mission_sln_sloan_stands
+				duration = -1
+			}
+		}
+	}
+}
