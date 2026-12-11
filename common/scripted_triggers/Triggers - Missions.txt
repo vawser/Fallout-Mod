@@ -200,3 +200,157 @@ owned_by_root_or_subject = {
         owner = { is_subject_of = ROOT }
     }
 }
+
+# True for a country that has its own mission tree. The generic series in
+# missions/Missions - Generic.txt use NOT = { has_unique_mission_tree = yes } as their potential.
+# Add the tag (or the role modifier for a tree keyed to a role) whenever a new tree is added.
+# Role and outcome modifiers are listed too, so a nation keeps its tree chain after a tag change.
+has_unique_mission_tree = {
+    OR = {
+        # Mojave War
+        tag = NCR
+        tag = CAE
+        has_country_modifier = mission_ncr_cold_front
+        has_country_modifier = mission_cae_cold_front
+        has_country_modifier = mission_ncr_bear_ascendant
+        has_country_modifier = mission_ncr_republic_in_peril
+        has_country_modifier = mission_cae_mars_triumphant
+        has_country_modifier = mission_cae_legion_in_retreat
+        has_country_modifier = mission_role_ncr_state
+        has_country_modifier = mission_role_new_california_empire
+        has_country_modifier = mission_role_legion_reborn
+        has_country_modifier = mission_role_empire_of_the_legion
+        # Enclave
+        tag = ENC
+        # Mojave
+        tag = NVG
+        tag = GRK
+        tag = BOO
+        tag = MCT
+        tag = JAC
+        tag = PRI
+        tag = GDS
+        tag = NOV
+        tag = SLN
+        tag = POW
+        tag = FIE
+        tag = DRG
+        tag = SOU
+        has_country_modifier = mission_role_house_ascendant
+        has_country_modifier = mission_role_house_endures
+        has_country_modifier = mission_role_khan_homeland
+        has_country_modifier = mission_role_khan_confederacy
+        # Arizona
+        tag = SOJ
+        tag = SUN
+        tag = TWH
+        tag = KAI
+        tag = RID
+        tag = HID
+        tag = BKF
+        tag = HAN
+        tag = FRE
+        tag = MAL
+        # Zion
+        tag = DED
+        tag = WLS
+        tag = SOR
+        has_country_modifier = mission_role_dead_horses
+        has_country_modifier = mission_role_white_legs
+        has_country_modifier = mission_role_sorrows
+        tag = BRK
+        tag = EHT
+        tag = CLI
+        tag = BKA
+        tag = RPC
+    }
+}
+
+#--------------------------------------
+# Arizona pack: resist-or-submit columns (design: Design - Mission Trees - Arizona Pack.md section 3)
+# Branch order in every tribe's column 1: submit path, else resist path, else free path.
+#--------------------------------------
+# Chose to submit and is still the Legion's subject. A tribe that submitted and was freed
+# later (for example by the NCR) is on the free path.
+az_submit_path = {
+    has_country_flag = az_submit
+    is_subject = yes
+    overlord = { is_mojave_legion = yes }
+}
+
+# Chose to resist (whether or not it has broken free yet).
+az_resist_path = {
+    NOT = { az_submit_path = yes }
+    has_country_flag = az_resist
+}
+
+# Country scope (a Legion nation): it is losing or in turmoil, so its tribes grow bolder.
+az_legion_shaken = {
+    OR = {
+        has_country_flag = legion_turmoil_underway
+        has_country_modifier = mission_cae_legion_in_retreat
+        has_country_modifier = mission_cae_cf_tribal_unrest
+    }
+}
+
+# Can rise now: already free, or the Legion is shaken and the tribe wants out.
+az_can_rise = {
+    OR = {
+        is_subject = no
+        AND = {
+            liberty_desire = 50
+            overlord = {
+                is_mojave_legion = yes
+                az_legion_shaken = yes
+            }
+        }
+    }
+}
+
+# End of the free and resist paths: out from under the Legion for 5 years, or in the NCR.
+az_free_tribe_secure = {
+    is_subject = no
+    OR = {
+        has_country_modifier = member_of_ncr
+        had_country_flag = { flag = az_independent days = 1825 }
+    }
+}
+
+#--------------------------------------
+# Zion pack (.Claude/Plans/Design - Mission Trees - Zion Pack.md)
+#--------------------------------------
+
+# The Dead Horses or Sorrows, also after they form New Canaan or the Zion Confederacy (role modifier).
+is_dead_horses_nation = {
+    OR = {
+        tag = DED
+        has_country_modifier = mission_role_dead_horses
+    }
+}
+is_sorrows_nation = {
+    OR = {
+        tag = SOR
+        has_country_modifier = mission_role_sorrows
+    }
+}
+
+# The White Legs' envoy to Caesar has been answered (flags set by zion.8 option b and zion.10-13).
+wls_legion_answered = {
+    OR = {
+        has_country_flag = wls_legion_backed
+        has_country_flag = wls_legion_refused
+    }
+}
+
+# A Unified Zion: all of zion_area held, at peace, and no Zion Confederacy yet.
+zion_can_unify = {
+    custom_trigger_tooltip = {
+        tooltip = ZION_CAN_UNIFY_TT
+        owns = 111
+        owns = 1214
+        owns = 1254
+        owns = 1425
+    }
+    is_at_war = no
+    NOT = { exists = X09 }
+}

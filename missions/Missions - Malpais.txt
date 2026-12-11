@@ -1,0 +1,381 @@
+#--------------------------------------
+# Malpais - The Badlands Border (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Arizona Pack.md, section 5.4
+# Column 1 is the tribe's resist-or-submit column (design section 3): the branch is chosen by
+# fallout_mission_arizona_pack.23 and read with az_submit_path / az_resist_path (else: free).
+# Events: fallout_mission_arizona_pack.23, .35.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Southern Watch (resist or submit)
+#--------------------------------------
+fallout_mal_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = MAL
+	}
+
+	has_country_shield = yes
+
+	MAL_the_southern_watch = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			is_at_war = no
+		}
+
+		effect = {
+			az_tribe_choice = { EVENT = 23 }
+		}
+	}
+
+	# Submit: Watch the Border for Caesar. Resist: The Smugglers' Road. Free: Badland Levies.
+	MAL_watch_and_road = {
+		icon = mission_wasteland_2
+		position = 2
+
+		required_missions = {
+			MAL_the_southern_watch
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_2_TT
+					army_size = 10
+					army_tradition = 10
+				}
+				owns = 361
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_2_TT
+					army_tradition = 20
+					capital_scope = { fort_level = 1 }
+				}
+				owns = 507
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_2_TT
+					army_size = 12
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_liberty_desire = -10
+				add_country_modifier = {
+					name = mission_mal_watch_for_caesar
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_send_ncr_arms = yes
+				add_country_modifier = {
+					name = mission_mal_smugglers_road
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_mal_badland_levies
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# Submit: Wardens of the South. Resist: Badlands Rising. Free: Hold the Border.
+	MAL_badlands_and_bull = {
+		icon = mission_legion_cross
+		position = 3
+
+		required_missions = {
+			MAL_watch_and_road
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_3_TT
+					overlord = { has_opinion = { who = ROOT value = 150 } }
+				}
+				treasury = 150
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_3_TT
+					az_can_rise = yes
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_3_TT
+					NOT = {
+						any_province = {
+							is_core = ROOT
+							NOT = { owned_by = ROOT }
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_treasury = -150
+				overlord = { add_treasury = 150 }
+				az_ask_favour = yes
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_the_rising = yes
+				add_country_modifier = {
+					name = mission_mal_badlands_rising
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_mal_border_held
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# End of the column. Submit: Malpais Legionaries. Resist or free: Free Malpais.
+	MAL_malpais_path = {
+		icon = mission_legion_fire
+		position = 4
+
+		required_missions = {
+			MAL_badlands_and_bull
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_4_TT
+					num_of_owned_provinces_with = {
+						value = 3
+						has_any_legion_pop = yes
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_4_TT
+					az_free_tribe_secure = yes
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				set_country_flag = az_legionised
+				add_country_modifier = {
+					name = mission_mal_malpais_legionaries
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_mal_free_malpais
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: El Paso
+#--------------------------------------
+fallout_mal_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = MAL
+	}
+
+	has_country_shield = yes
+
+	MAL_the_pass = {
+		icon = mission_street_2
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			355 = {
+				owned_by = ROOT
+				development = 10
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 355
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_mal_the_pass
+				duration = 7300
+			}
+		}
+	}
+
+	MAL_antelope_wells = {
+		icon = mission_keep_out
+		position = 2
+
+		required_missions = {
+			MAL_the_pass
+		}
+
+		trigger = {
+			361 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 361
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_mal_antelope_wells
+				duration = 7300
+			}
+		}
+	}
+
+	MAL_gate_of_the_south = {
+		icon = mission_market
+		position = 3
+
+		required_missions = {
+			MAL_antelope_wells
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = MAL_GATE_OF_THE_SOUTH_TT
+				OR = {
+					any_ally = { is_mexico_power = yes }
+					trade_income_percentage = 0.2
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_mal_gate_of_the_south
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The Malpais
+#--------------------------------------
+fallout_mal_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = MAL
+	}
+
+	has_country_shield = yes
+
+	MAL_lava_fields = {
+		icon = mission_wasteland_4
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			army_tradition = 10
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_arizona_pack.35 }
+		}
+	}
+
+	MAL_ambushers = {
+		icon = mission_raider_3
+		position = 2
+
+		required_missions = {
+			MAL_lava_fields
+		}
+
+		trigger = {
+			army_tradition = 30
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_mal_ambushers
+				duration = 7300
+			}
+		}
+	}
+
+	MAL_nobody_crosses = {
+		icon = mission_wasteland_3
+		position = 3
+
+		required_missions = {
+			MAL_ambushers
+		}
+
+		trigger = {
+			507 = {
+				owned_by = ROOT
+				development = 6
+			}
+			882 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 507
+				province_id = 882
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_mal_nobody_crosses
+				duration = -1
+			}
+		}
+	}
+}

@@ -1,0 +1,496 @@
+#--------------------------------------
+# White Legs - Render Unto Caesar (Class 2 story tree, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Zion Pack.md, sections 3.2 and 3.4
+# Potential: tag WLS or role mission_role_white_legs (set when WLS_a_unified_zion forms X09).
+# Column 1 branches on Caesar's answer to the envoy (existing events zion.8-zion.13):
+# wls_legion_backed (zion.10-12) or wls_legion_refused (zion.8 option b, zion.13, or no Legion).
+# Reads hook_zion_white_legs_legion_tribute and hook_zion_white_legs_unleashed from the Legion's trees.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Render Unto Caesar
+#--------------------------------------
+fallout_wls_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		OR = {
+			tag = WLS
+			has_country_modifier = mission_role_white_legs
+		}
+	}
+
+	has_country_shield = yes
+
+	WLS_the_envoy = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			is_at_war = no
+		}
+
+		effect = {
+			if = {
+				limit = { wls_legion_answered = yes }
+				custom_tooltip = WLS_ENVOY_ANSWERED_TT
+				add_prestige = 10
+			}
+			else_if = {
+				limit = {
+					exists = CAE
+					NOT = { war_with = CAE }
+				}
+				country_event = { id = zion.8 }
+			}
+			else = {
+				custom_tooltip = WLS_NO_CAESAR_TT
+				set_country_flag = wls_legion_refused
+			}
+		}
+	}
+
+	# Backed: Caesar's Favour. Refused: No Master.
+	WLS_caesars_favour = {
+		icon = mission_legion_cross
+		position = 2
+
+		required_missions = {
+			WLS_the_envoy
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = WLS_ANSWERED_TT
+				wls_legion_answered = yes
+			}
+			if = {
+				limit = { has_country_flag = wls_legion_backed }
+				custom_trigger_tooltip = {
+					tooltip = WLS_FAVOUR_TT
+					OR = {
+						has_global_flag = hook_zion_white_legs_legion_tribute
+						overlord = { is_mojave_legion = yes }
+						any_country = {
+							is_mojave_legion = yes
+							OR = {
+								alliance_with = ROOT
+								has_opinion = {
+									who = ROOT
+									value = 75
+								}
+							}
+						}
+					}
+				}
+			}
+			else = {
+				army_tradition = 20
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = wls_legion_backed }
+				add_country_modifier = {
+					name = mission_wls_caesars_favour
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_wls_no_master
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	WLS_unleashed = {
+		icon = mission_legion_fire
+		position = 3
+
+		required_missions = {
+			WLS_caesars_favour
+		}
+
+		trigger = {
+			if = {
+				limit = { has_country_flag = wls_legion_backed }
+				custom_trigger_tooltip = {
+					tooltip = WLS_UNLEASHED_TT
+					OR = {
+						has_global_flag = hook_zion_white_legs_unleashed
+						AND = {
+							army_size = 10
+							army_tradition = 25
+						}
+					}
+				}
+			}
+			else = {
+				army_size = 10
+				army_tradition = 30
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_wls_unleashed
+				duration = 7300
+			}
+			every_country = {
+				limit = {
+					OR = {
+						is_dead_horses_nation = yes
+						is_sorrows_nation = yes
+					}
+					NOT = { alliance_with = ROOT }
+				}
+				reverse_add_casus_belli = {
+					target = ROOT
+					type = cb_border_war
+					months = 120
+				}
+			}
+		}
+	}
+
+	# Backed: Hammer of the Legion. Refused: No Master but War.
+	WLS_hammer_or_war = {
+		icon = mission_raider_4
+		position = 4
+
+		required_missions = {
+			WLS_unleashed
+		}
+
+		trigger = {
+			army_tradition = 40
+			if = {
+				limit = { has_country_flag = wls_legion_backed }
+				custom_trigger_tooltip = {
+					tooltip = WLS_HAMMER_TT
+					OR = {
+						overlord = { is_mojave_legion = yes }
+						any_ally = { is_mojave_legion = yes }
+						has_global_flag = hook_zion_white_legs_unleashed
+					}
+				}
+			}
+			else = {
+				is_subject = no
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = wls_legion_backed }
+				add_country_modifier = {
+					name = mission_wls_hammer_of_the_legion
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_wls_no_master_but_war
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Hunt the Burned Man
+#--------------------------------------
+fallout_wls_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		OR = {
+			tag = WLS
+			has_country_modifier = mission_role_white_legs
+		}
+	}
+
+	has_country_shield = yes
+
+	WLS_into_the_canyon = {
+		icon = mission_zion_2
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			army_size = 8
+			custom_trigger_tooltip = {
+				tooltip = WLS_INTO_THE_CANYON_TT
+				OR = {
+					any_country = {
+						is_dead_horses_nation = yes
+						war_with = ROOT
+					}
+					NOT = {
+						any_country = { is_dead_horses_nation = yes }
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_wls_into_the_canyon
+				duration = 3650
+			}
+		}
+	}
+
+	# Sets the zion_canyon flashpoint for the White Legs.
+	WLS_take_zion_canyon = {
+		icon = mission_zion
+		position = 2
+
+		required_missions = {
+			WLS_into_the_canyon
+		}
+
+		trigger = {
+			owns = 1214
+		}
+		provinces_to_highlight = {
+			province_id = 1214
+		}
+
+		effect = {
+			zion_canyon_won = { TAG = WLS }
+			add_country_modifier = {
+				name = mission_wls_zion_canyon_taken
+				duration = 7300
+			}
+		}
+	}
+
+	WLS_burn_the_dead_horses = {
+		icon = mission_legion_skeleton
+		position = 3
+
+		required_missions = {
+			WLS_take_zion_canyon
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = WLS_BURN_TT
+				NOT = {
+					any_country = {
+						is_dead_horses_nation = yes
+						NOT = { is_subject_of = ROOT }
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_wls_burned_the_dead_horses
+				duration = -1
+			}
+		}
+	}
+
+	WLS_a_unified_zion = {
+		icon = mission_zion
+		position = 4
+
+		required_missions = {
+			WLS_burn_the_dead_horses
+		}
+
+		trigger = {
+			zion_can_unify = yes
+		}
+		provinces_to_highlight = {
+			area = zion_area
+		}
+
+		effect = {
+			zion_form_confederacy = { ROLE = white_legs }
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Warpaint and Braids
+#--------------------------------------
+fallout_wls_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		OR = {
+			tag = WLS
+			has_country_modifier = mission_role_white_legs
+		}
+	}
+
+	has_country_shield = yes
+
+	WLS_tommy_guns = {
+		icon = mission_military_store
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			army_tradition = 10
+			treasury = 50
+		}
+
+		effect = {
+			add_treasury = -50
+			add_country_modifier = {
+				name = mission_wls_tommy_guns
+				duration = 7300
+			}
+		}
+	}
+
+	WLS_wolf_braids = {
+		icon = mission_raider_2
+		position = 2
+
+		required_missions = {
+			WLS_tommy_guns
+		}
+
+		trigger = {
+			army_tradition = 25
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_wls_wolf_braids
+				duration = 7300
+			}
+		}
+	}
+
+	WLS_the_white_legs_way = {
+		icon = mission_raider_1
+		position = 3
+
+		required_missions = {
+			WLS_wolf_braids
+		}
+
+		trigger = {
+			army_tradition = 40
+			army_size = 12
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_wls_white_legs_way
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Beyond Zion
+#--------------------------------------
+fallout_wls_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		OR = {
+			tag = WLS
+			has_country_modifier = mission_role_white_legs
+		}
+	}
+
+	has_country_shield = yes
+
+	WLS_richfield = {
+		icon = mission_ranch
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			340 = {
+				owned_by = ROOT
+				development = 7
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 340
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_wls_richfield
+				duration = 7300
+			}
+		}
+	}
+
+	WLS_raid_the_north = {
+		icon = mission_sacked_caravan
+		position = 2
+
+		required_missions = {
+			WLS_richfield
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = WLS_RAID_THE_NORTH_TT
+				any_country = {
+					war_with = ROOT
+					is_zion_tribe = no
+					capital_scope = { region = utah_region }
+				}
+			}
+		}
+
+		effect = {
+			add_treasury = 75
+			add_country_modifier = {
+				name = mission_wls_raid_the_north
+				duration = 7300
+			}
+		}
+	}
+
+	WLS_new_hunting_ground = {
+		icon = mission_wasteland_2
+		position = 3
+
+		required_missions = {
+			WLS_raid_the_north
+		}
+
+		trigger = {
+			num_of_cities = 9
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_wls_new_hunting_ground
+				duration = -1
+			}
+		}
+	}
+}

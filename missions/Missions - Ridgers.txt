@@ -1,0 +1,507 @@
+#--------------------------------------
+# Ridgers - The City on the Ridge (Class 2, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Arizona Pack.md, section 4.4
+# Column 1 is the tribe's resist-or-submit column (design section 3): the branch is chosen by
+# fallout_mission_arizona_pack.13 and read with az_submit_path / az_resist_path (else: free).
+# Flashpoint: santa_fe (335), set by RID_santa_fe_stands when the Ridgers hold Santa Fe through
+# the Mojave War. The NCR's Across the Colorado column also targets 335.
+# Events: fallout_mission_arizona_pack.13. Schematic roll: fallout_schematic.16/.24.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The City Gates (resist or submit)
+#--------------------------------------
+fallout_rid_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = RID
+	}
+
+	has_country_shield = yes
+
+	RID_the_city_gates = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			is_at_war = no
+		}
+
+		effect = {
+			az_tribe_choice = { EVENT = 13 }
+		}
+	}
+
+	# Submit: Garrison for Santa Fe. Resist: Close the Gates. Free: City Levies.
+	RID_gates_of_santa_fe = {
+		icon = mission_door
+		position = 2
+
+		required_missions = {
+			RID_the_city_gates
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_2_TT
+					army_size = 10
+					army_tradition = 10
+				}
+				owns = 335
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_2_TT
+					army_tradition = 20
+					capital_scope = { fort_level = 1 }
+				}
+				335 = { fort_level = 1 }
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_2_TT
+					army_size = 12
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_liberty_desire = -10
+				add_country_modifier = {
+					name = mission_rid_legion_garrison
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_send_ncr_arms = yes
+				add_country_modifier = {
+					name = mission_rid_close_the_gates
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_rid_city_levies
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# Submit: Ridgers of the Bull. Resist: Santa Fe Rises. Free: Hold the Ridge.
+	RID_city_and_bull = {
+		icon = mission_legion_cross
+		position = 3
+
+		required_missions = {
+			RID_gates_of_santa_fe
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_3_TT
+					overlord = { has_opinion = { who = ROOT value = 150 } }
+				}
+				treasury = 150
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_3_TT
+					az_can_rise = yes
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_3_TT
+					NOT = {
+						any_province = {
+							is_core = ROOT
+							NOT = { owned_by = ROOT }
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_treasury = -150
+				overlord = { add_treasury = 150 }
+				az_ask_favour = yes
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_the_rising = yes
+				add_country_modifier = {
+					name = mission_rid_santa_fe_rises
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_rid_ridge_held
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# End of the column. Submit: Gatekeepers of the East. Resist or free: Free Ridgers.
+	RID_ridgers_path = {
+		icon = mission_legion_fire
+		position = 4
+
+		required_missions = {
+			RID_city_and_bull
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_4_TT
+					num_of_owned_provinces_with = {
+						value = 3
+						has_any_legion_pop = yes
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_4_TT
+					az_free_tribe_secure = yes
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				set_country_flag = az_legionised
+				add_country_modifier = {
+					name = mission_rid_gatekeepers_of_the_east
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_rid_free_ridgers
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Santa Fe
+#--------------------------------------
+fallout_rid_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = RID
+	}
+
+	has_country_shield = yes
+
+	RID_the_old_capital = {
+		icon = mission_government_ruins
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			335 = {
+				owned_by = ROOT
+				development = 12
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 335
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rid_old_capital
+				duration = 7300
+			}
+		}
+	}
+
+	RID_albuquerque = {
+		icon = mission_street_2
+		position = 2
+
+		required_missions = {
+			RID_the_old_capital
+		}
+
+		trigger = {
+			334 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 334
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rid_albuquerque
+				duration = 7300
+			}
+		}
+	}
+
+	# Flashpoint: santa_fe
+	RID_santa_fe_stands = {
+		icon = mission_barbed_wall_2
+		position = 3
+
+		required_missions = {
+			RID_albuquerque
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = RID_SANTA_FE_STANDS_TT
+				335 = {
+					owned_by = ROOT
+					fort_level = 2
+				}
+				OR = {
+					has_global_flag = mojave_hoover_decided
+					has_global_flag = mojave_cold_front
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 335
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_flashpoint = { NAME = santa_fe TAG = NCR } }
+					NOT = { has_flashpoint = { NAME = santa_fe TAG = CAE } }
+				}
+				set_flashpoint_winner = { NAME = santa_fe TAG = RID }
+			}
+			add_prestige = 20
+			add_country_modifier = {
+				name = mission_rid_santa_fe_stands
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Ridge Forts
+#--------------------------------------
+fallout_rid_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = RID
+	}
+
+	has_country_shield = yes
+
+	RID_drumhill_beacon = {
+		icon = mission_comms_tower
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			1486 = {
+				owned_by = ROOT
+				development = 6
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1486
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rid_drumhill_beacon
+				duration = 7300
+			}
+		}
+	}
+
+	RID_the_ridge_line = {
+		icon = mission_barbed_wall
+		position = 2
+
+		required_missions = {
+			RID_drumhill_beacon
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 3
+				fort_level = 1
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rid_ridge_line
+				duration = 7300
+			}
+		}
+	}
+
+	RID_unbroken = {
+		icon = mission_keep_out
+		position = 3
+
+		required_missions = {
+			RID_the_ridge_line
+		}
+
+		trigger = {
+			army_tradition = 30
+			is_at_war = no
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rid_unbroken
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Oxenmine
+#--------------------------------------
+fallout_rid_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = RID
+	}
+
+	has_country_shield = yes
+
+	RID_oxenmine = {
+		icon = mission_workshop_clutter
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			1487 = {
+				owned_by = ROOT
+				development = 8
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1487
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rid_oxenmine
+				duration = 7300
+			}
+		}
+	}
+
+	RID_nails_scrapheap = {
+		icon = mission_factory
+		position = 2
+
+		required_missions = {
+			RID_oxenmine
+		}
+
+		trigger = {
+			1488 = {
+				owned_by = ROOT
+				OR = {
+					has_building = fbs_junkyard
+					has_building = fbs_factory
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1488
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rid_nails_scrapheap
+				duration = 7300
+			}
+		}
+	}
+
+	RID_ridger_steel = {
+		icon = mission_military_store
+		position = 3
+
+		required_missions = {
+			RID_nails_scrapheap
+		}
+
+		trigger = {
+			mil_power = 150
+		}
+
+		effect = {
+			add_mil_power = -150
+			add_country_modifier = {
+				name = mission_rid_ridger_steel
+				duration = -1
+			}
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_global_flag = discovered_schematic_incinerator }
+						NOT = { has_global_flag = discovered_schematic_tesla_cannon }
+					}
+				}
+				custom_tooltip = RID_RIDGER_STEEL_TT
+				random_list = {
+					1 = {
+						trigger = { NOT = { has_global_flag = discovered_schematic_incinerator } }
+						country_event = { id = fallout_schematic.16 }
+					}
+					1 = {
+						trigger = { NOT = { has_global_flag = discovered_schematic_tesla_cannon } }
+						country_event = { id = fallout_schematic.24 }
+					}
+				}
+			}
+		}
+	}
+}

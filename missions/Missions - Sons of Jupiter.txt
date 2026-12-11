@@ -1,0 +1,457 @@
+#--------------------------------------
+# Sons of Jupiter - Faithful of Mars (Class 2, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Arizona Pack.md, section 6.3
+# Legion zealots and enforcers (decided 2026-12-11: no claim on the Legion's succession).
+# Column 3 polices the Arizona tribes: it reads hook_arizona_rising and each tribe's az_resist
+# flag (set by the tribes' own trees) and sets hook_soj_risings_crushed.
+# Events: fallout_mission_arizona_pack.40.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Circle
+#--------------------------------------
+fallout_soj_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = SOJ
+	}
+
+	has_country_shield = yes
+
+	SOJ_the_circle = {
+		icon = mission_legion_fire
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			1491 = {
+				owned_by = ROOT
+				development = 10
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1491
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_arizona_pack.40 }
+		}
+	}
+
+	SOJ_mars_watches = {
+		icon = mission_legion_cross
+		position = 2
+
+		required_missions = {
+			SOJ_the_circle
+		}
+
+		trigger = {
+			army_professionalism = 0.3
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_soj_mars_watches
+				duration = 7300
+			}
+		}
+	}
+
+	SOJ_champions_of_mars = {
+		icon = mission_army_barracks
+		position = 3
+
+		required_missions = {
+			SOJ_mars_watches
+		}
+
+		trigger = {
+			num_of_generals = 2
+			army_tradition = 40
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_soj_champions_of_mars
+				duration = 7300
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Zealots
+#--------------------------------------
+fallout_soj_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = SOJ
+	}
+
+	has_country_shield = yes
+
+	SOJ_tribute_to_the_bull = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = SOJ_TRIBUTE_TO_THE_BULL_TT
+				any_country = {
+					is_mojave_legion = yes
+					has_opinion = { who = ROOT value = 100 }
+				}
+			}
+		}
+
+		effect = {
+			add_prestige = 10
+			add_country_modifier = {
+				name = mission_soj_tribute_to_the_bull
+				duration = 7300
+			}
+		}
+	}
+
+	# Legionary vassals of the same overlord may fight each other
+	SOJ_purge_the_weak_tribes = {
+		icon = mission_raider_3
+		position = 2
+
+		required_missions = {
+			SOJ_tribute_to_the_bull
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = SOJ_PURGE_THE_WEAK_TRIBES_TT
+				OR = {
+					any_country = {
+						is_arizona_tribe = yes
+						ROOT = {
+							war_score_against = {
+								who = PREV
+								value = 25
+							}
+						}
+					}
+					num_of_owned_provinces_with = {
+						value = 14
+						region = arizona_region
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_army_tradition = 15
+			every_country = {
+				limit = {
+					is_arizona_tribe = yes
+					NOT = { war_with = ROOT }
+					any_owned_province = {
+						any_neighbor_province = { owned_by = ROOT }
+					}
+				}
+				ROOT = {
+					add_casus_belli = {
+						target = PREV
+						type = cb_border_war
+						months = 120
+					}
+				}
+			}
+		}
+	}
+
+	SOJ_mars_chosen = {
+		icon = mission_prisoner_2
+		position = 3
+
+		required_missions = {
+			SOJ_purge_the_weak_tribes
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 3
+				has_any_legion_pop = yes
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_soj_mars_chosen
+				duration = -1
+			}
+			random_owned_province = {
+				limit = { has_any_legion_pop = no }
+				upgrade_pop = { TYPE = legion }
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Hammer of Caesar
+#--------------------------------------
+fallout_soj_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = SOJ
+	}
+
+	has_country_shield = yes
+
+	SOJ_hunt_the_pretenders = {
+		icon = mission_raider_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = SOJ_HUNT_THE_PRETENDERS_TT
+				NOT = {
+					any_province = {
+						region = arizona_region
+						has_spawned_rebels = pretender_rebels
+					}
+				}
+				army_tradition = 20
+			}
+		}
+
+		effect = {
+			add_army_tradition = 10
+			add_country_modifier = {
+				name = mission_soj_pretender_hunters
+				duration = 7300
+			}
+		}
+	}
+
+	SOJ_crush_the_rising = {
+		icon = mission_legion_skeleton
+		position = 2
+
+		required_missions = {
+			SOJ_hunt_the_pretenders
+		}
+
+		trigger = {
+			if = {
+				limit = { has_global_flag = hook_arizona_rising }
+				custom_trigger_tooltip = {
+					tooltip = SOJ_CRUSH_THE_RISING_TT
+					NOT = {
+						any_country = {
+							is_arizona_tribe = yes
+							has_country_flag = az_resist
+							is_subject = no
+						}
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = SOJ_NO_RISING_TT
+					army_tradition = 40
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_global_flag = hook_arizona_rising }
+				set_global_flag = hook_soj_risings_crushed
+				add_prestige = 20
+			}
+			add_country_modifier = {
+				name = mission_soj_crush_the_rising
+				duration = 7300
+			}
+		}
+	}
+
+	# Column end
+	SOJ_hammer_of_caesar = {
+		icon = mission_legion_cross
+		position = 3
+
+		required_missions = {
+			SOJ_crush_the_rising
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = SOJ_HAMMER_OF_CAESAR_TT
+				any_country = {
+					is_mojave_legion = yes
+					has_opinion = { who = ROOT value = 150 }
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_soj_hammer_of_caesar
+				duration = -1
+			}
+			if = {
+				limit = {
+					879 = { owner = { is_mojave_legion = yes } }
+				}
+				add_army_tradition = 20
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: The Canyon Lands
+#--------------------------------------
+fallout_soj_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = SOJ
+	}
+
+	has_country_shield = yes
+
+	SOJ_tuba_city = {
+		icon = mission_encampment
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			128 = {
+				owned_by = ROOT
+				development = 8
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 128
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_soj_tuba_city
+				duration = 7300
+			}
+		}
+	}
+
+	SOJ_supai_and_the_canyon = {
+		icon = mission_valley
+		position = 2
+
+		required_missions = {
+			SOJ_tuba_city
+		}
+
+		trigger = {
+			125 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 125
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_soj_canyon_forts
+				duration = 7300
+			}
+		}
+	}
+
+	SOJ_masters_of_the_canyon = {
+		icon = mission_raider_4
+		position = 3
+
+		required_missions = {
+			SOJ_supai_and_the_canyon
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = SOJ_MASTERS_OF_THE_CANYON_TT
+				1133 = { owned_by = ROOT development = 6 }
+				124 = { owned_by = ROOT development = 6 }
+				125 = { owned_by = ROOT development = 6 }
+				128 = { owned_by = ROOT development = 6 }
+				1462 = { owned_by = ROOT development = 6 }
+				1463 = { owned_by = ROOT development = 6 }
+				1491 = { owned_by = ROOT development = 6 }
+				353 = { owned_by = ROOT development = 6 }
+				354 = { owned_by = ROOT development = 6 }
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1133
+				province_id = 124
+				province_id = 125
+				province_id = 128
+				province_id = 1462
+				province_id = 1463
+				province_id = 1491
+				province_id = 353
+				province_id = 354
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_soj_masters_of_the_canyon
+				duration = -1
+			}
+		}
+	}
+
+	# End of the tree
+	SOJ_faithful_of_mars = {
+		icon = mission_legion_fire
+		position = 5
+
+		required_missions = {
+			SOJ_champions_of_mars
+			SOJ_mars_chosen
+			SOJ_hammer_of_caesar
+			SOJ_masters_of_the_canyon
+		}
+
+		trigger = {
+			stability = 2
+			army_tradition = 60
+		}
+
+		effect = {
+			add_prestige = 30
+			add_country_modifier = {
+				name = mission_soj_faithful_of_mars
+				duration = -1
+			}
+		}
+	}
+}

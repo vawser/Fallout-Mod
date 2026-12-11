@@ -1,0 +1,382 @@
+#--------------------------------------
+# Fredonians - The Verde Valley (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Arizona Pack.md, section 5.3
+# Column 1 is the tribe's resist-or-submit column (design section 3): the branch is chosen by
+# fallout_mission_arizona_pack.22 and read with az_submit_path / az_resist_path (else: free).
+# Events: fallout_mission_arizona_pack.22, .33.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Chained Valley (resist or submit)
+#--------------------------------------
+fallout_fre_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = FRE
+	}
+
+	has_country_shield = yes
+
+	FRE_the_chained_valley = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			is_at_war = no
+		}
+
+		effect = {
+			az_tribe_choice = { EVENT = 22 }
+		}
+	}
+
+	# Submit: Slaves for the Fields. Resist: The Charter Underground. Free: Valley Levies.
+	FRE_valley_and_chains = {
+		icon = mission_prisoner_1
+		position = 2
+
+		required_missions = {
+			FRE_the_chained_valley
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_2_TT
+					army_size = 10
+					army_tradition = 10
+				}
+				owns = 493
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_2_TT
+					army_tradition = 20
+					capital_scope = { fort_level = 1 }
+				}
+				adm_power = 50
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_2_TT
+					army_size = 12
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_liberty_desire = -10
+				add_country_modifier = {
+					name = mission_fre_slaves_for_the_fields
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_send_ncr_arms = yes
+				add_country_modifier = {
+					name = mission_fre_charter_underground
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_fre_valley_levies
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# Submit: The Overseers. Resist: Fredonia Rises. Free: Hold the Valley.
+	FRE_charter_and_bull = {
+		icon = mission_legion_cross
+		position = 3
+
+		required_missions = {
+			FRE_valley_and_chains
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_3_TT
+					overlord = { has_opinion = { who = ROOT value = 150 } }
+				}
+				treasury = 150
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_3_TT
+					az_can_rise = yes
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_3_TT
+					NOT = {
+						any_province = {
+							is_core = ROOT
+							NOT = { owned_by = ROOT }
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_treasury = -150
+				overlord = { add_treasury = 150 }
+				az_ask_favour = yes
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_the_rising = yes
+				add_country_modifier = {
+					name = mission_fre_fredonia_rises
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_fre_valley_held
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# End of the column. Submit: Fredonian Legionaries. Resist or free: Free Fredonia.
+	FRE_fredonian_path = {
+		icon = mission_legion_fire
+		position = 4
+
+		required_missions = {
+			FRE_charter_and_bull
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_4_TT
+					num_of_owned_provinces_with = {
+						value = 3
+						has_any_legion_pop = yes
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_4_TT
+					az_free_tribe_secure = yes
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				set_country_flag = az_legionised
+				add_country_modifier = {
+					name = mission_fre_fredonian_legionaries
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_fre_free_fredonia
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: The Valley
+#--------------------------------------
+fallout_fre_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = FRE
+	}
+
+	has_country_shield = yes
+
+	FRE_camp_verde = {
+		icon = mission_encampment
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			129 = {
+				owned_by = ROOT
+				development = 10
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 129
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_fre_camp_verde
+				duration = 7300
+			}
+		}
+	}
+
+	FRE_verde_passage = {
+		icon = mission_ranch_2
+		position = 2
+
+		required_missions = {
+			FRE_camp_verde
+		}
+
+		trigger = {
+			415 = {
+				owned_by = ROOT
+				development = 6
+			}
+			493 = {
+				owned_by = ROOT
+				development = 6
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 415
+				province_id = 493
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_fre_verde_passage
+				duration = 7300
+			}
+		}
+	}
+
+	FRE_fredonian_granary = {
+		icon = mission_barn
+		position = 3
+
+		required_missions = {
+			FRE_verde_passage
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 2
+				trade_goods = food
+				development = 8
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_fre_fredonian_granary
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Republic of Fredonia
+# Decided 2026-12-11: reform progress only. The player takes convert_to_republic_reform
+# (which changes the government to republic); no mission changes the government.
+#--------------------------------------
+fallout_fre_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = FRE
+	}
+
+	has_country_shield = yes
+
+	FRE_the_old_charter = {
+		icon = mission_usa_flag
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			adm_power = 50
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_arizona_pack.33 }
+		}
+	}
+
+	FRE_elected_chiefs = {
+		icon = mission_kings
+		position = 2
+
+		required_missions = {
+			FRE_the_old_charter
+		}
+
+		trigger = {
+			stability = 1
+			prestige = 20
+		}
+
+		effect = {
+			change_government_reform_progress = 75
+			add_country_modifier = {
+				name = mission_fre_elected_chiefs
+				duration = 7300
+			}
+		}
+	}
+
+	FRE_fredonian_free_state = {
+		icon = mission_government_ruins
+		position = 3
+
+		required_missions = {
+			FRE_elected_chiefs
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = FRE_FREE_STATE_TT
+				government = republic
+				is_subject = no
+			}
+		}
+
+		effect = {
+			add_prestige = 20
+			add_country_modifier = {
+				name = mission_fre_free_state
+				duration = -1
+			}
+		}
+	}
+}

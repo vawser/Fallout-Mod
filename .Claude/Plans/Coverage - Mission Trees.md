@@ -1,11 +1,12 @@
 # Coverage - Mission Trees
 
-Generated 2026-12-11 18:42 by `.Claude/Tools/CoverageReport` (see its README). Do not edit by hand.
+Generated 2026-12-11 19:34 by `.Claude/Tools/CoverageReport` (see its README). Do not edit by hand.
 Pack and class are suggestions from the rules in the tool; the roadmap (`Brainstorm - Mission Trees.md` §3.1–3.2) is the authority.
 
 - Tags: **354** (242 on the map at 2290.1.1, 112 formable/releasable).
-- With their own tree: **16**.
+- With their own tree: **34**.
 - Classes on the map: Class 1 **13**, Class 2 **54**, Class 3 **175**.
+- Generic fallback: every unique-tree potential is listed in `has_unique_mission_tree`.
 
 ## By pack
 
@@ -14,8 +15,8 @@ Pack and class are suggestions from the rules in the tool; the roadmap (`Brainst
 | -- Not on the map at start | 61 | 0 | 0 / 0 / 0 | 0 |
 | 01 Mojave War | 2 | 2 | 2 / 0 / 0 | 2 |
 | 02 Mojave | 20 | 13 | 2 / 2 / 9 | 13 |
-| 03 Arizona | 8 | 8 | 0 / 5 / 3 | 0 |
-| 04 Zion | 8 | 8 | 0 / 3 / 5 | 0 |
+| 03 Arizona | 10 | 10 | 0 / 6 / 4 | 10 |
+| 04 Zion | 8 | 8 | 0 / 3 / 5 | 8 |
 | 04b Great Basin | 10 | 10 | 0 / 4 / 6 | 0 |
 | 05 Core California | 7 | 6 | 2 / 0 / 4 | 0 |
 | 05/06 California (formable/releasable) | 39 | 0 | 0 / 0 / 0 | 0 |
@@ -31,7 +32,7 @@ Pack and class are suggestions from the rules in the tool; the roadmap (`Brainst
 | 10 Deep South | 16 | 15 | 0 / 2 / 13 | 0 |
 | 10 East Coast | 14 | 14 | 0 / 6 / 8 | 0 |
 | 10 Mexico | 9 | 9 | 1 / 3 / 5 | 0 |
-| 10 Mountain West | 19 | 19 | 0 / 6 / 13 | 0 |
+| 10 Mountain West | 17 | 17 | 0 / 5 / 12 | 0 |
 | 10 Pacific Northwest | 8 | 8 | 0 / 4 / 4 | 0 |
 | 10 Plains | 15 | 15 | 1 / 1 / 13 | 0 |
 | 10 Southeast | 14 | 14 | 0 / 0 / 14 | 0 |
@@ -114,8 +115,8 @@ Pack and class are suggestions from the rules in the tool; the roadmap (`Brainst
 
 | Tag | Name | Capital | Region | Tech | Government | Provinces | Class | Tree |
 |---|---|---|---|---|---|---|---|---|
-| NVG | New Vegas | 1200 New Vegas | nevada | tech_new_vegas | new_vegas_reform | 21 | 1 | New Vegas |
-| GRK | Great Khans | 1364 Frogwhip | utah | tech_great_khan | great_khan_reform | 10 | 1 | Great Khans |
+| NVG | New Vegas | 1200 New Vegas | nevada | tech_new_vegas | new_vegas_reform | 21 | 1 | New Vegas, New Vegas - House Ascendant, New Vegas - House Endures |
+| GRK | Great Khans | 1364 Frogwhip | utah | tech_great_khan | great_khan_reform | 10 | 1 | Great Khans, Great Khans - Khan Confederacy, Great Khans - New Homeland |
 | DRG | Desert Rangers | 78 Colnett | baja_california | tech_ncr | militia_reform | 9 | 2 | Desert Rangers |
 | FIE | Fiends | 1943 Fenner | california | tech_raider | raider_reform | 9 | 2 | Fiends |
 | MCT | Mojave Chapter | 1210 Hidden Valley | nevada | tech_bos | brotherhood_reform | 6 | 3 | Mojave Chapter |
@@ -139,27 +140,29 @@ Pack and class are suggestions from the rules in the tool; the roadmap (`Brainst
 
 | Tag | Name | Capital | Region | Tech | Government | Provinces | Class | Tree |
 |---|---|---|---|---|---|---|---|---|
-| SUN | Sun Dogs | 1251 Buena Vista | colorado | tech_tribal | tribe_reform | 11 | 2 |  |
-| TWH | Twisted Hairs | 1443 Pecan | arizona | tech_tribal | tribe_reform | 10 | 2 |  |
-| SOJ | Sons of Jupiter | 1491 The Circle | arizona | tech_raider | autocracy_reform | 9 | 2 |  |
-| KAI | Kiababs | 358 Las Cruces | new_mexico | tech_tribal | tribe_reform | 7 | 2 |  |
-| RID | Ridgers | 335 Santa Fe | new_mexico | tech_tribal | tribe_reform | 7 | 2 |  |
-| BKF | Blackfoot | 352 Tucson | arizona | tech_tribal | tribe_reform | 6 | 3 |  |
-| HAN | Hangdogs | 492 Fort Apache | arizona | tech_tribal | tribe_reform | 6 | 3 |  |
-| FRE | Fredonians | 129 Camp Verde | arizona | tech_tribal | tribe_reform | 5 | 3 |  |
+| SUN | Sun Dogs | 1251 Buena Vista | colorado | tech_tribal | tribe_reform | 11 | 2 | Sun Dogs |
+| HID | Hidebarks | 362 Silver City | new_mexico | tech_tribal | tribe_reform | 10 | 2 | Hidebarks |
+| TWH | Twisted Hairs | 1443 Pecan | arizona | tech_tribal | tribe_reform | 10 | 2 | Twisted Hairs |
+| SOJ | Sons of Jupiter | 1491 The Circle | arizona | tech_raider | autocracy_reform | 9 | 2 | Sons of Jupiter |
+| KAI | Kiababs | 358 Las Cruces | new_mexico | tech_tribal | tribe_reform | 7 | 2 | Kaibabs |
+| RID | Ridgers | 335 Santa Fe | new_mexico | tech_tribal | tribe_reform | 7 | 2 | Ridgers |
+| BKF | Blackfoot | 352 Tucson | arizona | tech_tribal | tribe_reform | 6 | 3 | Blackfoot |
+| HAN | Hangdogs | 492 Fort Apache | arizona | tech_tribal | tribe_reform | 6 | 3 | Hangdogs |
+| FRE | Fredonians | 129 Camp Verde | arizona | tech_tribal | tribe_reform | 5 | 3 | Fredonians |
+| MAL | Malpais | 882 Mescalero | new_mexico | tech_tribal | tribe_reform | 4 | 3 | Malpais |
 
 ## 04 Zion
 
 | Tag | Name | Capital | Region | Tech | Government | Provinces | Class | Tree |
 |---|---|---|---|---|---|---|---|---|
-| BRK | Bear Kin | 58 Bitter Creek | utah | tech_tribal | tribe_reform | 8 | 2 |  |
-| EHT | 80s | 102 Charleston | utah | tech_raider | raider_reform | 8 | 2 |  |
-| CLI | Caliente | 560 Caliente | utah | tech_wastelander | commune_reform | 7 | 2 |  |
-| DED | Dead Horses | 1214 Zion Canyon | utah | tech_tribal | tribe_reform | 6 | 3 |  |
-| BKA | Black Arrow | 330 Glenwood Springs | utah | tech_tribal | tribe_reform | 5 | 3 |  |
-| RPC | Ripclaw | 52 Eureka | utah | tech_raider | raider_reform | 4 | 3 |  |
-| WLS | White Legs | 111 Alamo | utah | tech_tribal | tribe_reform | 4 | 3 |  |
-| SOR | Sorrows | 1254 Parump | utah | tech_tribal | tribe_reform | 3 | 3 |  |
+| BRK | Bear Kin | 58 Bitter Creek | utah | tech_tribal | tribe_reform | 8 | 2 | Bear Kin |
+| EHT | 80s | 102 Charleston | utah | tech_raider | raider_reform | 8 | 2 | 80s |
+| CLI | Caliente | 560 Caliente | utah | tech_wastelander | commune_reform | 7 | 2 | Caliente |
+| DED | Dead Horses | 1214 Zion Canyon | utah | tech_tribal | tribe_reform | 6 | 3 | Dead Horses |
+| BKA | Black Arrow | 330 Glenwood Springs | utah | tech_tribal | tribe_reform | 5 | 3 | Black Arrow |
+| RPC | Ripclaw | 52 Eureka | utah | tech_raider | raider_reform | 4 | 3 | Ripclaw |
+| WLS | White Legs | 111 Alamo | utah | tech_tribal | tribe_reform | 4 | 3 | White Legs |
+| SOR | Sorrows | 1254 Parump | utah | tech_tribal | tribe_reform | 3 | 3 | Sorrows |
 
 ## 04b Great Basin
 
@@ -420,7 +423,6 @@ Pack and class are suggestions from the rules in the tool; the roadmap (`Brainst
 | Tag | Name | Capital | Region | Tech | Government | Provinces | Class | Tree |
 |---|---|---|---|---|---|---|---|---|
 | DTC | Deathclaw Cabal | 364 Roswell | new_mexico | tech_deathclaw | swarm_reform | 10 | 2 |  |
-| HID | Hidebarks | 362 Silver City | new_mexico | tech_tribal | tribe_reform | 10 | 2 |  |
 | CIP | Ciphers | 1258 Mesa Verde | colorado | tech_wastelander | settlement_reform | 8 | 2 |  |
 | DOH | Daughters of Hecate | 55 Henry Mountains | colorado | tech_tribal | tribe_reform | 7 | 2 |  |
 | IRB | Ironbow | 1253 Box Elder | idaho | tech_tribal | tribe_reform | 7 | 2 |  |
@@ -435,7 +437,6 @@ Pack and class are suggestions from the rules in the tool; the roadmap (`Brainst
 | IRR | Iron Rivers | 889 Canyon City | colorado | tech_tribal | tribe_reform | 5 | 3 |  |
 | SNA | Snajan | 463 Mali | wyoming | tech_tribal | tribe_reform | 5 | 3 |  |
 | BMO | Montana Chapter | 1352 Lumano | montana | tech_bos | brotherhood_reform | 4 | 3 |  |
-| MAL | Malpais | 882 Mescalero | new_mexico | tech_tribal | tribe_reform | 4 | 3 |  |
 | SCB | Scorpions Bite | 56 Lake City | colorado | tech_tribal | tribe_reform | 3 | 3 |  |
 | TWM | Twin Mothers | 337 Farmington | colorado | tech_tribal | commune_reform | 3 | 3 |  |
 

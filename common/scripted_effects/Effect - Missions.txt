@@ -277,3 +277,97 @@ add_mission_role = {
     }
     swap_non_generic_missions = yes
 }
+
+#--------------------------------------
+# Arizona pack: resist-or-submit columns (design: Design - Mission Trees - Arizona Pack.md section 3)
+#--------------------------------------
+# Tier 1. A Legion subject gets its tribe's choice event (fallout_mission_arizona_pack.$EVENT$);
+# anyone else is on the free path.
+az_tribe_choice = {
+    if = {
+        limit = { is_subject = yes overlord = { is_mojave_legion = yes } }
+        country_event = { id = fallout_mission_arizona_pack.$EVENT$ }
+    }
+    else = {
+        custom_tooltip = AZ_ALREADY_FREE_TT
+        set_country_flag = az_free
+        set_country_flag = az_independent
+        add_stability = 1
+    }
+}
+
+# Resist tier 2: ask the NCR for arms (fallout_mission_hooks.16).
+az_send_ncr_arms = {
+    custom_tooltip = HOOK_OFFER_SENT_TT
+    hidden_effect = {
+        random_country = {
+            limit = {
+                is_mojave_ncr = yes
+                NOT = { war_with = ROOT }
+            }
+            country_event = { id = fallout_mission_hooks.16 }
+        }
+    }
+}
+
+# Submit tier 3: ask the Legion for a rival tribe's land (fallout_mission_arizona_pack.2).
+az_ask_favour = {
+    custom_tooltip = AZ_ASK_FAVOUR_TT
+    overlord = { country_event = { id = fallout_mission_arizona_pack.2 } }
+}
+
+# Resist tier 3: break free, raise the first rising's flag, call the Council of Tribes (hooks.17).
+az_the_rising = {
+    if = {
+        limit = { is_subject = yes }
+        grant_independence = yes
+    }
+    if = {
+        limit = { NOT = { has_country_flag = az_independent } }
+        set_country_flag = az_independent
+    }
+    if = {
+        limit = { NOT = { has_global_flag = hook_arizona_rising } }
+        set_global_flag = hook_arizona_rising
+    }
+    custom_tooltip = AZ_COUNCIL_SENT_TT
+    hidden_effect = {
+        every_country = {
+            limit = {
+                is_arizona_tribe = yes
+                NOT = { tag = ROOT }
+                is_subject = no
+                NOT = { war_with = ROOT }
+            }
+            country_event = { id = fallout_mission_hooks.17 }
+        }
+    }
+}
+
+#--------------------------------------
+# Zion pack (.Claude/Plans/Design - Mission Trees - Zion Pack.md)
+#--------------------------------------
+
+# The Zion Canyon flashpoint changes hands. TAG is DED or WLS.
+zion_canyon_won = {
+    clr_global_flag = flashpoint_zion_canyon_DED
+    clr_global_flag = flashpoint_zion_canyon_WLS
+    set_flashpoint_winner = { NAME = zion_canyon TAG = $TAG$ }
+}
+
+# A Unified Zion: form the Zion Confederacy (X09). ROLE (dead_horses, white_legs or sorrows)
+# keeps the nation's mission tree after the tag change.
+zion_form_confederacy = {
+    add_country_modifier = {
+        name = mission_role_$ROLE$
+        duration = -1
+    }
+    change_tag = X09
+    apply_tag_switch_effect = yes
+    set_government_rank = 2
+    set_global_flag = hook_zion_confederacy
+    add_country_modifier = {
+        name = mission_zion_confederacy
+        duration = -1
+    }
+}

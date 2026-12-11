@@ -1,0 +1,391 @@
+#--------------------------------------
+# 80s - The Old Base (Class 2, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Zion Pack.md, section 4.2
+# Events: fallout_mission_zion_pack.11; schematic roll in EHT_hangar_salvage.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Old Base
+#--------------------------------------
+fallout_eht_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = EHT
+	}
+
+	has_country_shield = yes
+
+	EHT_hill_air_force_base = {
+		icon = mission_hangers
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			60 = {
+				owned_by = ROOT
+				development = 6
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 60
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_eht_hill_air_force_base
+				duration = 7300
+			}
+		}
+	}
+
+	EHT_hangar_salvage = {
+		icon = mission_looted_room
+		position = 2
+
+		required_missions = {
+			EHT_hill_air_force_base
+		}
+
+		trigger = {
+			mil_power = 100
+		}
+
+		effect = {
+			add_mil_power = -100
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_global_flag = discovered_schematic_t45_power_armor }
+						NOT = { has_global_flag = discovered_schematic_minigun }
+						NOT = { has_global_flag = discovered_schematic_vertibird }
+					}
+				}
+				custom_tooltip = EHT_HANGAR_SALVAGE_TT
+				random_list = {
+					1 = {
+						trigger = { NOT = { has_global_flag = discovered_schematic_t45_power_armor } }
+						country_event = { id = fallout_schematic.27 }
+					}
+					1 = {
+						trigger = { NOT = { has_global_flag = discovered_schematic_minigun } }
+						country_event = { id = fallout_schematic.14 }
+					}
+					1 = {
+						trigger = { NOT = { has_global_flag = discovered_schematic_vertibird } }
+						country_event = { id = fallout_schematic.12 }
+					}
+				}
+			}
+			else = {
+				add_mil_power = 100
+				add_army_tradition = 10
+			}
+		}
+	}
+
+	EHT_the_flyboys = {
+		icon = mission_crashed_satellite
+		position = 3
+
+		required_missions = {
+			EHT_hangar_salvage
+		}
+
+		trigger = {
+			army_tradition = 15
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_zion_pack.11 }
+		}
+	}
+
+	EHT_the_80s_arsenal = {
+		icon = mission_military_store
+		position = 4
+
+		required_missions = {
+			EHT_the_flyboys
+		}
+
+		trigger = {
+			army_tradition = 30
+			60 = {
+				owned_by = ROOT
+				development = 10
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_eht_80s_arsenal
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Salt Flats Raiders
+#--------------------------------------
+fallout_eht_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = EHT
+	}
+
+	has_country_shield = yes
+
+	EHT_the_salt_flats = {
+		icon = mission_wasteland_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			100 = {
+				owned_by = ROOT
+				development = 6
+			}
+			106 = {
+				owned_by = ROOT
+				development = 5
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 100
+				province_id = 106
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_eht_salt_flats
+				duration = 7300
+			}
+		}
+	}
+
+	EHT_raid_the_settlers = {
+		icon = mission_sacked_caravan
+		position = 2
+
+		required_missions = {
+			EHT_the_salt_flats
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = UTAH_RAID_SETTLERS_TT
+				any_neighbor_country = {
+					war_with = ROOT
+					NOT = { technology_group = tech_raider }
+				}
+			}
+		}
+
+		effect = {
+			add_treasury = 75
+			add_country_modifier = {
+				name = mission_eht_raid_the_settlers
+				duration = 7300
+			}
+		}
+	}
+
+	EHT_kings_of_the_salt_flats = {
+		icon = mission_kings
+		position = 3
+
+		required_missions = {
+			EHT_raid_the_settlers
+		}
+
+		trigger = {
+			num_of_cities = 10
+			stability = 1
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_eht_kings_of_the_salt_flats
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Slaves and Caps
+#--------------------------------------
+fallout_eht_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = EHT
+	}
+
+	has_country_shield = yes
+
+	EHT_slave_pens = {
+		icon = mission_prisoner_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			has_slavery_allowed = yes
+			102 = {
+				owned_by = ROOT
+				development = 9
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 102
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_eht_slave_pens
+				duration = 7300
+			}
+		}
+	}
+
+	EHT_charleston_market = {
+		icon = mission_market
+		position = 2
+
+		required_missions = {
+			EHT_slave_pens
+		}
+
+		trigger = {
+			monthly_income = 6
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_eht_charleston_market
+				duration = 7300
+			}
+		}
+	}
+
+	EHT_the_80s_rule = {
+		icon = mission_raider_4
+		position = 3
+
+		required_missions = {
+			EHT_charleston_market
+		}
+
+		trigger = {
+			has_slavery_allowed = yes
+			stability = 1
+			num_of_cities = 9
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_eht_80s_rule
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Lights of Wendover
+#--------------------------------------
+fallout_eht_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = EHT
+	}
+
+	has_country_shield = yes
+
+	EHT_the_old_casinos = {
+		icon = mission_casino
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			107 = {
+				owned_by = ROOT
+				development = 8
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 107
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_eht_old_casinos
+				duration = 7300
+			}
+		}
+	}
+
+	EHT_wendover_strip = {
+		icon = mission_slot_machine
+		position = 2
+
+		required_missions = {
+			EHT_the_old_casinos
+		}
+
+		trigger = {
+			107 = {
+				owned_by = ROOT
+				development = 12
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 107
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_eht_wendover_strip
+				duration = 7300
+			}
+		}
+	}
+
+	EHT_gamblers_haven = {
+		icon = mission_poker_table
+		position = 3
+
+		required_missions = {
+			EHT_wendover_strip
+		}
+
+		trigger = {
+			monthly_income = 10
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_eht_gamblers_haven
+				duration = -1
+			}
+		}
+	}
+}

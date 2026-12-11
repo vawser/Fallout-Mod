@@ -1,0 +1,567 @@
+#--------------------------------------
+# Arizona pack mission modifiers (design: .Claude/Plans/Design - Mission Trees - Arizona Pack.md)
+#--------------------------------------
+
+#--------------------------------------
+# Shared
+#--------------------------------------
+# fallout_mission_hooks.16 (Arms for the Rising) accepted by the NCR
+mission_az_ncr_arms = {
+    land_morale = 0.10
+    infantry_power = 0.05
+}
+
+#--------------------------------------
+# Sons of Jupiter (missions/Missions - Sons of Jupiter.txt)
+#--------------------------------------
+mission_soj_mars_watches = {
+    discipline = 0.025
+    drill_gain_modifier = 0.20
+}
+mission_soj_champions_of_mars = {
+    leader_land_shock = 1
+    land_morale = 0.05
+}
+mission_soj_tribute_to_the_bull = {
+    reduced_liberty_desire = 10
+    improve_relation_modifier = 0.15
+}
+mission_soj_mars_chosen = {
+    shock_damage = 0.10
+    global_manpower_modifier = 0.10
+}
+mission_soj_pretender_hunters = {
+    global_unrest = -1
+    harsh_treatment_cost = -0.25
+}
+mission_soj_crush_the_rising = {
+    land_morale = 0.10
+}
+mission_soj_hammer_of_caesar = {
+    discipline = 0.05
+    army_tradition_decay = -0.01
+}
+mission_soj_tuba_city = {
+    development_cost = -0.10
+}
+mission_soj_canyon_forts = {
+    defensiveness = 0.20
+}
+mission_soj_masters_of_the_canyon = {
+    hostile_attrition = 1
+    global_tax_modifier = 0.10
+}
+mission_soj_faithful_of_mars = {
+    shock_damage = 0.10
+    land_morale = 0.10
+    prestige = 1
+}
+
+#--------------------------------------
+# Sun Dogs (missions/Missions - Sun Dogs.txt)
+#--------------------------------------
+mission_sun_wardens_of_the_road = {
+    land_morale = 0.05
+    reduced_liberty_desire = 10
+}
+mission_sun_sell_the_passes = {
+    army_tradition_decay = -0.01
+    global_tax_modifier = 0.05
+}
+mission_sun_frontier_levies = {
+    global_manpower_modifier = 0.15
+}
+mission_sun_over_the_bull = {
+    land_morale = 0.10
+    global_unrest = -1
+}
+mission_sun_high_plains = {
+    defensiveness = 0.15
+}
+mission_sun_dogs_of_the_legion = {
+    discipline = 0.05
+    shock_damage = 0.05
+}
+mission_sun_free_sun_dogs = {
+    land_morale = 0.10
+    global_unrest = -1
+    prestige = 1
+}
+mission_sun_colorado_springs = {
+    development_cost = -0.10
+}
+mission_sun_raton_pass = {
+    defensiveness = 0.15
+}
+mission_sun_hold_buena_vista = {
+    defensiveness = 0.25
+    garrison_size = 0.25
+}
+mission_sun_old_sun_rites = {
+    stability_cost_modifier = -0.10
+    global_unrest = -1
+}
+mission_sun_sun_dancers = {
+    land_morale = 0.10
+}
+mission_sun_children_of_the_sun = {
+    global_unrest = -1
+    stability_cost_modifier = -0.10
+}
+mission_sun_elk_city = {
+    trade_efficiency = 0.05
+}
+mission_sun_trade_east = {
+    trade_efficiency = 0.10
+}
+mission_sun_sun_dog_riders = {
+    cavalry_power = 0.10
+    movement_speed = 0.10
+}
+
+#--------------------------------------
+# Twisted Hairs (missions/Missions - Twisted Hairs.txt)
+#--------------------------------------
+mission_twh_ferry_the_legion = {
+    reduced_liberty_desire = 10
+    trade_efficiency = 0.05
+}
+mission_twh_burn_the_ferries = {
+    defensiveness = 0.15
+    land_morale = 0.05
+}
+mission_twh_river_levies = {
+    global_manpower_modifier = 0.15
+}
+mission_twh_the_river_rises = {
+    land_morale = 0.10
+    global_unrest = -1
+}
+mission_twh_river_held = {
+    defensiveness = 0.15
+}
+mission_twh_hairs_of_the_bull = {
+    discipline = 0.05
+    trade_efficiency = 0.05
+}
+mission_twh_free_river_people = {
+    trade_efficiency = 0.10
+    land_morale = 0.05
+    prestige = 1
+}
+mission_twh_havasu_city = {
+    development_cost = -0.10
+}
+mission_twh_river_crossings = {
+    defensiveness = 0.15
+    trade_efficiency = 0.05
+}
+mission_twh_masters_of_the_river = {
+    trade_efficiency = 0.10
+    defensiveness = 0.15
+}
+mission_twh_elders_council = {
+    stability_cost_modifier = -0.10
+}
+mission_twh_hairs_remember = {
+    global_unrest = -1
+    prestige = 1
+}
+mission_twh_yutansi_ruins = {
+    global_trade_goods_size_modifier = 0.10
+}
+mission_twh_pre_war_arms = {
+    infantry_power = 0.10
+}
+
+#--------------------------------------
+# Kaibabs (missions/Missions - Kaibabs.txt)
+#--------------------------------------
+mission_kai_grain_for_the_legion = {
+    reduced_liberty_desire = 10
+    global_tax_modifier = 0.05
+}
+mission_kai_hide_the_harvest = {
+    global_tax_modifier = 0.10
+    land_morale = 0.05
+}
+mission_kai_harvest_levies = {
+    global_manpower_modifier = 0.15
+}
+mission_kai_hungry_bull = {
+    land_morale = 0.10
+    global_unrest = -1
+}
+mission_kai_desert_held = {
+    defensiveness = 0.15
+}
+mission_kai_breadbasket_of_caesar = {
+    global_trade_goods_size_modifier = 0.15
+    discipline = 0.025
+}
+mission_kai_free_kaibabs = {
+    global_trade_goods_size_modifier = 0.10
+    land_morale = 0.05
+    prestige = 1
+}
+mission_kai_las_cruces = {
+    development_cost = -0.10
+}
+mission_kai_rio_grande_fields = {
+    global_trade_goods_size_modifier = 0.10
+}
+mission_kai_breadbasket = {
+    global_trade_goods_size_modifier = 0.10
+    global_manpower_modifier = 0.10
+}
+mission_kai_the_hunt = {
+    cavalry_power = 0.10
+}
+mission_kai_trackers = {
+    land_morale = 0.05
+    movement_speed = 0.10
+}
+mission_kai_ghosts_of_the_desert = {
+    hostile_attrition = 1
+    defensiveness = 0.10
+}
+mission_kai_mexican_traders = {
+    trade_efficiency = 0.10
+}
+mission_kai_old_highway = {
+    trade_efficiency = 0.05
+    movement_speed = 0.10
+}
+mission_kai_gate_to_mexico = {
+    trade_efficiency = 0.10
+    land_morale = 0.05
+}
+
+#--------------------------------------
+# Ridgers (missions/Missions - Ridgers.txt)
+#--------------------------------------
+mission_rid_legion_garrison = {
+    reduced_liberty_desire = 10
+    garrison_size = 0.20
+}
+mission_rid_close_the_gates = {
+    defensiveness = 0.20
+}
+mission_rid_city_levies = {
+    global_manpower_modifier = 0.15
+}
+mission_rid_santa_fe_rises = {
+    land_morale = 0.10
+    global_unrest = -1
+}
+mission_rid_ridge_held = {
+    defensiveness = 0.15
+}
+mission_rid_gatekeepers_of_the_east = {
+    defensiveness = 0.15
+    discipline = 0.025
+}
+mission_rid_free_ridgers = {
+    defensiveness = 0.15
+    global_tax_modifier = 0.10
+    prestige = 1
+}
+mission_rid_old_capital = {
+    development_cost = -0.10
+    global_tax_modifier = 0.05
+}
+mission_rid_albuquerque = {
+    defensiveness = 0.10
+}
+mission_rid_santa_fe_stands = {
+    defensiveness = 0.20
+    garrison_size = 0.25
+    prestige = 1
+}
+mission_rid_drumhill_beacon = {
+    global_unrest = -1
+}
+mission_rid_ridge_line = {
+    defensiveness = 0.15
+}
+mission_rid_unbroken = {
+    land_morale = 0.10
+    garrison_size = 0.20
+}
+mission_rid_oxenmine = {
+    global_trade_goods_size_modifier = 0.10
+}
+mission_rid_nails_scrapheap = {
+    production_efficiency = 0.10
+}
+mission_rid_ridger_steel = {
+    production_efficiency = 0.10
+    infantry_power = 0.05
+}
+
+#--------------------------------------
+# Hidebarks (missions/Missions - Hidebarks.txt)
+#--------------------------------------
+mission_hid_hides_for_legionaries = {
+    reduced_liberty_desire = 10
+    global_tax_modifier = 0.05
+}
+mission_hid_arm_the_hills = {
+    land_morale = 0.05
+    defensiveness = 0.10
+}
+mission_hid_hill_levies = {
+    global_manpower_modifier = 0.15
+}
+mission_hid_silver_rising = {
+    land_morale = 0.10
+    global_unrest = -1
+}
+mission_hid_hills_held = {
+    defensiveness = 0.15
+}
+mission_hid_legions_smiths = {
+    infantry_power = 0.10
+    reduced_liberty_desire = 10
+}
+mission_hid_free_hidebarks = {
+    infantry_power = 0.10
+    land_morale = 0.05
+    prestige = 1
+}
+mission_hid_old_mines = {
+    global_trade_goods_size_modifier = 0.10
+}
+mission_hid_silver_and_crystal = {
+    global_tax_modifier = 0.10
+}
+mission_hid_silver_wealth = {
+    global_trade_goods_size_modifier = 0.10
+    global_tax_modifier = 0.05
+}
+mission_hid_hidebark_armour = {
+    infantry_power = 0.05
+}
+mission_hid_hidebark_armour_for_legion = {
+    infantry_power = 0.05
+}
+mission_hid_bark_armour = {
+    infantry_power = 0.05
+    land_morale = 0.05
+}
+mission_hid_hidebark_warband = {
+    discipline = 0.05
+}
+mission_hid_alpine = {
+    defensiveness = 0.10
+}
+mission_hid_flamelash_burstcut = {
+    development_cost = -0.10
+}
+mission_hid_hills_that_fight = {
+    defensiveness = 0.15
+    hostile_attrition = 1
+}
+
+#--------------------------------------
+# Blackfoot (missions/Missions - Blackfoot.txt)
+#--------------------------------------
+mission_bkf_the_bulls_god = {
+    reduced_liberty_desire = 10
+    land_morale = 0.05
+}
+mission_bkf_ancestors_war = {
+    land_morale = 0.10
+}
+mission_bkf_spirit_levies = {
+    global_manpower_modifier = 0.15
+}
+mission_bkf_spirit_rising = {
+    land_morale = 0.10
+    global_unrest = -1
+}
+mission_bkf_tucson_held = {
+    defensiveness = 0.15
+}
+mission_bkf_blackfoot_legionaries = {
+    discipline = 0.05
+    shock_damage = 0.05
+}
+mission_bkf_free_blackfoot = {
+    land_morale = 0.10
+    stability_cost_modifier = -0.10
+    prestige = 1
+}
+mission_bkf_totem_spirits = {
+    global_unrest = -1
+}
+mission_bkf_spirit_walk = {
+    stability_cost_modifier = -0.10
+}
+mission_bkf_voice_of_the_ancestors = {
+    global_unrest = -1
+    prestige = 1
+}
+mission_bkf_old_tucson = {
+    development_cost = -0.10
+}
+mission_bkf_tombstone = {
+    global_tax_modifier = 0.10
+}
+mission_bkf_southern_road = {
+    trade_efficiency = 0.10
+    defensiveness = 0.10
+}
+
+#--------------------------------------
+# Hangdogs (missions/Missions - Hangdogs.txt)
+#--------------------------------------
+mission_han_war_dogs_for_legion = {
+    shock_damage = 0.05
+}
+mission_han_mongrels_for_the_legion = {
+    reduced_liberty_desire = 10
+    shock_damage = 0.05
+}
+mission_han_turn_the_hounds = {
+    shock_damage = 0.05
+    land_morale = 0.05
+}
+mission_han_pack_levies = {
+    global_manpower_modifier = 0.15
+}
+mission_han_pack_breaks_loose = {
+    land_morale = 0.10
+    global_unrest = -1
+}
+mission_han_hills_held = {
+    defensiveness = 0.15
+}
+mission_han_hounds_of_caesar = {
+    shock_damage = 0.10
+    discipline = 0.025
+}
+mission_han_free_hangdogs = {
+    shock_damage = 0.10
+    land_morale = 0.05
+    prestige = 1
+}
+mission_han_apache_hills = {
+    development_cost = -0.10
+}
+mission_han_the_pack = {
+    shock_damage = 0.10
+}
+mission_han_hangdog_hunters = {
+    hostile_attrition = 1
+    army_tradition_decay = -0.01
+}
+mission_han_fort_apache = {
+    defensiveness = 0.15
+}
+mission_han_tena_and_silveri = {
+    global_tax_modifier = 0.10
+}
+mission_han_mountain_refuge = {
+    defensiveness = 0.15
+    garrison_size = 0.20
+}
+
+#--------------------------------------
+# Fredonians (missions/Missions - Fredonians.txt)
+#--------------------------------------
+mission_fre_slaves_for_the_fields = {
+    reduced_liberty_desire = 10
+    global_tax_modifier = 0.05
+}
+mission_fre_charter_underground = {
+    global_unrest = -1
+    land_morale = 0.05
+}
+mission_fre_valley_levies = {
+    global_manpower_modifier = 0.15
+}
+mission_fre_fredonia_rises = {
+    land_morale = 0.10
+    global_unrest = -1
+}
+mission_fre_valley_held = {
+    defensiveness = 0.15
+}
+mission_fre_fredonian_legionaries = {
+    discipline = 0.05
+    global_manpower_modifier = 0.10
+}
+mission_fre_free_fredonia = {
+    stability_cost_modifier = -0.10
+    global_tax_modifier = 0.10
+    prestige = 1
+}
+mission_fre_camp_verde = {
+    development_cost = -0.10
+}
+mission_fre_verde_passage = {
+    global_trade_goods_size_modifier = 0.10
+}
+mission_fre_fredonian_granary = {
+    global_trade_goods_size_modifier = 0.10
+    global_manpower_modifier = 0.10
+}
+mission_fre_elected_chiefs = {
+    stability_cost_modifier = -0.10
+}
+mission_fre_free_state = {
+    global_tax_modifier = 0.10
+    prestige = 1
+    improve_relation_modifier = 0.15
+}
+
+#--------------------------------------
+# Malpais (missions/Missions - Malpais.txt)
+#--------------------------------------
+mission_mal_watch_for_caesar = {
+    reduced_liberty_desire = 10
+    defensiveness = 0.10
+}
+mission_mal_smugglers_road = {
+    trade_efficiency = 0.10
+}
+mission_mal_badland_levies = {
+    global_manpower_modifier = 0.15
+}
+mission_mal_badlands_rising = {
+    land_morale = 0.10
+    global_unrest = -1
+}
+mission_mal_border_held = {
+    defensiveness = 0.15
+}
+mission_mal_malpais_legionaries = {
+    discipline = 0.05
+    hostile_attrition = 1
+}
+mission_mal_free_malpais = {
+    hostile_attrition = 1
+    land_morale = 0.05
+    prestige = 1
+}
+mission_mal_the_pass = {
+    development_cost = -0.10
+}
+mission_mal_antelope_wells = {
+    defensiveness = 0.15
+}
+mission_mal_gate_of_the_south = {
+    trade_efficiency = 0.10
+    global_tax_modifier = 0.05
+}
+mission_mal_badlands_hideouts = {
+    defensiveness = 0.15
+}
+mission_mal_ambushers = {
+    land_morale = 0.10
+}
+mission_mal_nobody_crosses = {
+    hostile_attrition = 2
+    defensiveness = 0.15
+}

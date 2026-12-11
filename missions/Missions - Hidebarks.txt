@@ -1,0 +1,458 @@
+#--------------------------------------
+# Hidebarks - The Silver Hills (Class 2, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Arizona Pack.md, section 4.5
+# Column 1 is the tribe's resist-or-submit column (design section 3): the branch is chosen by
+# fallout_mission_arizona_pack.14 and read with az_submit_path / az_resist_path (else: free).
+# Events: fallout_mission_arizona_pack.14, .34.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Armour for Whom? (resist or submit)
+#--------------------------------------
+fallout_hid_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = HID
+	}
+
+	has_country_shield = yes
+
+	HID_armour_for_whom = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			is_at_war = no
+		}
+
+		effect = {
+			az_tribe_choice = { EVENT = 14 }
+		}
+	}
+
+	# Submit: Hides for Legionaries. Resist: Arm the Hills. Free: Hill Levies.
+	HID_hides_and_arms = {
+		icon = mission_workshop_clutter
+		position = 2
+
+		required_missions = {
+			HID_armour_for_whom
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_2_TT
+					army_size = 10
+					army_tradition = 10
+				}
+				army_professionalism = 0.1
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_2_TT
+					army_tradition = 20
+					capital_scope = { fort_level = 1 }
+				}
+				owns = 1458
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_2_TT
+					army_size = 12
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_liberty_desire = -10
+				add_country_modifier = {
+					name = mission_hid_hides_for_legionaries
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_send_ncr_arms = yes
+				add_country_modifier = {
+					name = mission_hid_arm_the_hills
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_hid_hill_levies
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# Submit: Armourers of the Bull. Resist: The Silver Rising. Free: Hold the Hills.
+	HID_silver_and_bull = {
+		icon = mission_legion_cross
+		position = 3
+
+		required_missions = {
+			HID_hides_and_arms
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_3_TT
+					overlord = { has_opinion = { who = ROOT value = 150 } }
+				}
+				treasury = 150
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_3_TT
+					az_can_rise = yes
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_3_TT
+					NOT = {
+						any_province = {
+							is_core = ROOT
+							NOT = { owned_by = ROOT }
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_treasury = -150
+				overlord = { add_treasury = 150 }
+				az_ask_favour = yes
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_the_rising = yes
+				add_country_modifier = {
+					name = mission_hid_silver_rising
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_hid_hills_held
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# End of the column. Submit: The Legion's Smiths. Resist or free: Free Hidebarks.
+	HID_hidebark_path = {
+		icon = mission_legion_fire
+		position = 4
+
+		required_missions = {
+			HID_silver_and_bull
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_4_TT
+					num_of_owned_provinces_with = {
+						value = 3
+						has_any_legion_pop = yes
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_4_TT
+					az_free_tribe_secure = yes
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				set_country_flag = az_legionised
+				add_country_modifier = {
+					name = mission_hid_legions_smiths
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_hid_free_hidebarks
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Silver City
+#--------------------------------------
+fallout_hid_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = HID
+	}
+
+	has_country_shield = yes
+
+	HID_the_old_mines = {
+		icon = mission_hidden_bunker
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			362 = {
+				owned_by = ROOT
+				development = 10
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 362
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_hid_old_mines
+				duration = 7300
+			}
+		}
+	}
+
+	HID_silver_and_crystal = {
+		icon = mission_looted_room
+		position = 2
+
+		required_missions = {
+			HID_the_old_mines
+		}
+
+		trigger = {
+			1458 = {
+				owned_by = ROOT
+				development = 8
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1458
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_hid_silver_and_crystal
+				duration = 7300
+			}
+		}
+	}
+
+	HID_silver_wealth = {
+		icon = mission_shopkeeper
+		position = 3
+
+		required_missions = {
+			HID_silver_and_crystal
+		}
+
+		trigger = {
+			treasury = 500
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_hid_silver_wealth
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Hide and Bark
+#--------------------------------------
+fallout_hid_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = HID
+	}
+
+	has_country_shield = yes
+
+	HID_hidebark_tanners = {
+		icon = mission_meat
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			mil_power = 50
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_arizona_pack.34 }
+		}
+	}
+
+	HID_bark_armour = {
+		icon = mission_army_barracks
+		position = 2
+
+		required_missions = {
+			HID_hidebark_tanners
+		}
+
+		trigger = {
+			mil_power = 150
+		}
+
+		effect = {
+			add_mil_power = -150
+			add_country_modifier = {
+				name = mission_hid_bark_armour
+				duration = 7300
+			}
+		}
+	}
+
+	HID_hidebark_warband = {
+		icon = mission_raider_4
+		position = 3
+
+		required_missions = {
+			HID_bark_armour
+		}
+
+		trigger = {
+			army_size = 15
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_hid_hidebark_warband
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: The Gila Hills
+#--------------------------------------
+fallout_hid_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = HID
+	}
+
+	has_country_shield = yes
+
+	HID_alpine = {
+		icon = mission_woods_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			363 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 363
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_hid_alpine
+				duration = 7300
+			}
+		}
+	}
+
+	HID_flamelash_and_burstcut = {
+		icon = mission_wasteland_1
+		position = 2
+
+		required_missions = {
+			HID_alpine
+		}
+
+		trigger = {
+			1457 = {
+				owned_by = ROOT
+				development = 6
+			}
+			1459 = {
+				owned_by = ROOT
+				development = 6
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1457
+				province_id = 1459
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_hid_flamelash_burstcut
+				duration = 7300
+			}
+		}
+	}
+
+	HID_hills_that_fight = {
+		icon = mission_valley
+		position = 3
+
+		required_missions = {
+			HID_flamelash_and_burstcut
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 3
+				fort_level = 1
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_hid_hills_that_fight
+				duration = -1
+			}
+		}
+	}
+}

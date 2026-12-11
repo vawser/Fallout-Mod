@@ -1,0 +1,274 @@
+#--------------------------------------
+# Ripclaw - Dugway (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Zion Pack.md, section 4.5
+# Events: fallout_mission_zion_pack.14 (schematic roll or gas weapons).
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Dugway
+#--------------------------------------
+fallout_rpc_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = RPC
+	}
+
+	has_country_shield = yes
+
+	RPC_dugway_proving_ground = {
+		icon = mission_keep_out
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			104 = {
+				owned_by = ROOT
+				development = 6
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 104
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rpc_dugway
+				duration = 7300
+			}
+		}
+	}
+
+	RPC_what_lies_in_the_bunkers = {
+		icon = mission_bunker
+		position = 2
+
+		required_missions = {
+			RPC_dugway_proving_ground
+		}
+
+		trigger = {
+			mil_power = 50
+		}
+
+		effect = {
+			add_mil_power = -50
+			country_event = { id = fallout_mission_zion_pack.14 }
+		}
+	}
+
+	RPC_test_range = {
+		icon = mission_artillery
+		position = 3
+
+		required_missions = {
+			RPC_what_lies_in_the_bunkers
+		}
+
+		trigger = {
+			army_tradition = 20
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rpc_test_range
+				duration = 7300
+			}
+		}
+	}
+
+	RPC_ripclaw_arsenal = {
+		icon = mission_military_store
+		position = 4
+
+		required_missions = {
+			RPC_test_range
+		}
+
+		trigger = {
+			army_tradition = 35
+			104 = {
+				owned_by = ROOT
+				development = 9
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rpc_ripclaw_arsenal
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Provo
+#--------------------------------------
+fallout_rpc_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = RPC
+	}
+
+	has_country_shield = yes
+
+	RPC_take_provo = {
+		icon = mission_street_2
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			341 = {
+				owned_by = ROOT
+				development = 8
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 341
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rpc_provo
+				duration = 7300
+			}
+		}
+	}
+
+	RPC_jiggs = {
+		icon = mission_ranch_2
+		position = 2
+
+		required_missions = {
+			RPC_take_provo
+		}
+
+		trigger = {
+			99 = {
+				owned_by = ROOT
+				development = 6
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 99
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rpc_jiggs
+				duration = 7300
+			}
+		}
+	}
+
+	RPC_lords_of_the_valley = {
+		icon = mission_kings
+		position = 3
+
+		required_missions = {
+			RPC_jiggs
+		}
+
+		trigger = {
+			num_of_cities = 7
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rpc_lords_of_the_valley
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Ripclaw Slavers
+#--------------------------------------
+fallout_rpc_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = RPC
+	}
+
+	has_country_shield = yes
+
+	RPC_slave_raids = {
+		icon = mission_prisoner_2
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = UTAH_RAID_SETTLERS_TT
+				any_neighbor_country = {
+					war_with = ROOT
+					NOT = { technology_group = tech_raider }
+				}
+			}
+		}
+
+		effect = {
+			add_treasury = 50
+			add_country_modifier = {
+				name = mission_rpc_slave_raids
+				duration = 7300
+			}
+		}
+	}
+
+	RPC_slave_markets = {
+		icon = mission_market
+		position = 2
+
+		required_missions = {
+			RPC_slave_raids
+		}
+
+		trigger = {
+			has_slavery_allowed = yes
+			monthly_income = 5
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rpc_slave_markets
+				duration = 7300
+			}
+		}
+	}
+
+	RPC_ripclaw_slavers = {
+		icon = mission_prisoner_1
+		position = 3
+
+		required_missions = {
+			RPC_slave_markets
+		}
+
+		trigger = {
+			has_slavery_allowed = yes
+			army_tradition = 30
+			num_of_cities = 6
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_rpc_ripclaw_slavers
+				duration = -1
+			}
+		}
+	}
+}

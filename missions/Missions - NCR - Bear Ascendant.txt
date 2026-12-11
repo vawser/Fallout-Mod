@@ -661,8 +661,7 @@ fallout_ncr_bear_column_5 = {
 				NOT = {
 					any_country = {
 						is_arizona_tribe = yes
-						is_subject_of_type = tributary_state
-						overlord = { is_mojave_legion = yes }
+						overlord = { is_mojave_legion = yes } # legionary_vassal at start, tributary_state if reclaimed
 					}
 				}
 				num_of_provinces_owned_or_owned_by_subjects_with = {
@@ -720,7 +719,7 @@ fallout_ncr_bear_column_5 = {
 						limit = {
 							is_arizona_tribe = yes
 							NOT = { has_country_modifier = member_of_ncr }
-							NOT = { is_subject_of_type = tributary_state }
+							NOT = { overlord = { is_mojave_legion = yes } }
 							NOT = { war_with = ROOT }
 						}
 						country_event = { id = fallout_mission_hooks.8 }

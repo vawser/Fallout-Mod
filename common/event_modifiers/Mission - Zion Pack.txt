@@ -1,0 +1,417 @@
+#--------------------------------------
+# Zion pack mission modifiers (design: .Claude/Plans/Design - Mission Trees - Zion Pack.md)
+# Generated from a name|title|desc|modifiers spec; loc is in fallout_mission_zion_pack_l_english.yml
+#--------------------------------------
+
+#--------------------------------------
+# Shared (roles keep a tree after a tag change; offers; A Unified Zion)
+#--------------------------------------
+mission_role_dead_horses = {
+    land_morale = 0.025
+}
+mission_role_white_legs = {
+    shock_damage = 0.025
+}
+mission_role_sorrows = {
+    global_unrest = -0.5
+}
+mission_zion_shelter = {
+    defensiveness = 0.10
+    land_morale = 0.05
+}
+mission_zion_confederacy = {
+    global_unrest = -1
+    stability_cost_modifier = -0.10
+    defensiveness = 0.10
+    prestige = 1
+}
+
+#--------------------------------------
+# Dead Horses (missions/Missions - Dead Horses.txt)
+#--------------------------------------
+mission_ded_burned_man = {
+    land_morale = 0.05
+    army_tradition = 0.5
+}
+mission_ded_pruning_knives = {
+    global_trade_goods_size_modifier = 0.10
+    stability_cost_modifier = -0.10
+}
+mission_ded_smite_the_white_legs = {
+    land_morale = 0.10
+    shock_damage = 0.05
+}
+mission_ded_sanctuary_of_zion = {
+    global_unrest = -1
+    development_cost = -0.10
+    defensiveness = 0.15
+}
+mission_ded_wrath_of_the_burned_man = {
+    land_morale = 0.10
+    discipline = 0.05
+    prestige = 1
+}
+mission_ded_canyon_walls = {
+    defensiveness = 0.15
+}
+mission_ded_dead_horse_point = {
+    global_manpower_modifier = 0.10
+}
+mission_ded_zion_passage = {
+    defensiveness = 0.10
+    hostile_attrition = 1
+}
+mission_ded_fish_of_the_virgin = {
+    global_trade_goods_size_modifier = 0.10
+}
+mission_ded_big_water = {
+    development_cost = -0.10
+}
+mission_ded_garden_of_zion = {
+    global_tax_modifier = 0.10
+    development_cost = -0.05
+}
+mission_ded_scouts_to_salt_lake = {
+    colonists = 1
+    range = 0.25
+    global_colonial_growth = 10
+}
+mission_ded_new_canaan_rises = {
+    global_colonial_growth = 15
+    global_tax_modifier = 0.05
+}
+mission_ded_faith_restored = {
+    tolerance_own = 1
+    stability_cost_modifier = -0.10
+    prestige = 1
+}
+
+#--------------------------------------
+# White Legs (missions/Missions - White Legs.txt)
+#--------------------------------------
+mission_wls_caesars_favour = {
+    land_morale = 0.05
+    discipline = 0.025
+}
+mission_wls_no_master = {
+    land_morale = 0.10
+}
+mission_wls_unleashed = {
+    shock_damage = 0.10
+    land_morale = 0.05
+}
+mission_wls_hammer_of_the_legion = {
+    discipline = 0.05
+    shock_damage = 0.10
+    prestige = 1
+}
+mission_wls_no_master_but_war = {
+    land_morale = 0.10
+    shock_damage = 0.10
+    prestige = 1
+}
+mission_wls_into_the_canyon = {
+    land_morale = 0.05
+    movement_speed = 0.10
+}
+mission_wls_zion_canyon_taken = {
+    global_manpower_modifier = 0.10
+}
+mission_wls_burned_the_dead_horses = {
+    land_morale = 0.05
+    global_unrest = -1
+}
+mission_wls_tommy_guns = {
+    fire_damage = 0.10
+}
+mission_wls_wolf_braids = {
+    land_morale = 0.10
+}
+mission_wls_white_legs_way = {
+    shock_damage = 0.10
+    army_tradition_decay = -0.01
+}
+mission_wls_richfield = {
+    development_cost = -0.10
+}
+mission_wls_raid_the_north = {
+    loot_amount = 0.25
+    land_morale = 0.05
+}
+mission_wls_new_hunting_ground = {
+    global_manpower_modifier = 0.15
+    land_forcelimit_modifier = 0.10
+}
+
+#--------------------------------------
+# Sorrows (missions/Missions - Sorrows.txt)
+#--------------------------------------
+mission_sor_gift_of_zion = {
+    global_unrest = -1
+}
+mission_sor_hold_the_gift = {
+    defensiveness = 0.15
+}
+mission_sor_the_long_walk = {
+    development_cost = -0.10
+    global_unrest = -1
+}
+mission_sor_shelter = {
+    global_manpower_modifier = 0.10
+}
+mission_sor_sorrows_no_more = {
+    stability_cost_modifier = -0.15
+    global_tax_modifier = 0.10
+    prestige = 1
+}
+mission_sor_the_aerie = {
+    defensiveness = 0.10
+}
+mission_sor_crystal_springs = {
+    development_cost = -0.10
+}
+mission_sor_hidden_valleys = {
+    hostile_attrition = 1
+    defensiveness = 0.15
+}
+mission_sor_the_father = {
+    stability_cost_modifier = -0.10
+}
+mission_sor_totems = {
+    global_unrest = -1
+}
+mission_sor_faith_of_the_sorrows = {
+    tolerance_own = 1
+    global_unrest = -1
+    prestige = 1
+}
+
+#--------------------------------------
+# Bear Kin (missions/Missions - Bear Kin.txt)
+#--------------------------------------
+mission_brk_bear_kin_totems = {
+    global_unrest = -1
+}
+mission_brk_trial_of_the_bear = {
+    land_morale = 0.05
+    global_manpower_modifier = 0.10
+}
+mission_brk_bear_hunters = {
+    shock_damage = 0.10
+    land_morale = 0.05
+    prestige = 1
+}
+mission_brk_bear_guardians = {
+    defensiveness = 0.20
+    global_unrest = -1
+    prestige = 1
+}
+mission_brk_bitter_creek = {
+    development_cost = -0.10
+}
+mission_brk_cache_valley = {
+    global_tax_modifier = 0.10
+}
+mission_brk_northern_valleys = {
+    development_cost = -0.10
+    global_manpower_modifier = 0.10
+}
+mission_brk_yao_guai_hunt = {
+    land_morale = 0.05
+}
+mission_brk_pelts_for_trade = {
+    trade_efficiency = 0.10
+}
+mission_brk_bear_kin_furs = {
+    global_trade_goods_size_modifier = 0.10
+    trade_efficiency = 0.05
+}
+mission_brk_winter_camps = {
+    defensiveness = 0.10
+    land_attrition = -0.10
+}
+mission_brk_mountain_raiders = {
+    loot_amount = 0.25
+    land_morale = 0.05
+}
+mission_brk_lords_of_the_north = {
+    global_manpower_modifier = 0.15
+    land_forcelimit_modifier = 0.10
+}
+
+#--------------------------------------
+# 80s (missions/Missions - 80s.txt)
+#--------------------------------------
+mission_eht_hill_air_force_base = {
+    global_trade_goods_size_modifier = 0.05
+    fire_damage = 0.05
+}
+mission_eht_flyboys_raids = {
+    movement_speed = 0.15
+    loot_amount = 0.25
+}
+mission_eht_flyboys_trade = {
+    trade_efficiency = 0.10
+}
+mission_eht_80s_arsenal = {
+    fire_damage = 0.10
+    discipline = 0.025
+}
+mission_eht_salt_flats = {
+    movement_speed = 0.10
+}
+mission_eht_raid_the_settlers = {
+    loot_amount = 0.25
+    land_morale = 0.05
+}
+mission_eht_kings_of_the_salt_flats = {
+    global_tax_modifier = 0.10
+    land_morale = 0.05
+}
+mission_eht_slave_pens = {
+    global_tax_modifier = 0.10
+}
+mission_eht_charleston_market = {
+    trade_efficiency = 0.10
+}
+mission_eht_80s_rule = {
+    global_unrest = -1
+    global_manpower_modifier = 0.10
+}
+mission_eht_old_casinos = {
+    global_tax_modifier = 0.10
+}
+mission_eht_wendover_strip = {
+    trade_efficiency = 0.10
+}
+mission_eht_gamblers_haven = {
+    global_tax_modifier = 0.10
+    trade_efficiency = 0.05
+}
+
+#--------------------------------------
+# Caliente (missions/Missions - Caliente.txt)
+#--------------------------------------
+mission_cli_new_sheriff = {
+    global_unrest = -1
+}
+mission_cli_raiders_out = {
+    defensiveness = 0.10
+    global_unrest = -1
+}
+mission_cli_law_in_caliente = {
+    global_unrest = -2
+    stability_cost_modifier = -0.10
+}
+mission_cli_shared_fields = {
+    global_trade_goods_size_modifier = 0.10
+}
+mission_cli_nephi = {
+    development_cost = -0.10
+}
+mission_cli_commune_of_utah = {
+    global_tax_modifier = 0.10
+    stability_cost_modifier = -0.10
+}
+mission_cli_path_of_hate = {
+    defensiveness = 0.15
+}
+mission_cli_jericho = {
+    development_cost = -0.05
+    global_tax_modifier = 0.05
+}
+mission_cli_safe_roads = {
+    trade_efficiency = 0.10
+    global_unrest = -1
+}
+mission_cli_envoys_north = {
+    improve_relation_modifier = 0.15
+}
+mission_cli_shared_watch = {
+    defensiveness = 0.10
+    land_morale = 0.05
+}
+mission_cli_caliente_stands = {
+    improve_relation_modifier = 0.15
+    defensiveness = 0.10
+    prestige = 1
+}
+
+#--------------------------------------
+# Black Arrow (missions/Missions - Black Arrow.txt)
+#--------------------------------------
+mission_bka_hunting_parties = {
+    movement_speed = 0.10
+}
+mission_bka_arrow_storm = {
+    fire_damage = 0.10
+}
+mission_bka_poison_hunters = {
+    fire_damage = 0.10
+    hostile_attrition = 1
+    prestige = 1
+}
+mission_bka_fire_hunters = {
+    fire_damage = 0.15
+    prestige = 1
+}
+mission_bka_hot_springs = {
+    development_cost = -0.10
+}
+mission_bka_duchesne = {
+    global_tax_modifier = 0.10
+}
+mission_bka_healing_waters = {
+    global_manpower_modifier = 0.10
+    reinforce_speed = 0.15
+}
+mission_bka_delta = {
+    defensiveness = 0.15
+}
+mission_bka_railfel = {
+    development_cost = -0.10
+}
+mission_bka_western_slope = {
+    defensiveness = 0.15
+    hostile_attrition = 1
+}
+
+#--------------------------------------
+# Ripclaw (missions/Missions - Ripclaw.txt)
+#--------------------------------------
+mission_rpc_dugway = {
+    fire_damage = 0.05
+}
+mission_rpc_gas_weapons = {
+    fire_damage = 0.10
+    shock_damage = 0.05
+    global_unrest = 1
+}
+mission_rpc_test_range = {
+    discipline = 0.025
+    land_morale = 0.05
+}
+mission_rpc_ripclaw_arsenal = {
+    fire_damage = 0.10
+    discipline = 0.025
+}
+mission_rpc_provo = {
+    global_tax_modifier = 0.10
+}
+mission_rpc_jiggs = {
+    development_cost = -0.10
+}
+mission_rpc_lords_of_the_valley = {
+    global_manpower_modifier = 0.15
+    global_unrest = -1
+}
+mission_rpc_slave_raids = {
+    loot_amount = 0.25
+}
+mission_rpc_slave_markets = {
+    global_tax_modifier = 0.10
+}
+mission_rpc_ripclaw_slavers = {
+    global_tax_modifier = 0.10
+    land_morale = 0.10
+}

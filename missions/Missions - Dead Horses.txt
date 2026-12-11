@@ -1,0 +1,539 @@
+#--------------------------------------
+# Dead Horses - The Burned Man (Class 2 story tree, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Zion Pack.md, sections 3.1 and 3.4
+# Potential: tag DED or role mission_role_dead_horses, so the tree survives forming
+# New Canaan (X06, decision form_new_canann) or the Zion Confederacy (X09, DED_a_unified_zion).
+# Column 1 branches on Joshua Graham's choice: zion.3 (Graham leads) or
+# fallout_mission_zion_pack.1 (he does not) sets ded_war_path or non_combat_ded.
+# Offers: fallout_mission_hooks.18 (war path), .19 (peace path), both to the Sorrows.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Burned Man
+#--------------------------------------
+fallout_ded_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		OR = {
+			tag = DED
+			has_country_modifier = mission_role_dead_horses
+		}
+	}
+
+	has_country_shield = yes
+
+	DED_the_burned_man_comes = {
+		icon = mission_joshua_graham
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DED_BURNED_MAN_TT
+				OR = {
+					has_ruler_modifier = joshua_zion
+					army_tradition = 10
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ded_burned_man
+				duration = 7300
+			}
+		}
+	}
+
+	DED_a_fork_in_the_road = {
+		icon = mission_road
+		position = 2
+
+		required_missions = {
+			DED_the_burned_man_comes
+		}
+
+		trigger = {
+			is_at_war = no
+			stability = 1
+		}
+
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = ded_war_path
+						has_country_flag = non_combat_ded
+					}
+				}
+				custom_tooltip = DED_FORK_CHOSEN_TT
+				add_prestige = 10
+			}
+			else_if = {
+				limit = { has_ruler_modifier = joshua_zion }
+				country_event = { id = zion.3 }
+			}
+			else = {
+				country_event = { id = fallout_mission_zion_pack.1 }
+			}
+		}
+	}
+
+	# War: Smite the White Legs. Peace: Spears into Pruning Knives.
+	DED_the_path_chosen = {
+		icon = mission_zion
+		position = 3
+
+		required_missions = {
+			DED_a_fork_in_the_road
+		}
+
+		trigger = {
+			if = {
+				limit = { has_country_flag = non_combat_ded }
+				custom_trigger_tooltip = {
+					tooltip = DED_PEACE_3_TT
+					1214 = {
+						owned_by = ROOT
+						NOT = { trade_goods = weaponry }
+					}
+				}
+				stability = 1
+			}
+			else_if = {
+				limit = { has_country_flag = ded_war_path }
+				custom_trigger_tooltip = {
+					tooltip = DED_WAR_3_TT
+					OR = {
+						NOT = { exists = WLS }
+						WLS = { is_subject_of = ROOT }
+						war_score_against = {
+							who = WLS
+							value = 25
+						}
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = DED_FORK_PENDING_TT
+					always = no
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = non_combat_ded }
+				add_country_modifier = {
+					name = mission_ded_pruning_knives
+					duration = 7300
+				}
+				custom_tooltip = HOOK_OFFER_SENT_TT
+				every_country = {
+					limit = {
+						is_sorrows_nation = yes
+						NOT = { war_with = ROOT }
+						NOT = { alliance_with = ROOT }
+					}
+					country_event = { id = fallout_mission_hooks.19 }
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_ded_smite_the_white_legs
+					duration = 7300
+				}
+				custom_tooltip = HOOK_OFFER_SENT_TT
+				every_country = {
+					limit = {
+						is_sorrows_nation = yes
+						NOT = { war_with = ROOT }
+						NOT = { alliance_with = ROOT }
+					}
+					country_event = { id = fallout_mission_hooks.18 }
+				}
+			}
+		}
+	}
+
+	DED_zion_defended = {
+		icon = mission_zion_2
+		position = 4
+
+		required_missions = {
+			DED_the_path_chosen
+		}
+
+		trigger = {
+			if = {
+				limit = { has_country_flag = non_combat_ded }
+				custom_trigger_tooltip = {
+					tooltip = DED_PEACE_4_TT
+					is_at_war = no
+					stability = 2
+					NOT = {
+						any_province = {
+							area = zion_area
+							owner = { war_with = ROOT }
+						}
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = DED_WAR_4_TT
+					OR = {
+						NOT = { exists = WLS }
+						WLS = { is_subject_of = ROOT }
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = non_combat_ded }
+				add_country_modifier = {
+					name = mission_ded_sanctuary_of_zion
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_ded_wrath_of_the_burned_man
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Zion Canyon
+#--------------------------------------
+fallout_ded_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		OR = {
+			tag = DED
+			has_country_modifier = mission_role_dead_horses
+		}
+	}
+
+	has_country_shield = yes
+
+	DED_hold_zion_canyon = {
+		icon = mission_barbed_wall
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			1214 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1214
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ded_canyon_walls
+				duration = 7300
+			}
+		}
+	}
+
+	DED_dead_horse_point = {
+		icon = mission_valley
+		position = 2
+
+		required_missions = {
+			DED_hold_zion_canyon
+		}
+
+		trigger = {
+			1406 = {
+				owned_by = ROOT
+				development = 7
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1406
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ded_dead_horse_point
+				duration = 7300
+			}
+		}
+	}
+
+	# Sets the zion_canyon flashpoint for the Dead Horses.
+	DED_zion_passage = {
+		icon = mission_road
+		position = 3
+
+		required_missions = {
+			DED_dead_horse_point
+		}
+
+		trigger = {
+			414 = {
+				owned_by = ROOT
+				development = 7
+			}
+			owns = 1214
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 414
+				province_id = 1214
+			}
+		}
+
+		effect = {
+			zion_canyon_won = { TAG = DED }
+			add_country_modifier = {
+				name = mission_ded_zion_passage
+				duration = -1
+			}
+		}
+	}
+
+	DED_a_unified_zion = {
+		icon = mission_zion
+		position = 4
+
+		required_missions = {
+			DED_zion_passage
+		}
+
+		trigger = {
+			zion_can_unify = yes
+		}
+		provinces_to_highlight = {
+			area = zion_area
+		}
+
+		effect = {
+			zion_form_confederacy = { ROLE = dead_horses }
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The Virgin River
+#--------------------------------------
+fallout_ded_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		OR = {
+			tag = DED
+			has_country_modifier = mission_role_dead_horses
+		}
+	}
+
+	has_country_shield = yes
+
+	# zion.17 and zion.18 turn Zion Canyon into a fishery on the peace path
+	DED_fish_of_the_virgin = {
+		icon = mission_river
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DED_FISH_TT
+				OR = {
+					1214 = {
+						owned_by = ROOT
+						trade_goods = fish
+					}
+					num_of_owned_provinces_with = {
+						value = 2
+						OR = {
+							trade_goods = fish
+							trade_goods = food
+						}
+						development = 7
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ded_fish_of_the_virgin
+				duration = 7300
+			}
+		}
+	}
+
+	DED_big_water = {
+		icon = mission_river_waste
+		position = 2
+
+		required_missions = {
+			DED_fish_of_the_virgin
+		}
+
+		trigger = {
+			126 = {
+				owned_by = ROOT
+				development = 9
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 126
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ded_big_water
+				duration = 7300
+			}
+		}
+	}
+
+	DED_garden_of_zion = {
+		icon = mission_woods_1
+		position = 3
+
+		required_missions = {
+			DED_big_water
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 4
+				development = 8
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ded_garden_of_zion
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: New Canaan
+# Salt Lake (1252) starts uncolonised and Mormon. Forming New Canaan (X06) is the existing
+# decision form_new_canann; it adds mission_role_dead_horses so this tree carries on.
+#--------------------------------------
+fallout_ded_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		OR = {
+			tag = DED
+			has_country_modifier = mission_role_dead_horses
+		}
+	}
+
+	has_country_shield = yes
+
+	DED_scouts_to_salt_lake = {
+		icon = mission_highway
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			is_at_war = no
+			prestige = 15
+		}
+		provinces_to_highlight = {
+			province_id = 1252
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ded_scouts_to_salt_lake
+				duration = 7300
+			}
+		}
+	}
+
+	DED_new_canaan_rises = {
+		icon = mission_government_ruins
+		position = 2
+
+		required_missions = {
+			DED_scouts_to_salt_lake
+		}
+
+		trigger = {
+			owns = 1252
+		}
+		provinces_to_highlight = {
+			province_id = 1252
+		}
+
+		effect = {
+			set_global_flag = hook_zion_new_canaan
+			1252 = {
+				add_base_tax = 1
+				add_base_production = 1
+			}
+			add_country_modifier = {
+				name = mission_ded_new_canaan_rises
+				duration = 7300
+			}
+		}
+	}
+
+	DED_faith_restored = {
+		icon = mission_skeletons_on_pew
+		position = 3
+
+		required_missions = {
+			DED_new_canaan_rises
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DED_FAITH_RESTORED_TT
+				OR = {
+					tag = X06
+					1252 = {
+						owned_by = ROOT
+						religion = mormon
+						development = 12
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1252
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_ded_faith_restored
+				duration = -1
+			}
+		}
+	}
+}

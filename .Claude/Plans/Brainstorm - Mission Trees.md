@@ -185,9 +185,9 @@ formable and releasable tags are listed in the report under their region.
 
 1. **Mojave War** (2): NCR, CAE. *(Trees 1-3 and offer events scripted)*
 2. **Mojave** (13): NVG, GRK, BOO, MCT, JAC, PRI, GDS, NOV, SLN, POW, FIE, DRG, SOU. (RNC moved to Northern California, 2026-12-11.)
-3. **Arizona and the Legion's tribes** (8): SUN, TWH, SOJ, KAI, RID, BKF, HAN, FRE. They get a
+3. **Arizona and the Legion's tribes** (10): SUN, TWH, SOJ, KAI, RID, BKF, HAN, FRE, HID, MAL (HID and MAL moved from Mountain West, 2026-12-11; scripted 2026-12-11: `Design - Mission Trees - Arizona Pack.md`). They get a
    "resist or submit" column tied to the Legion tree.
-4. **Zion** (8): BRK, EHT, CLI, DED, BKA, RPC, WLS, SOR.
+4. **Zion** (8): BRK, EHT, CLI, DED, BKA, RPC, WLS, SOR. Scripted 2026-12-11: `Design - Mission Trees - Zion Pack.md`.
 5. **Great Basin** (10): BCA, BBN, BVS, MOW, NGH, RAD, WTO, SKY, and the Divide's Marked Men
    (GD1, GD2). Northern Nevada raiders and tribes, split off the Mojave pack.
 6. **Core California** (6): FOA, BOS (Lost Hills), NEC, BBR, MAR, SPL, plus SHA and the NCR states
@@ -258,7 +258,7 @@ These no longer stand in for unique trees. They become regional columns or inspi
 1. **Mojave War pack (NCR + CAE)**: Tree 1, Tree 2 (outcome pairs + Cold Front) and Tree 3 (follow-ons) scripted. Built with the shared library, flag convention and act swaps as
    part of it.
 2. **Coverage report tool** (built, see 3.4); pack lists confirmed (3.2).
-3. **Generic fallback** wired to `has_unique_mission_tree`.
+3. **Generic fallback** wired to `has_unique_mission_tree` (done 2026-12-11; the coverage report checks the list).
 4. **Mojave pack** (designed: `Design - Mission Trees - Mojave Pack.md`), then **Arizona tribes**, **Zion** and **Great Basin** (they react to NCR/Legion flags directly).
 5. **Core California** and **Northern California** (react to NCR).
 6. Remaining packs, Class 1 nations first in each.

@@ -867,6 +867,245 @@ country_event = {
         ai_chance = { factor = 50 }
 	}
 }
+# "Arms for the Rising (an Arizona tribe asks the NCR)"
+# Sent by each tribe's resist tier 2 mission (Arizona pack, design section 2.3).
+country_event = {
+	id = fallout_mission_hooks.16
+	title = fallout_mission_hooks.16.title
+	desc = fallout_mission_hooks.16.desc
+    picture = NCR_RANGER_CAMP_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.16 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.16.option.a
+        trigger = { treasury = 150 }
+
+        set_global_flag = hook_tribes_arms_accepted
+        clr_global_flag = hook_tribes_arms_refused
+        add_treasury = -150
+        every_country = {
+            limit = { is_mojave_legion = yes }
+            ROOT = {
+                add_casus_belli = {
+                    target = PREV
+                    type = cb_border_war
+                    months = 120
+                }
+            }
+        }
+        FROM = {
+            add_treasury = 150
+            add_country_modifier = {
+                name = mission_az_ncr_arms
+                duration = 3650
+            }
+            country_event = { id = fallout_mission_hooks.90 }
+        }
+
+        ai_chance = {
+            factor = 60
+            modifier = {
+                factor = 2
+                any_country = {
+                    is_mojave_legion = yes
+                    war_with = ROOT
+                }
+            }
+            modifier = {
+                factor = 0
+                NOT = { treasury = 300 }
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.16.option.b
+
+        set_global_flag = hook_tribes_arms_refused
+        FROM = {
+            add_army_tradition = 5
+            country_event = { id = fallout_mission_hooks.91 }
+        }
+
+        ai_chance = { factor = 40 }
+	}
+}
+
+# "Council of Tribes (a risen Arizona tribe asks the other free tribes)"
+# Sent by each tribe's resist tier 3 mission (Arizona pack, design section 2.3).
+country_event = {
+	id = fallout_mission_hooks.17
+	title = fallout_mission_hooks.17.title
+	desc = fallout_mission_hooks.17.desc
+    picture = ENCAMPMENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.17 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.17.option.a
+
+        set_global_flag = hook_tribes_council_accepted
+        clr_global_flag = hook_tribes_council_refused
+        set_global_flag = hook_arizona_tribal_council
+        create_alliance = FROM
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 70
+            modifier = {
+                factor = 0
+                OR = {
+                    war_with = FROM
+                    is_subject = yes
+                }
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.17.option.b
+
+        set_global_flag = hook_tribes_council_refused
+        FROM = {
+            add_opinion = {
+                who = ROOT
+                modifier = insulted
+            }
+            country_event = { id = fallout_mission_hooks.91 }
+        }
+
+        ai_chance = { factor = 30 }
+	}
+}
+
+# "The Burned Man's Call" (Dead Horses war path asks the Sorrows to stand against the White Legs)
+country_event = {
+	id = fallout_mission_hooks.18
+	title = fallout_mission_hooks.18.title
+	desc = fallout_mission_hooks.18.desc
+    picture = ENCAMPMENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.18 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.18.option.a
+
+        set_global_flag = hook_zion_burned_man_call_accepted
+        clr_global_flag = hook_zion_burned_man_call_refused
+        create_alliance = FROM
+        FROM = { country_event = { id = fallout_mission_hooks.90 } }
+
+        ai_chance = {
+            factor = 60
+            modifier = {
+                factor = 0
+                OR = {
+                    war_with = FROM
+                    is_subject = yes
+                }
+            }
+        }
+	}
+
+    # Refuse: the Sorrows keep out of the war
+	option = {
+		name = fallout_mission_hooks.18.option.b
+
+        set_global_flag = hook_zion_burned_man_call_refused
+        add_stability = 1
+        FROM = {
+            add_opinion = {
+                who = ROOT
+                modifier = insulted
+            }
+            country_event = { id = fallout_mission_hooks.91 }
+        }
+
+        ai_chance = { factor = 40 }
+	}
+}
+
+# "Shelter in Zion" (a peaceful Dead Horses or Sorrows asks the other to share Zion's defence)
+country_event = {
+	id = fallout_mission_hooks.19
+	title = fallout_mission_hooks.19.title
+	desc = fallout_mission_hooks.19.desc
+    picture = ENCAMPMENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_hooks.19 (from [From.GetName])" }
+        }
+	}
+
+    # Accept
+	option = {
+		name = fallout_mission_hooks.19.option.a
+
+        set_global_flag = hook_zion_shelter_accepted
+        clr_global_flag = hook_zion_shelter_refused
+        create_alliance = FROM
+        add_country_modifier = {
+            name = mission_zion_shelter
+            duration = 3650
+        }
+        FROM = {
+            add_country_modifier = {
+                name = mission_zion_shelter
+                duration = 3650
+            }
+            country_event = { id = fallout_mission_hooks.90 }
+        }
+
+        ai_chance = {
+            factor = 75
+            modifier = {
+                factor = 0
+                OR = {
+                    war_with = FROM
+                    is_subject = yes
+                }
+            }
+        }
+	}
+
+    # Refuse
+	option = {
+		name = fallout_mission_hooks.19.option.b
+
+        set_global_flag = hook_zion_shelter_refused
+        FROM = { country_event = { id = fallout_mission_hooks.91 } }
+
+        ai_chance = { factor = 25 }
+	}
+}
+
 #--------------------------------------
 # Replies to the asker (FROM is the country that answered)
 #--------------------------------------

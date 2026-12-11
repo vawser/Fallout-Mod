@@ -1,0 +1,391 @@
+#--------------------------------------
+# Bear Kin - The Great Bear (Class 2, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Zion Pack.md, section 4.1
+# Column 1 branches on fallout_mission_zion_pack.10 (brk_hunter or brk_guardian).
+# Events: fallout_mission_zion_pack.10.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Great Bear
+#--------------------------------------
+fallout_brk_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = BRK
+	}
+
+	has_country_shield = yes
+
+	BRK_the_bear_dreams = {
+		icon = mission_yao_guai
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			stability = 1
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_zion_pack.10 }
+		}
+	}
+
+	BRK_bear_kin_totems = {
+		icon = mission_skeleton_1
+		position = 2
+
+		required_missions = {
+			BRK_the_bear_dreams
+		}
+
+		trigger = {
+			prestige = 15
+			religion = animism
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_brk_bear_kin_totems
+				duration = 7300
+			}
+		}
+	}
+
+	# Hunter: prove the tribe in war. Guardian: hold every core and fortify the valleys.
+	BRK_trial_of_the_bear = {
+		icon = mission_woods_1
+		position = 3
+
+		required_missions = {
+			BRK_bear_kin_totems
+		}
+
+		trigger = {
+			if = {
+				limit = { has_country_flag = brk_hunter }
+				custom_trigger_tooltip = {
+					tooltip = BRK_HUNTER_3_TT
+					army_tradition = 30
+					num_of_cities = 9
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = brk_guardian }
+				custom_trigger_tooltip = {
+					tooltip = BRK_GUARDIAN_3_TT
+					NOT = {
+						any_province = {
+							is_core = ROOT
+							NOT = { owned_by = ROOT }
+						}
+					}
+					num_of_owned_provinces_with = {
+						value = 2
+						fort_level = 1
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = BRK_DREAM_PENDING_TT
+					always = no
+				}
+			}
+		}
+
+		effect = {
+			add_prestige = 15
+			add_country_modifier = {
+				name = mission_brk_trial_of_the_bear
+				duration = 7300
+			}
+		}
+	}
+
+	BRK_children_of_the_bear = {
+		icon = mission_yao_guai
+		position = 4
+
+		required_missions = {
+			BRK_trial_of_the_bear
+		}
+
+		trigger = {
+			stability = 2
+			army_tradition = 25
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = brk_hunter }
+				add_country_modifier = {
+					name = mission_brk_bear_hunters
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_brk_bear_guardians
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Bitter Creek
+#--------------------------------------
+fallout_brk_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = BRK
+	}
+
+	has_country_shield = yes
+
+	BRK_bitter_creek = {
+		icon = mission_river
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			58 = {
+				owned_by = ROOT
+				development = 8
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 58
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_brk_bitter_creek
+				duration = 7300
+			}
+		}
+	}
+
+	BRK_cache_valley = {
+		icon = mission_valley
+		position = 2
+
+		required_missions = {
+			BRK_bitter_creek
+		}
+
+		trigger = {
+			59 = {
+				owned_by = ROOT
+				development = 6
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 59
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_brk_cache_valley
+				duration = 7300
+			}
+		}
+	}
+
+	BRK_the_northern_valleys = {
+		icon = mission_woods_1
+		position = 3
+
+		required_missions = {
+			BRK_cache_valley
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 8
+				development = 5
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_brk_northern_valleys
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Hunters of the North
+#--------------------------------------
+fallout_brk_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = BRK
+	}
+
+	has_country_shield = yes
+
+	BRK_yao_guai_hunt = {
+		icon = mission_yao_guai
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			army_tradition = 15
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_brk_yao_guai_hunt
+				duration = 7300
+			}
+		}
+	}
+
+	BRK_pelts_for_trade = {
+		icon = mission_market
+		position = 2
+
+		required_missions = {
+			BRK_yao_guai_hunt
+		}
+
+		trigger = {
+			monthly_income = 5
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_brk_pelts_for_trade
+				duration = 7300
+			}
+		}
+	}
+
+	BRK_bear_kin_furs = {
+		icon = mission_meat
+		position = 3
+
+		required_missions = {
+			BRK_pelts_for_trade
+		}
+
+		trigger = {
+			monthly_income = 8
+			num_of_owned_provinces_with = {
+				value = 3
+				development = 7
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_brk_bear_kin_furs
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: The Cold Mountains
+#--------------------------------------
+fallout_brk_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = BRK
+	}
+
+	has_country_shield = yes
+
+	BRK_winter_camps = {
+		icon = mission_encampment
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 2
+				fort_level = 1
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_brk_winter_camps
+				duration = 7300
+			}
+		}
+	}
+
+	BRK_mountain_raiders = {
+		icon = mission_raider_2
+		position = 2
+
+		required_missions = {
+			BRK_winter_camps
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = BRK_MOUNTAIN_RAIDERS_TT
+				any_country = {
+					war_with = ROOT
+					OR = {
+						tag = GRK
+						tag = EHT
+						has_country_modifier = mission_role_khan_homeland
+						has_country_modifier = mission_role_khan_confederacy
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_treasury = 50
+			add_country_modifier = {
+				name = mission_brk_mountain_raiders
+				duration = 7300
+			}
+		}
+	}
+
+	BRK_lords_of_the_north = {
+		icon = mission_kings
+		position = 3
+
+		required_missions = {
+			BRK_mountain_raiders
+		}
+
+		trigger = {
+			num_of_cities = 10
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_brk_lords_of_the_north
+				duration = -1
+			}
+		}
+	}
+}

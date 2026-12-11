@@ -1,0 +1,342 @@
+#--------------------------------------
+# Sorrows - The Father's Gift (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Zion Pack.md, sections 3.3 and 3.4
+# Potential: tag SOR or role mission_role_sorrows, so the tree survives forming
+# New Canaan (X06) or the Zion Confederacy (X09, SOR_a_unified_zion).
+# Column 1 branches on whether the Sorrows still hold land in Zion (zion_area); existing
+# event zion.16 fires when they lose it all. Offer: fallout_mission_hooks.19 to the Dead Horses.
+# Events: fallout_mission_zion_pack.3.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Father's Gift
+#--------------------------------------
+fallout_sor_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		OR = {
+			tag = SOR
+			has_country_modifier = mission_role_sorrows
+		}
+	}
+
+	has_country_shield = yes
+
+	SOR_the_gift_of_zion = {
+		icon = mission_zion_2
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			stability = 1
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sor_gift_of_zion
+				duration = 7300
+			}
+		}
+	}
+
+	# Stay: Hold the Gift (still in Zion). Flee: The Long Walk (Zion lost).
+	SOR_stay_or_flee = {
+		icon = mission_valley
+		position = 2
+
+		required_missions = {
+			SOR_the_gift_of_zion
+		}
+
+		trigger = {
+			if = {
+				limit = {
+					any_owned_province = { area = zion_area }
+				}
+				custom_trigger_tooltip = {
+					tooltip = SOR_STAY_TT
+					any_owned_province = {
+						area = zion_area
+						fort_level = 1
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = SOR_FLEE_TT
+					num_of_cities = 3
+					is_at_war = no
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					any_owned_province = { area = zion_area }
+				}
+				set_country_flag = sor_stayed_in_zion
+				add_country_modifier = {
+					name = mission_sor_hold_the_gift
+					duration = 7300
+				}
+			}
+			else = {
+				set_country_flag = sor_fled_zion
+				add_country_modifier = {
+					name = mission_sor_the_long_walk
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	SOR_shelter_in_zion = {
+		icon = mission_shelters
+		position = 3
+
+		required_missions = {
+			SOR_stay_or_flee
+		}
+
+		trigger = {
+			prestige = 10
+			is_at_war = no
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sor_shelter
+				duration = 7300
+			}
+			custom_tooltip = HOOK_OFFER_SENT_TT
+			every_country = {
+				limit = {
+					is_dead_horses_nation = yes
+					NOT = { war_with = ROOT }
+					NOT = { alliance_with = ROOT }
+				}
+				country_event = { id = fallout_mission_hooks.19 }
+			}
+		}
+	}
+
+	SOR_sorrows_no_more = {
+		icon = mission_vault_children
+		position = 4
+
+		required_missions = {
+			SOR_shelter_in_zion
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = SOR_NO_MORE_TT
+				OR = {
+					any_ally = { is_dead_horses_nation = yes }
+					AND = {
+						is_at_war = no
+						stability = 2
+						NOT = { war_exhaustion = 1 }
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sor_sorrows_no_more
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: The Aerie
+#--------------------------------------
+fallout_sor_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		OR = {
+			tag = SOR
+			has_country_modifier = mission_role_sorrows
+		}
+	}
+
+	has_country_shield = yes
+
+	SOR_the_aerie = {
+		icon = mission_woods_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			1425 = {
+				owned_by = ROOT
+				development = 7
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1425
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sor_the_aerie
+				duration = 7300
+			}
+		}
+	}
+
+	SOR_crystal_springs = {
+		icon = mission_river
+		position = 2
+
+		required_missions = {
+			SOR_the_aerie
+		}
+
+		trigger = {
+			113 = {
+				owned_by = ROOT
+				development = 6
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 113
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sor_crystal_springs
+				duration = 7300
+			}
+		}
+	}
+
+	SOR_hidden_valleys = {
+		icon = mission_hidden_bunker
+		position = 3
+
+		required_missions = {
+			SOR_crystal_springs
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 2
+				fort_level = 1
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sor_hidden_valleys
+				duration = -1
+			}
+		}
+	}
+
+	SOR_a_unified_zion = {
+		icon = mission_zion
+		position = 4
+
+		required_missions = {
+			SOR_hidden_valleys
+		}
+
+		trigger = {
+			zion_can_unify = yes
+		}
+		provinces_to_highlight = {
+			area = zion_area
+		}
+
+		effect = {
+			zion_form_confederacy = { ROLE = sorrows }
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Gods and Spirits
+#--------------------------------------
+fallout_sor_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		OR = {
+			tag = SOR
+			has_country_modifier = mission_role_sorrows
+		}
+	}
+
+	has_country_shield = yes
+
+	SOR_the_father_in_the_caves = {
+		icon = mission_night_sky
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			is_at_war = no
+			adm_power = 50
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_zion_pack.3 }
+		}
+	}
+
+	SOR_totems_of_the_sorrows = {
+		icon = mission_skeleton_1
+		position = 2
+
+		required_missions = {
+			SOR_the_father_in_the_caves
+		}
+
+		trigger = {
+			stability = 2
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sor_totems
+				duration = 7300
+			}
+		}
+	}
+
+	SOR_faith_of_the_sorrows = {
+		icon = mission_graveyard
+		position = 3
+
+		required_missions = {
+			SOR_totems_of_the_sorrows
+		}
+
+		trigger = {
+			prestige = 40
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sor_faith_of_the_sorrows
+				duration = -1
+			}
+		}
+	}
+}

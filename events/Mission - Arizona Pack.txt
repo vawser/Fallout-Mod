@@ -1,0 +1,733 @@
+namespace = fallout_mission_arizona_pack
+
+#--------------------------------------
+# Arizona pack mission events (design: .Claude/Plans/Design - Mission Trees - Arizona Pack.md)
+# .2       The Favoured Tribe: a loyal tribe asks the Legion for a rival's land (any tribe's submit tier 3)
+# .10-.14  Class 2 tribes' submit-or-resist choice (SUN, TWH, KAI, RID, HID)
+# .20-.23  Class 3 tribes' submit-or-resist choice (BKF, HAN, FRE, MAL)
+# .30-.39  Other per-tribe events
+# .40-.49  Sons of Jupiter (missions/Missions - Sons of Jupiter.txt)
+#--------------------------------------
+
+# "The Favoured Tribe" (ROOT: the Legion; FROM: the loyal tribe)
+country_event = {
+	id = fallout_mission_arizona_pack.2
+	title = fallout_mission_arizona_pack.2.title
+	desc = fallout_mission_arizona_pack.2.desc
+    picture = LEGION_CAMP_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.2 (from [From.GetName])" }
+        }
+	}
+
+    # Reward them with a rival tribe's land
+	option = {
+		name = fallout_mission_arizona_pack.2.option.a
+        trigger = {
+            any_province = {
+                owner = {
+                    is_arizona_tribe = yes
+                    is_subject_of = ROOT
+                    NOT = { tag = FROM }
+                }
+                any_neighbor_province = { owned_by = FROM }
+            }
+        }
+        custom_tooltip = fallout_mission_arizona_pack.2.option.a.tt
+        random_province = {
+            limit = {
+                owner = {
+                    is_arizona_tribe = yes
+                    is_subject_of = ROOT
+                    NOT = { tag = FROM }
+                }
+                any_neighbor_province = { owned_by = FROM }
+            }
+            cede_province = FROM
+            add_core = FROM
+        }
+        FROM = { add_liberty_desire = -10 }
+        ai_chance = { factor = 70 }
+	}
+
+    # Their loyalty is expected, not rewarded
+	option = {
+		name = fallout_mission_arizona_pack.2.option.b
+        FROM = {
+            add_prestige = 10
+            add_liberty_desire = 10
+        }
+        ai_chance = { factor = 30 }
+	}
+}
+
+#--------------------------------------
+# Sons of Jupiter
+#--------------------------------------
+
+# "Rites of the Circle" (SOJ_the_circle)
+country_event = {
+	id = fallout_mission_arizona_pack.40
+	title = fallout_mission_arizona_pack.40.title
+	desc = fallout_mission_arizona_pack.40.desc
+    picture = LEGION_CROSS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.40" }
+        }
+	}
+
+    # Blood in the Circle: champions fight before Mars
+	option = {
+		name = fallout_mission_arizona_pack.40.option.a
+        add_army_tradition = 10
+        add_mil_power = 50
+        ai_chance = { factor = 60 }
+	}
+
+    # Offer the captives to Mars
+	option = {
+		name = fallout_mission_arizona_pack.40.option.b
+        add_prestige = 15
+        1491 = { upgrade_pop = { TYPE = legion } }
+        ai_chance = { factor = 40 }
+	}
+}
+
+#--------------------------------------
+# Class 2 tribes: submit or resist (design section 3)
+#--------------------------------------
+
+# "The Frontier Bargain (SUN_frontier_bargain)"
+country_event = {
+	id = fallout_mission_arizona_pack.10
+	title = fallout_mission_arizona_pack.10.title
+	desc = fallout_mission_arizona_pack.10.desc
+    picture = LEGION_CAMP_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.10" }
+        }
+	}
+
+    # Submit
+	option = {
+		name = fallout_mission_arizona_pack.10.option.a
+        set_country_flag = az_submit
+        add_liberty_desire = -10
+        add_stability = 1
+        ai_chance = {
+            factor = 60
+            modifier = {
+                factor = 0.5
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+
+    # Resist
+	option = {
+		name = fallout_mission_arizona_pack.10.option.b
+        set_country_flag = az_resist
+        add_liberty_desire = 10
+        add_army_tradition = 5
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 2
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+}
+
+# "Ferries of the Colorado (TWH_ferries_of_the_colorado)"
+country_event = {
+	id = fallout_mission_arizona_pack.11
+	title = fallout_mission_arizona_pack.11.title
+	desc = fallout_mission_arizona_pack.11.desc
+    picture = LEGION_CROSS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.11" }
+        }
+	}
+
+    # Submit
+	option = {
+		name = fallout_mission_arizona_pack.11.option.a
+        set_country_flag = az_submit
+        add_liberty_desire = -10
+        add_treasury = 50
+        ai_chance = {
+            factor = 60
+            modifier = {
+                factor = 0.5
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+
+    # Resist
+	option = {
+		name = fallout_mission_arizona_pack.11.option.b
+        set_country_flag = az_resist
+        add_liberty_desire = 10
+        add_army_tradition = 5
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 2
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+}
+
+# "The Harvest (KAI_the_harvest)"
+country_event = {
+	id = fallout_mission_arizona_pack.12
+	title = fallout_mission_arizona_pack.12.title
+	desc = fallout_mission_arizona_pack.12.desc
+    picture = LEGION_CAMP_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.12" }
+        }
+	}
+
+    # Submit
+	option = {
+		name = fallout_mission_arizona_pack.12.option.a
+        set_country_flag = az_submit
+        add_liberty_desire = -10
+        add_stability = 1
+        ai_chance = {
+            factor = 60
+            modifier = {
+                factor = 0.5
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+
+    # Resist
+	option = {
+		name = fallout_mission_arizona_pack.12.option.b
+        set_country_flag = az_resist
+        add_liberty_desire = 10
+        add_manpower = 1
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 2
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+}
+
+# "The City Gates (RID_the_city_gates)"
+country_event = {
+	id = fallout_mission_arizona_pack.13
+	title = fallout_mission_arizona_pack.13.title
+	desc = fallout_mission_arizona_pack.13.desc
+    picture = LEGION_CROSS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.13" }
+        }
+	}
+
+    # Submit
+	option = {
+		name = fallout_mission_arizona_pack.13.option.a
+        set_country_flag = az_submit
+        add_liberty_desire = -10
+        add_prestige = 10
+        ai_chance = {
+            factor = 60
+            modifier = {
+                factor = 0.5
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+
+    # Resist
+	option = {
+		name = fallout_mission_arizona_pack.13.option.b
+        set_country_flag = az_resist
+        add_liberty_desire = 10
+        add_army_tradition = 5
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 2
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+}
+
+# "Armour for Whom? (HID_armour_for_whom)"
+country_event = {
+	id = fallout_mission_arizona_pack.14
+	title = fallout_mission_arizona_pack.14.title
+	desc = fallout_mission_arizona_pack.14.desc
+    picture = LEGION_CAMP_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.14" }
+        }
+	}
+
+    # Submit
+	option = {
+		name = fallout_mission_arizona_pack.14.option.a
+        set_country_flag = az_submit
+        add_liberty_desire = -10
+        add_mil_power = 25
+        ai_chance = {
+            factor = 60
+            modifier = {
+                factor = 0.5
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+
+    # Resist
+	option = {
+		name = fallout_mission_arizona_pack.14.option.b
+        set_country_flag = az_resist
+        add_liberty_desire = 10
+        add_army_tradition = 5
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 2
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+}
+
+#--------------------------------------
+# Class 2 tribes: other events
+#--------------------------------------
+
+# "Sun Rites" (SUN_sun_rites)
+country_event = {
+	id = fallout_mission_arizona_pack.30
+	title = fallout_mission_arizona_pack.30.title
+	desc = fallout_mission_arizona_pack.30.desc
+    picture = ENCAMPMENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.30" }
+        }
+	}
+
+    # Keep the old sun rites
+	option = {
+		name = fallout_mission_arizona_pack.30.option.a
+        add_country_modifier = {
+            name = mission_sun_old_sun_rites
+            duration = 7300
+        }
+        ai_chance = { factor = 60 }
+	}
+
+    # Honour Mars beside the sun
+	option = {
+		name = fallout_mission_arizona_pack.30.option.b
+        if = {
+            limit = { az_submit_path = yes }
+            add_liberty_desire = -10
+            overlord = { add_opinion = { who = ROOT modifier = opinion_az_honoured_mars } }
+        }
+        else = {
+            add_prestige = 10
+        }
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 2
+                az_submit_path = yes
+            }
+        }
+	}
+}
+
+# "The Twisted Rite" (TWH_the_twisted_rite)
+country_event = {
+	id = fallout_mission_arizona_pack.31
+	title = fallout_mission_arizona_pack.31.title
+	desc = fallout_mission_arizona_pack.31.desc
+    picture = ENCAMPMENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.31" }
+        }
+	}
+
+    # A rite of warriors
+	option = {
+		name = fallout_mission_arizona_pack.31.option.a
+        add_army_tradition = 10
+        ai_chance = { factor = 50 }
+	}
+
+    # A rite of elders
+	option = {
+		name = fallout_mission_arizona_pack.31.option.b
+        add_prestige = 15
+        add_adm_power = 25
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "Hidebark Tanners" (HID_hidebark_tanners)
+country_event = {
+	id = fallout_mission_arizona_pack.34
+	title = fallout_mission_arizona_pack.34.title
+	desc = fallout_mission_arizona_pack.34.desc
+    picture = RAIDERS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.34" }
+        }
+	}
+
+    # Armour for the Legion
+	option = {
+		name = fallout_mission_arizona_pack.34.option.a
+        trigger = { az_submit_path = yes }
+        add_treasury = 100
+        overlord = {
+            add_country_modifier = {
+                name = mission_hid_hidebark_armour_for_legion
+                duration = 3650
+            }
+        }
+        ai_chance = { factor = 60 }
+	}
+
+    # Armour for the tribe
+	option = {
+		name = fallout_mission_arizona_pack.34.option.b
+        add_country_modifier = {
+            name = mission_hid_hidebark_armour
+            duration = 3650
+        }
+        ai_chance = { factor = 40 }
+	}
+}
+
+#--------------------------------------
+# Class 3 tribes: submit or resist (design section 3)
+#--------------------------------------
+
+# "The Spirits Speak (BKF_the_spirits_speak)"
+country_event = {
+	id = fallout_mission_arizona_pack.20
+	title = fallout_mission_arizona_pack.20.title
+	desc = fallout_mission_arizona_pack.20.desc
+    picture = LEGION_CROSS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.20" }
+        }
+	}
+
+    # Submit
+	option = {
+		name = fallout_mission_arizona_pack.20.option.a
+        set_country_flag = az_submit
+        add_liberty_desire = -10
+        add_prestige = 10
+        ai_chance = {
+            factor = 60
+            modifier = {
+                factor = 0.5
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+
+    # Resist
+	option = {
+		name = fallout_mission_arizona_pack.20.option.b
+        set_country_flag = az_resist
+        add_liberty_desire = 10
+        add_army_tradition = 5
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 2
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+}
+
+# "The Kennels (HAN_the_kennels)"
+country_event = {
+	id = fallout_mission_arizona_pack.21
+	title = fallout_mission_arizona_pack.21.title
+	desc = fallout_mission_arizona_pack.21.desc
+    picture = LEGION_CAMP_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.21" }
+        }
+	}
+
+    # Submit
+	option = {
+		name = fallout_mission_arizona_pack.21.option.a
+        set_country_flag = az_submit
+        add_liberty_desire = -10
+        overlord = { add_country_modifier = { name = mission_han_war_dogs_for_legion duration = 3650 } }
+        ai_chance = {
+            factor = 60
+            modifier = {
+                factor = 0.5
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+
+    # Resist
+	option = {
+		name = fallout_mission_arizona_pack.21.option.b
+        set_country_flag = az_resist
+        add_liberty_desire = 10
+        add_army_tradition = 5
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 2
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+}
+
+# "The Chained Valley (FRE_the_chained_valley)"
+country_event = {
+	id = fallout_mission_arizona_pack.22
+	title = fallout_mission_arizona_pack.22.title
+	desc = fallout_mission_arizona_pack.22.desc
+    picture = LEGION_CAMP_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.22" }
+        }
+	}
+
+    # Submit
+	option = {
+		name = fallout_mission_arizona_pack.22.option.a
+        set_country_flag = az_submit
+        add_liberty_desire = -10
+        add_treasury = 50
+        ai_chance = {
+            factor = 60
+            modifier = {
+                factor = 0.5
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+
+    # Resist
+	option = {
+		name = fallout_mission_arizona_pack.22.option.b
+        set_country_flag = az_resist
+        add_liberty_desire = 10
+        add_adm_power = 25
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 2
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+}
+
+# "The Southern Watch (MAL_the_southern_watch)"
+country_event = {
+	id = fallout_mission_arizona_pack.23
+	title = fallout_mission_arizona_pack.23.title
+	desc = fallout_mission_arizona_pack.23.desc
+    picture = LEGION_CROSS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.23" }
+        }
+	}
+
+    # Submit
+	option = {
+		name = fallout_mission_arizona_pack.23.option.a
+        set_country_flag = az_submit
+        add_liberty_desire = -10
+        add_mil_power = 25
+        ai_chance = {
+            factor = 60
+            modifier = {
+                factor = 0.5
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+
+    # Resist
+	option = {
+		name = fallout_mission_arizona_pack.23.option.b
+        set_country_flag = az_resist
+        add_liberty_desire = 10
+        add_treasury = 50
+        ai_chance = {
+            factor = 40
+            modifier = {
+                factor = 2
+                overlord = { az_legion_shaken = yes }
+            }
+        }
+	}
+}
+
+#--------------------------------------
+# Class 3 tribes: other events
+#--------------------------------------
+
+# "Spirit Walk (BKF_spirit_walk)"
+country_event = {
+	id = fallout_mission_arizona_pack.32
+	title = fallout_mission_arizona_pack.32.title
+	desc = fallout_mission_arizona_pack.32.desc
+    picture = ENCAMPMENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.32" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_arizona_pack.32.option.a
+        add_country_modifier = { name = mission_bkf_spirit_walk duration = 3650 }
+        ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = fallout_mission_arizona_pack.32.option.b
+        add_prestige = 15 add_army_tradition = 5
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "The Old Charter (FRE_the_old_charter)"
+country_event = {
+	id = fallout_mission_arizona_pack.33
+	title = fallout_mission_arizona_pack.33.title
+	desc = fallout_mission_arizona_pack.33.desc
+    picture = WASTELAND_HILLS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.33" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_arizona_pack.33.option.a
+        change_government_reform_progress = 50
+        ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = fallout_mission_arizona_pack.33.option.b
+        add_stability = 1 add_prestige = 10
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "Lava Fields (MAL_lava_fields)"
+country_event = {
+	id = fallout_mission_arizona_pack.35
+	title = fallout_mission_arizona_pack.35.title
+	desc = fallout_mission_arizona_pack.35.desc
+    picture = WASTELAND_HILLS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_arizona_pack.35" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_arizona_pack.35.option.a
+        add_country_modifier = { name = mission_mal_badlands_hideouts duration = 3650 }
+        ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = fallout_mission_arizona_pack.35.option.b
+        add_army_tradition = 10
+        ai_chance = { factor = 50 }
+	}
+}

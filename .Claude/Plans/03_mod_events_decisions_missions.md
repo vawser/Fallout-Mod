@@ -499,7 +499,7 @@ File header banner: `#----- / # Name / #-----`.
 ### 5.2 Existing trees
 | File | Series | Gate |
 |---|---|---|
-| `Missions - Generic.txt` | `fallout_administrative_missions` (slot 1), `fallout_diplomatic_missions` (2), `fallout_military_missions` (3, `ai = no`) | `generic = yes`, `potential = { always = yes }`; missions `fallout_*` |
+| `Missions - Generic.txt` | `fallout_administrative_missions` (slot 1), `fallout_diplomatic_missions` (2), `fallout_military_missions` (3, `ai = no`) | `generic = yes`, `potential = { NOT = { has_unique_mission_tree = yes } }`; missions `fallout_*` |
 | `Missions - Enclave - Core.txt` | `fallout_enclave_core_column_1..5` | `tag = ENC` + NOT `mission_purist_ideology` + NOT `mission_reformist_ideology` |
 | `Missions - Enclave - Purist.txt` | `fallout_enclave_purist_column_1..5` | `tag = ENC` + `has_country_modifier = mission_purist_ideology` |
 | `Missions - Enclave - Reformist.txt` | `fallout_enclave_reformist_column_1..5` (empty columns) | `tag = ENC` + `mission_reformist_ideology` |
@@ -509,6 +509,9 @@ File header banner: `#----- / # Name / #-----`.
   generic ones `fallout_<name>[_mission]`.
 - Every tag tree fills all 5 slots (empty columns kept with a commented placeholder mission) so
   generic series never leak in.
+- **Generic fallback**: `has_unique_mission_tree` (`common/scripted_triggers/Triggers - Missions.txt`) lists
+  every tag, role and outcome modifier that opens a unique tree. Add to it with every new tree.
+  `.Claude/Tools/CoverageReport` reports any unique-tree potential missing from it.
 - **Branching** is done with permanent modifiers, not flags: the final core mission
   `ENC_enclave_restoration` fires `fallout_mission_enclave.2`, whose options add
   `mission_purist_ideology` / `mission_reformist_ideology` (`duration = -1`) and whose

@@ -10,7 +10,7 @@ fallout_administrative_missions = {
 	generic = yes
 	
 	potential = {
-	   always = yes
+	   NOT = { has_unique_mission_tree = yes }
 	}
 	fallout_high_income_mission = {
 		icon = mission_slot_machine
@@ -100,7 +100,7 @@ fallout_diplomatic_missions = {
 	generic = yes
 	
 	potential = {
-	   always = yes
+	   NOT = { has_unique_mission_tree = yes }
 	}
 	
 	fallout_building_alliances = {
@@ -272,7 +272,7 @@ fallout_military_missions = {
 	generic = yes 
 	ai = no
 	potential = {
-		always = yes
+		NOT = { has_unique_mission_tree = yes }
 	}
 
 	fallout_build_army_mission = { 

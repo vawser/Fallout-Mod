@@ -14,7 +14,7 @@ var packOverrides = new Dictionary<string, string[]>
 {
     ["01 Mojave War"] = new[] { "NCR", "CAE" },
     ["02 Mojave"] = new[] { "NVG", "GRK", "BOO", "MCT", "JAC", "PRI", "GDS", "NOV", "POW", "FIE", "DRG", "SLN", "SOU" },
-    ["03 Arizona"] = new[] { "BKF", "TWH", "FRE", "HAN", "KAI", "RID", "SUN" },
+    ["03 Arizona"] = new[] { "BKF", "TWH", "FRE", "HAN", "KAI", "RID", "SUN", "SOJ", "HID", "MAL" },
     ["04 Zion"] = new[] { "SOR", "DED", "WLS" },
     ["04b Great Basin"] = new[] { "BCA", "BBN", "BVS", "MOW", "NGH", "RAD", "WTO", "SKY", "GD1", "GD2" },
     ["05 Core California"] = new[] { "SHA", "FOA", "BOS", "NEC", "BBR", "MAR", "SPL" },
@@ -83,6 +83,11 @@ var superregionPacks = new Dictionary<string, string>
     ("mission_cae_", "CAE"),
     ("mission_purist_ideology", "ENC"),
     ("mission_reformist_ideology", "ENC"),
+    ("mission_role_house_", "NVG"),
+    ("mission_role_khan_", "GRK"),
+    ("mission_role_dead_horses", "DED"),
+    ("mission_role_white_legs", "WLS"),
+    ("mission_role_sorrows", "SOR"),
 };
 string[] ignoredTags = { "REB", "PIR", "NAT" };
 
@@ -143,6 +148,7 @@ foreach (var file in Directory.GetFiles(Path.Combine(root, "history", "countries
 
 // ---------------------------------------------------------------- mission trees
 var treeFiles = new Dictionary<string, SortedSet<string>>();
+var potentialAtoms = new SortedSet<string>(); // "tag = X" and "has_country_modifier = X" in unique-tree potentials
 var missionsDir = Path.Combine(root, "missions");
 foreach (var file in Directory.GetFiles(missionsDir, "*.txt"))
 {
@@ -153,14 +159,19 @@ foreach (var file in Directory.GetFiles(missionsDir, "*.txt"))
         var potential = series.Children.FirstOrDefault(c => c.Key == "potential");
         if (potential == null) continue;
         var found = new HashSet<string>();
+        var seriesAtoms = new List<string>();
         Pdx.Walk(potential, (node, negated) =>
         {
             if (negated || node.Value == null) return;
+            if (node.Key is "tag" or "has_country_modifier") seriesAtoms.Add($"{node.Key} = {node.Value}");
             if (node.Key == "tag") found.Add(node.Value);
             if (node.Key == "has_country_modifier")
                 foreach (var (prefix, tag) in roleOwners)
                     if (node.Value.StartsWith(prefix)) { found.Add(tag); break; }
         });
+        // A potential that names a tag is covered by that tag; its modifiers only pick the branch.
+        var tagAtoms = seriesAtoms.Where(a => a.StartsWith("tag = ")).ToList();
+        foreach (var a in tagAtoms.Count > 0 ? tagAtoms : seriesAtoms) potentialAtoms.Add(a);
         foreach (var t in found)
         {
             if (!treeFiles.TryGetValue(t, out var set)) treeFiles[t] = set = new SortedSet<string>();
@@ -168,6 +179,19 @@ foreach (var file in Directory.GetFiles(missionsDir, "*.txt"))
         }
     }
 }
+
+// ---------------------------------------------------------------- generic fallback check
+// Every tag or modifier that opens a unique tree must be listed in has_unique_mission_tree, or that
+// nation gets the generic series as well.
+var fallbackAtoms = new HashSet<string>();
+var triggerFile = Path.Combine(root, "common", "scripted_triggers", "Triggers - Missions.txt");
+var fallback = Pdx.ParseFile(triggerFile).Children.FirstOrDefault(c => c.Key == "has_unique_mission_tree");
+if (fallback != null)
+    Pdx.Walk(fallback, (node, negated) =>
+    {
+        if (!negated && node.Value != null && node.Key is "tag" or "has_country_modifier") fallbackAtoms.Add($"{node.Key} = {node.Value}");
+    });
+var missingFallback = potentialAtoms.Where(a => !fallbackAtoms.Contains(a)).ToList();
 
 // ---------------------------------------------------------------- rows
 var rows = new List<Row>();
@@ -202,6 +226,9 @@ var onMap = rows.Where(r => r.Size > 0).ToList();
 sb.AppendLine($"- Tags: **{rows.Count}** ({onMap.Count} on the map at 2290.1.1, {rows.Count - onMap.Count} formable/releasable).");
 sb.AppendLine($"- With their own tree: **{rows.Count(r => r.Trees != "")}**.");
 sb.AppendLine($"- Classes on the map: Class 1 **{onMap.Count(r => r.Class == "1")}**, Class 2 **{onMap.Count(r => r.Class == "2")}**, Class 3 **{onMap.Count(r => r.Class == "3")}**.");
+sb.AppendLine(missingFallback.Count == 0
+    ? "- Generic fallback: every unique-tree potential is listed in `has_unique_mission_tree`."
+    : $"- **Generic fallback: missing from `has_unique_mission_tree`** (these nations also get the generic series): {string.Join(", ", missingFallback.Select(a => $"`{a}`"))}");
 sb.AppendLine();
 sb.AppendLine("## By pack");
 sb.AppendLine();
@@ -225,6 +252,7 @@ foreach (var g in rows.GroupBy(r => r.Pack).OrderBy(g => g.Key))
 Directory.CreateDirectory(Path.GetDirectoryName(outFile)!);
 File.WriteAllText(outFile, sb.ToString().Replace("\n", "\r\n").Replace("\r\r\n", "\r\n"), new UTF8Encoding(false));
 Console.WriteLine($"{rows.Count} tags, {rows.Count(r => r.Trees != "")} with a tree. Report: {outFile}");
+if (missingFallback.Count > 0) Console.WriteLine($"MISSING from has_unique_mission_tree: {string.Join(", ", missingFallback)}");
 
 static string FindModRoot()
 {

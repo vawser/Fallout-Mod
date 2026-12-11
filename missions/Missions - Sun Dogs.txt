@@ -1,0 +1,466 @@
+#--------------------------------------
+# Sun Dogs - The Colorado Frontier (Class 2, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Arizona Pack.md, section 4.1
+# Column 1 is the tribe's resist-or-submit column (design section 3): the branch is chosen by
+# fallout_mission_arizona_pack.10 and read with az_submit_path / az_resist_path (else: free).
+# Their capital Buena Vista (1251) is the Legion Reborn's `denver` flashpoint province.
+# Events: fallout_mission_arizona_pack.10, .30.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Frontier Bargain (resist or submit)
+#--------------------------------------
+fallout_sun_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = SUN
+	}
+
+	has_country_shield = yes
+
+	SUN_frontier_bargain = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			is_at_war = no
+		}
+
+		effect = {
+			az_tribe_choice = { EVENT = 10 }
+		}
+	}
+
+	# Submit: Wardens of the Denver Road. Resist: Sell the Passes. Free: Frontier Levies.
+	SUN_frontier_riders = {
+		icon = mission_road
+		position = 2
+
+		required_missions = {
+			SUN_frontier_bargain
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_2_TT
+					army_size = 10
+					army_tradition = 10
+				}
+				137 = { fort_level = 1 }
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_2_TT
+					army_tradition = 20
+					capital_scope = { fort_level = 1 }
+				}
+				owns = 333
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_2_TT
+					army_size = 12
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_liberty_desire = -10
+				add_country_modifier = {
+					name = mission_sun_wardens_of_the_road
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_send_ncr_arms = yes
+				add_country_modifier = {
+					name = mission_sun_sell_the_passes
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_sun_frontier_levies
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# Submit: Tribute of Hides. Resist: Sun Over the Bull. Free: Hold the High Plains.
+	SUN_sun_and_bull = {
+		icon = mission_legion_cross
+		position = 3
+
+		required_missions = {
+			SUN_frontier_riders
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_3_TT
+					overlord = { has_opinion = { who = ROOT value = 150 } }
+				}
+				treasury = 150
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_3_TT
+					az_can_rise = yes
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_3_TT
+					NOT = {
+						any_province = {
+							is_core = ROOT
+							NOT = { owned_by = ROOT }
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_treasury = -150
+				overlord = { add_treasury = 150 }
+				az_ask_favour = yes
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_the_rising = yes
+				add_country_modifier = {
+					name = mission_sun_over_the_bull
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_sun_high_plains
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# End of the column. Submit: Sun Dogs of the Legion. Resist or free: Free Sun Dogs.
+	SUN_sun_dogs_path = {
+		icon = mission_legion_fire
+		position = 4
+
+		required_missions = {
+			SUN_sun_and_bull
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_4_TT
+					num_of_owned_provinces_with = {
+						value = 3
+						has_any_legion_pop = yes
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_4_TT
+					az_free_tribe_secure = yes
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				set_country_flag = az_legionised
+				add_country_modifier = {
+					name = mission_sun_dogs_of_the_legion
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_sun_free_sun_dogs
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: The Front Range
+#--------------------------------------
+fallout_sun_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = SUN
+	}
+
+	has_country_shield = yes
+
+	SUN_colorado_springs = {
+		icon = mission_river
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			137 = {
+				owned_by = ROOT
+				development = 10
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 137
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sun_colorado_springs
+				duration = 7300
+			}
+		}
+	}
+
+	SUN_raton_pass = {
+		icon = mission_valley
+		position = 2
+
+		required_missions = {
+			SUN_colorado_springs
+		}
+
+		trigger = {
+			333 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 333
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sun_raton_pass
+				duration = 7300
+			}
+		}
+	}
+
+	# Buena Vista is the Legion Reborn's Denver target (flashpoint denver)
+	SUN_hold_buena_vista = {
+		icon = mission_barbed_wall
+		position = 3
+
+		required_missions = {
+			SUN_raton_pass
+		}
+
+		trigger = {
+			1251 = {
+				owned_by = ROOT
+				fort_level = 2
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1251
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sun_hold_buena_vista
+				duration = -1
+			}
+			if = {
+				limit = {
+					OR = {
+						has_flashpoint = { NAME = denver TAG = NCR }
+						has_flashpoint = { NAME = denver TAG = CAE }
+					}
+				}
+				custom_tooltip = SUN_DENVER_RETAKEN_TT
+				add_prestige = 25
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Dogs of the Sun
+#--------------------------------------
+fallout_sun_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = SUN
+	}
+
+	has_country_shield = yes
+
+	SUN_sun_rites = {
+		icon = mission_night_sky
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			stability = 1
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_arizona_pack.30 }
+		}
+	}
+
+	SUN_sun_dancers = {
+		icon = mission_foa_tent
+		position = 2
+
+		required_missions = {
+			SUN_sun_rites
+		}
+
+		trigger = {
+			army_tradition = 25
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sun_sun_dancers
+				duration = 7300
+			}
+		}
+	}
+
+	SUN_children_of_the_sun = {
+		icon = mission_vault_children
+		position = 3
+
+		required_missions = {
+			SUN_sun_dancers
+		}
+
+		trigger = {
+			stability = 2
+			num_of_cities = 12
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sun_children_of_the_sun
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: The Plains Road
+#--------------------------------------
+fallout_sun_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = SUN
+	}
+
+	has_country_shield = yes
+
+	SUN_elk_city = {
+		icon = mission_ranch
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			139 = {
+				owned_by = ROOT
+				development = 8
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 139
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sun_elk_city
+				duration = 7300
+			}
+		}
+	}
+
+	SUN_trade_east = {
+		icon = mission_sacked_caravan
+		position = 2
+
+		required_missions = {
+			SUN_elk_city
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = SUN_TRADE_EAST_TT
+				OR = {
+					capital_scope = { has_province_modifier = crimson_caravans_marker }
+					trade_income_percentage = 0.25
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sun_trade_east
+				duration = 7300
+			}
+		}
+	}
+
+	SUN_sun_dog_riders = {
+		icon = mission_raider_2
+		position = 3
+
+		required_missions = {
+			SUN_trade_east
+		}
+
+		trigger = {
+			num_of_cavalry = 6
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_sun_sun_dog_riders
+				duration = -1
+			}
+		}
+	}
+}

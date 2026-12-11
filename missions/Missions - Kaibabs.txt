@@ -1,0 +1,474 @@
+#--------------------------------------
+# Kaibabs - The Southern Desert (Class 2, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Arizona Pack.md, section 4.3
+# Column 1 is the tribe's resist-or-submit column (design section 3): the branch is chosen by
+# fallout_mission_arizona_pack.12 and read with az_submit_path / az_resist_path (else: free).
+# Events: fallout_mission_arizona_pack.12.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Harvest (resist or submit)
+#--------------------------------------
+fallout_kai_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = KAI
+	}
+
+	has_country_shield = yes
+
+	KAI_the_harvest = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			is_at_war = no
+		}
+
+		effect = {
+			az_tribe_choice = { EVENT = 12 }
+		}
+	}
+
+	# Submit: Grain for the Legion. Resist: Hide the Harvest. Free: Harvest Levies.
+	KAI_harvest_for_whom = {
+		icon = mission_barn
+		position = 2
+
+		required_missions = {
+			KAI_the_harvest
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_2_TT
+					army_size = 10
+					army_tradition = 10
+				}
+				358 = { development = 8 }
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_2_TT
+					army_tradition = 20
+					capital_scope = { fort_level = 1 }
+				}
+				num_of_owned_provinces_with = { value = 2 trade_goods = food }
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_2_TT
+					army_size = 12
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_liberty_desire = -10
+				add_country_modifier = {
+					name = mission_kai_grain_for_the_legion
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_send_ncr_arms = yes
+				add_country_modifier = {
+					name = mission_kai_hide_the_harvest
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_kai_harvest_levies
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# Submit: Feed the Legions. Resist: The Hungry Bull. Free: Hold the Desert.
+	KAI_grain_and_bull = {
+		icon = mission_legion_cross
+		position = 3
+
+		required_missions = {
+			KAI_harvest_for_whom
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_3_TT
+					overlord = { has_opinion = { who = ROOT value = 150 } }
+				}
+				treasury = 150
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_3_TT
+					az_can_rise = yes
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_3_TT
+					NOT = {
+						any_province = {
+							is_core = ROOT
+							NOT = { owned_by = ROOT }
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_treasury = -150
+				overlord = { add_treasury = 150 }
+				az_ask_favour = yes
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_the_rising = yes
+				add_country_modifier = {
+					name = mission_kai_hungry_bull
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_kai_desert_held
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# End of the column. Submit: Breadbasket of Caesar. Resist or free: Free Kaibabs.
+	KAI_kaibab_path = {
+		icon = mission_legion_fire
+		position = 4
+
+		required_missions = {
+			KAI_grain_and_bull
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_4_TT
+					num_of_owned_provinces_with = {
+						value = 3
+						has_any_legion_pop = yes
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_4_TT
+					az_free_tribe_secure = yes
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				set_country_flag = az_legionised
+				add_country_modifier = {
+					name = mission_kai_breadbasket_of_caesar
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_kai_free_kaibabs
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Las Cruces
+#--------------------------------------
+fallout_kai_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = KAI
+	}
+
+	has_country_shield = yes
+
+	KAI_las_cruces = {
+		icon = mission_street_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			358 = {
+				owned_by = ROOT
+				development = 10
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 358
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_kai_las_cruces
+				duration = 7300
+			}
+		}
+	}
+
+	KAI_rio_grande_fields = {
+		icon = mission_ranch_2
+		position = 2
+
+		required_missions = {
+			KAI_las_cruces
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 3
+				trade_goods = food
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_kai_rio_grande_fields
+				duration = 7300
+			}
+		}
+	}
+
+	KAI_breadbasket = {
+		icon = mission_barn
+		position = 3
+
+		required_missions = {
+			KAI_rio_grande_fields
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 3
+				trade_goods = food
+				development = 8
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_kai_breadbasket
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Kaibab Hunters
+#--------------------------------------
+fallout_kai_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = KAI
+	}
+
+	has_country_shield = yes
+
+	KAI_the_hunt = {
+		icon = mission_wasteland_3
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			num_of_cavalry = 4
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_kai_the_hunt
+				duration = 7300
+			}
+		}
+	}
+
+	KAI_trackers = {
+		icon = mission_raider_1
+		position = 2
+
+		required_missions = {
+			KAI_the_hunt
+		}
+
+		trigger = {
+			army_tradition = 30
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_kai_trackers
+				duration = 7300
+			}
+		}
+	}
+
+	KAI_ghosts_of_the_desert = {
+		icon = mission_wasteland_4
+		position = 3
+
+		required_missions = {
+			KAI_trackers
+		}
+
+		trigger = {
+			army_tradition = 45
+			is_at_war = no
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_kai_ghosts_of_the_desert
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: The Border South
+#--------------------------------------
+fallout_kai_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = KAI
+	}
+
+	has_country_shield = yes
+
+	KAI_mexican_traders = {
+		icon = mission_market
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = KAI_MEXICAN_TRADERS_TT
+				OR = {
+					any_ally = { is_mexico_power = yes }
+					trade_income_percentage = 0.2
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_kai_mexican_traders
+				duration = 7300
+			}
+		}
+	}
+
+	KAI_the_old_highway = {
+		icon = mission_highway
+		position = 2
+
+		required_missions = {
+			KAI_mexican_traders
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 1
+				has_building = fbs_highway
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_kai_old_highway
+				duration = 7300
+			}
+		}
+	}
+
+	# Claims on the Mexican powers on our border
+	KAI_gate_to_mexico = {
+		icon = mission_road
+		position = 3
+
+		required_missions = {
+			KAI_the_old_highway
+		}
+
+		trigger = {
+			army_size = 15
+			359 = { owned_by = ROOT }
+			360 = { owned_by = ROOT }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 359
+				province_id = 360
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_kai_gate_to_mexico
+				duration = -1
+			}
+			custom_tooltip = KAI_GATE_TO_MEXICO_TT
+			every_country = {
+				limit = {
+					is_mexico_power = yes
+					any_owned_province = {
+						any_neighbor_province = { owned_by = ROOT }
+					}
+				}
+				ROOT = {
+					add_casus_belli = {
+						target = PREV
+						type = cb_border_war
+						months = 120
+					}
+				}
+			}
+		}
+	}
+}

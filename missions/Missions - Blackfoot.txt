@@ -1,0 +1,372 @@
+#--------------------------------------
+# Blackfoot - Tucson (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Arizona Pack.md, section 5.1
+# Column 1 is the tribe's resist-or-submit column (design section 3): the branch is chosen by
+# fallout_mission_arizona_pack.20 and read with az_submit_path / az_resist_path (else: free).
+# Events: fallout_mission_arizona_pack.20, .32.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Spirits Speak (resist or submit)
+#--------------------------------------
+fallout_bkf_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = BKF
+	}
+
+	has_country_shield = yes
+
+	BKF_the_spirits_speak = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			is_at_war = no
+		}
+
+		effect = {
+			az_tribe_choice = { EVENT = 20 }
+		}
+	}
+
+	# Submit: The Bull's God. Resist: The Ancestors' War. Free: Spirit Levies.
+	BKF_spirits_and_spears = {
+		icon = mission_skeletons_on_pew
+		position = 2
+
+		required_missions = {
+			BKF_the_spirits_speak
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_2_TT
+					army_size = 10
+					army_tradition = 10
+				}
+				owns = 352
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_2_TT
+					army_tradition = 20
+					capital_scope = { fort_level = 1 }
+				}
+				religion = totemism
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_2_TT
+					army_size = 12
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_liberty_desire = -10
+				add_country_modifier = {
+					name = mission_bkf_the_bulls_god
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_send_ncr_arms = yes
+				add_country_modifier = {
+					name = mission_bkf_ancestors_war
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_bkf_spirit_levies
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# Submit: Ancestors Silenced. Resist: Spirit Rising. Free: Hold Tucson.
+	BKF_spirits_and_bull = {
+		icon = mission_legion_cross
+		position = 3
+
+		required_missions = {
+			BKF_spirits_and_spears
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_3_TT
+					overlord = { has_opinion = { who = ROOT value = 150 } }
+				}
+				treasury = 150
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_3_TT
+					az_can_rise = yes
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_3_TT
+					NOT = {
+						any_province = {
+							is_core = ROOT
+							NOT = { owned_by = ROOT }
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_treasury = -150
+				overlord = { add_treasury = 150 }
+				az_ask_favour = yes
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_the_rising = yes
+				add_country_modifier = {
+					name = mission_bkf_spirit_rising
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_bkf_tucson_held
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# End of the column. Submit: Blackfoot Legionaries. Resist or free: Free Blackfoot.
+	BKF_blackfoot_path = {
+		icon = mission_legion_fire
+		position = 4
+
+		required_missions = {
+			BKF_spirits_and_bull
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_4_TT
+					num_of_owned_provinces_with = {
+						value = 3
+						has_any_legion_pop = yes
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_4_TT
+					az_free_tribe_secure = yes
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				set_country_flag = az_legionised
+				add_country_modifier = {
+					name = mission_bkf_blackfoot_legionaries
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_bkf_free_blackfoot
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Ancestors
+#--------------------------------------
+fallout_bkf_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = BKF
+	}
+
+	has_country_shield = yes
+
+	# Fails if the Legion has converted the Blackfoot to its faith
+	BKF_the_totem_spirits = {
+		icon = mission_skeleton_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			religion = totemism
+			stability = 1
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_bkf_totem_spirits
+				duration = 7300
+			}
+		}
+	}
+
+	BKF_spirit_walk = {
+		icon = mission_night_sky
+		position = 2
+
+		required_missions = {
+			BKF_the_totem_spirits
+		}
+
+		trigger = {
+			prestige = 20
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_arizona_pack.32 }
+		}
+	}
+
+	BKF_voice_of_the_ancestors = {
+		icon = mission_graveyard
+		position = 3
+
+		required_missions = {
+			BKF_spirit_walk
+		}
+
+		trigger = {
+			stability = 2
+			num_of_cities = 8
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_bkf_voice_of_the_ancestors
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Tucson
+#--------------------------------------
+fallout_bkf_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = BKF
+	}
+
+	has_country_shield = yes
+
+	BKF_old_tucson = {
+		icon = mission_street_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			352 = {
+				owned_by = ROOT
+				development = 10
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 352
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_bkf_old_tucson
+				duration = 7300
+			}
+		}
+	}
+
+	BKF_tombstone = {
+		icon = mission_grave
+		position = 2
+
+		required_missions = {
+			BKF_old_tucson
+		}
+
+		trigger = {
+			498 = {
+				owned_by = ROOT
+				development = 6
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 498
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_bkf_tombstone
+				duration = 7300
+			}
+		}
+	}
+
+	# San Luis, the road south towards Baja and the Desert Rangers
+	BKF_the_southern_road = {
+		icon = mission_road
+		position = 3
+
+		required_missions = {
+			BKF_tombstone
+		}
+
+		trigger = {
+			87 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 87
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_bkf_southern_road
+				duration = -1
+			}
+		}
+	}
+}

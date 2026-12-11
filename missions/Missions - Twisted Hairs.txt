@@ -1,0 +1,496 @@
+#--------------------------------------
+# Twisted Hairs - The River People (Class 2, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Arizona Pack.md, section 4.2
+# Column 1 is the tribe's resist-or-submit column (design section 3): the branch is chosen by
+# fallout_mission_arizona_pack.11 and read with az_submit_path / az_resist_path (else: free).
+# Events: fallout_mission_arizona_pack.11, .31. Schematic roll: fallout_schematic.10/.14/.15.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: Ferries of the Colorado (resist or submit)
+#--------------------------------------
+fallout_twh_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = TWH
+	}
+
+	has_country_shield = yes
+
+	TWH_ferries_of_the_colorado = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			is_at_war = no
+		}
+
+		effect = {
+			az_tribe_choice = { EVENT = 11 }
+		}
+	}
+
+	# Submit: Ferry the Legion. Resist: Burn the Ferries. Free: River Levies.
+	TWH_the_ferrymen = {
+		icon = mission_river
+		position = 2
+
+		required_missions = {
+			TWH_ferries_of_the_colorado
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_2_TT
+					army_size = 10
+					army_tradition = 10
+				}
+				owns = 494
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_2_TT
+					army_tradition = 20
+					capital_scope = { fort_level = 1 }
+				}
+				1378 = { owned_by = ROOT }
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_2_TT
+					army_size = 12
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_liberty_desire = -10
+				add_country_modifier = {
+					name = mission_twh_ferry_the_legion
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_send_ncr_arms = yes
+				add_country_modifier = {
+					name = mission_twh_burn_the_ferries
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_twh_river_levies
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# Submit: River Tolls for Flagstaff. Resist: The River Rises. Free: Hold the River.
+	TWH_river_and_bull = {
+		icon = mission_legion_cross
+		position = 3
+
+		required_missions = {
+			TWH_the_ferrymen
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_3_TT
+					overlord = { has_opinion = { who = ROOT value = 150 } }
+				}
+				treasury = 150
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_3_TT
+					az_can_rise = yes
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_3_TT
+					NOT = {
+						any_province = {
+							is_core = ROOT
+							NOT = { owned_by = ROOT }
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_treasury = -150
+				overlord = { add_treasury = 150 }
+				az_ask_favour = yes
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_the_rising = yes
+				add_country_modifier = {
+					name = mission_twh_the_river_rises
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_twh_river_held
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# End of the column. Submit: Hairs of the Bull. Resist or free: Free River People.
+	TWH_river_peoples_path = {
+		icon = mission_legion_fire
+		position = 4
+
+		required_missions = {
+			TWH_river_and_bull
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_4_TT
+					num_of_owned_provinces_with = {
+						value = 3
+						has_any_legion_pop = yes
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_4_TT
+					az_free_tribe_secure = yes
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				set_country_flag = az_legionised
+				add_country_modifier = {
+					name = mission_twh_hairs_of_the_bull
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_twh_free_river_people
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: The Colorado
+#--------------------------------------
+fallout_twh_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = TWH
+	}
+
+	has_country_shield = yes
+
+	TWH_havasu_city = {
+		icon = mission_river_waste
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			494 = {
+				owned_by = ROOT
+				development = 10
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 494
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_twh_havasu_city
+				duration = 7300
+			}
+		}
+	}
+
+	TWH_the_river_crossings = {
+		icon = mission_bridge
+		position = 2
+
+		required_missions = {
+			TWH_havasu_city
+		}
+
+		trigger = {
+			1378 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+			1379 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1378
+				province_id = 1379
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_twh_river_crossings
+				duration = 7300
+			}
+		}
+	}
+
+	TWH_masters_of_the_river = {
+		icon = mission_river
+		position = 3
+
+		required_missions = {
+			TWH_the_river_crossings
+		}
+
+		trigger = {
+			494 = { owned_by = ROOT development = 6 }
+			1378 = { owned_by = ROOT development = 6 }
+			1379 = { owned_by = ROOT development = 6 }
+			1380 = { owned_by = ROOT development = 6 }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 494
+				province_id = 1378
+				province_id = 1379
+				province_id = 1380
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_twh_masters_of_the_river
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Braids and Bones
+#--------------------------------------
+fallout_twh_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = TWH
+	}
+
+	has_country_shield = yes
+
+	TWH_the_twisted_rite = {
+		icon = mission_foa_tent
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			prestige = 10
+		}
+
+		effect = {
+			country_event = { id = fallout_mission_arizona_pack.31 }
+		}
+	}
+
+	TWH_elders_council = {
+		icon = mission_kings
+		position = 2
+
+		required_missions = {
+			TWH_the_twisted_rite
+		}
+
+		trigger = {
+			stability = 2
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_twh_elders_council
+				duration = 7300
+			}
+		}
+	}
+
+	TWH_the_hairs_remember = {
+		icon = mission_skeleton_1
+		position = 3
+
+		required_missions = {
+			TWH_elders_council
+		}
+
+		trigger = {
+			num_of_cities = 12
+		}
+
+		effect = {
+			change_government_reform_progress = 75
+			add_country_modifier = {
+				name = mission_twh_hairs_remember
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 4: Scavengers of Yutansi
+#--------------------------------------
+fallout_twh_column_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = TWH
+	}
+
+	has_country_shield = yes
+
+	TWH_yutansi_ruins = {
+		icon = mission_rubble_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			has_scavenging_allowed = yes
+			1440 = {
+				owned_by = ROOT
+				development = 6
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1440
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_twh_yutansi_ruins
+				duration = 7300
+			}
+		}
+	}
+
+	TWH_old_world_salvage = {
+		icon = mission_looted_room
+		position = 2
+
+		required_missions = {
+			TWH_yutansi_ruins
+		}
+
+		trigger = {
+			adm_power = 100
+		}
+
+		effect = {
+			add_adm_power = -100
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_global_flag = discovered_schematic_minigun }
+						NOT = { has_global_flag = discovered_schematic_flamer }
+						NOT = { has_global_flag = discovered_schematic_megaloader }
+					}
+				}
+				custom_tooltip = TWH_OLD_WORLD_SALVAGE_TT
+				random_list = {
+					1 = {
+						trigger = { NOT = { has_global_flag = discovered_schematic_minigun } }
+						country_event = { id = fallout_schematic.14 }
+					}
+					1 = {
+						trigger = { NOT = { has_global_flag = discovered_schematic_flamer } }
+						country_event = { id = fallout_schematic.15 }
+					}
+					1 = {
+						trigger = { NOT = { has_global_flag = discovered_schematic_megaloader } }
+						country_event = { id = fallout_schematic.10 }
+					}
+				}
+			}
+			else = {
+				add_mil_power = 100
+			}
+		}
+	}
+
+	TWH_pre_war_arms = {
+		icon = mission_military_store
+		position = 3
+
+		required_missions = {
+			TWH_old_world_salvage
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = TWH_PRE_WAR_ARMS_TT
+				calc_true_if = {
+					amount = 2
+					has_country_flag = schematic_minigun
+					has_country_flag = schematic_flamer
+					has_country_flag = schematic_megaloader
+					has_country_flag = schematic_incinerator
+					has_country_flag = schematic_laser_rifle
+					has_country_flag = schematic_plasma_rifle
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_twh_pre_war_arms
+				duration = -1
+			}
+		}
+	}
+}

@@ -1,0 +1,380 @@
+#--------------------------------------
+# Hangdogs - The Dog Handlers (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Arizona Pack.md, section 5.2
+# Column 1 is the tribe's resist-or-submit column (design section 3): the branch is chosen by
+# fallout_mission_arizona_pack.21 and read with az_submit_path / az_resist_path (else: free).
+# Events: fallout_mission_arizona_pack.21. The kennels choice is the column 1 event.
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Kennels (resist or submit)
+#--------------------------------------
+fallout_han_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = HAN
+	}
+
+	has_country_shield = yes
+
+	HAN_the_kennels = {
+		icon = mission_legion_camp
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			is_at_war = no
+		}
+
+		effect = {
+			az_tribe_choice = { EVENT = 21 }
+		}
+	}
+
+	# Submit: Mongrels for the Legion. Resist: Turn the Hounds. Free: Pack Levies.
+	HAN_dogs_of_war = {
+		icon = mission_yao_guai
+		position = 2
+
+		required_missions = {
+			HAN_the_kennels
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_2_TT
+					army_size = 10
+					army_tradition = 10
+				}
+				army_tradition = 15
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_2_TT
+					army_tradition = 20
+					capital_scope = { fort_level = 1 }
+				}
+				owns = 1448
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_2_TT
+					army_size = 12
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_liberty_desire = -10
+				add_country_modifier = {
+					name = mission_han_mongrels_for_the_legion
+					duration = 7300
+				}
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_send_ncr_arms = yes
+				add_country_modifier = {
+					name = mission_han_turn_the_hounds
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_han_pack_levies
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# Submit: Kennel Masters. Resist: The Pack Breaks Loose. Free: Hold the Hills.
+	HAN_hounds_and_bull = {
+		icon = mission_legion_cross
+		position = 3
+
+		required_missions = {
+			HAN_dogs_of_war
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_3_TT
+					overlord = { has_opinion = { who = ROOT value = 150 } }
+				}
+				treasury = 150
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_RESIST_3_TT
+					az_can_rise = yes
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_3_TT
+					NOT = {
+						any_province = {
+							is_core = ROOT
+							NOT = { owned_by = ROOT }
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				add_treasury = -150
+				overlord = { add_treasury = 150 }
+				az_ask_favour = yes
+			}
+			else_if = {
+				limit = { az_resist_path = yes }
+				az_the_rising = yes
+				add_country_modifier = {
+					name = mission_han_pack_breaks_loose
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_han_hills_held
+					duration = 7300
+				}
+			}
+		}
+	}
+
+	# End of the column. Submit: Hounds of Caesar. Resist or free: Free Hangdogs.
+	HAN_hangdog_path = {
+		icon = mission_legion_fire
+		position = 4
+
+		required_missions = {
+			HAN_hounds_and_bull
+		}
+
+		trigger = {
+			if = {
+				limit = { az_submit_path = yes }
+				custom_trigger_tooltip = {
+					tooltip = AZ_SUBMIT_4_TT
+					num_of_owned_provinces_with = {
+						value = 3
+						has_any_legion_pop = yes
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = AZ_FREE_4_TT
+					az_free_tribe_secure = yes
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { az_submit_path = yes }
+				set_country_flag = az_legionised
+				add_country_modifier = {
+					name = mission_han_hounds_of_caesar
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_han_free_hangdogs
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: The Hunting Grounds
+#--------------------------------------
+fallout_han_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = HAN
+	}
+
+	has_country_shield = yes
+
+	HAN_the_apache_hills = {
+		icon = mission_woods_1
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 3
+				development = 5
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_han_apache_hills
+				duration = 7300
+			}
+		}
+	}
+
+	HAN_the_pack = {
+		icon = mission_yao_guai
+		position = 2
+
+		required_missions = {
+			HAN_the_apache_hills
+		}
+
+		trigger = {
+			army_tradition = 25
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_han_the_pack
+				duration = 7300
+			}
+		}
+	}
+
+	HAN_hangdog_hunters = {
+		icon = mission_raider_1
+		position = 3
+
+		required_missions = {
+			HAN_the_pack
+		}
+
+		trigger = {
+			army_tradition = 40
+			is_at_war = no
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_han_hangdog_hunters
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: Fort Apache
+#--------------------------------------
+fallout_han_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = HAN
+	}
+
+	has_country_shield = yes
+
+	# Fort Apache starts with a level 1 fort
+	HAN_fort_apache = {
+		icon = mission_barbed_wall
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			492 = {
+				owned_by = ROOT
+				fort_level = 2
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 492
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_han_fort_apache
+				duration = 7300
+			}
+		}
+	}
+
+	HAN_tena_and_silveri = {
+		icon = mission_ranch
+		position = 2
+
+		required_missions = {
+			HAN_fort_apache
+		}
+
+		trigger = {
+			1435 = {
+				owned_by = ROOT
+				development = 6
+			}
+			1436 = {
+				owned_by = ROOT
+				development = 6
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1435
+				province_id = 1436
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_han_tena_and_silveri
+				duration = 7300
+			}
+		}
+	}
+
+	HAN_mountain_refuge = {
+		icon = mission_valley
+		position = 3
+
+		required_missions = {
+			HAN_tena_and_silveri
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 3
+				fort_level = 1
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_han_mountain_refuge
+				duration = -1
+			}
+		}
+	}
+}

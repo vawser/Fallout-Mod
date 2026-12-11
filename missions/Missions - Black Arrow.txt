@@ -1,0 +1,285 @@
+#--------------------------------------
+# Black Arrow - The Black Arrow (Class 3, single tree)
+# Design: .Claude/Plans/Design - Mission Trees - Zion Pack.md, section 4.4
+# Column 1 branches on fallout_mission_zion_pack.13 (bka_poison or bka_fire).
+#--------------------------------------
+
+#--------------------------------------
+# Column 1: The Black Arrow
+#--------------------------------------
+fallout_bka_column_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = BKA
+	}
+
+	has_country_shield = yes
+
+	BKA_the_fletchers = {
+		icon = mission_workshop_clutter
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			mil_power = 50
+		}
+
+		effect = {
+			add_mil_power = -50
+			country_event = { id = fallout_mission_zion_pack.13 }
+		}
+	}
+
+	BKA_hunting_parties = {
+		icon = mission_woods_1
+		position = 2
+
+		required_missions = {
+			BKA_the_fletchers
+		}
+
+		trigger = {
+			army_size = 8
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_bka_hunting_parties
+				duration = 7300
+			}
+		}
+	}
+
+	BKA_arrow_storm = {
+		icon = mission_raider_2
+		position = 3
+
+		required_missions = {
+			BKA_hunting_parties
+		}
+
+		trigger = {
+			army_tradition = 20
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_bka_arrow_storm
+				duration = 7300
+			}
+		}
+	}
+
+	BKA_black_arrow_hunters = {
+		icon = mission_raider_1
+		position = 4
+
+		required_missions = {
+			BKA_arrow_storm
+		}
+
+		trigger = {
+			army_tradition = 35
+		}
+
+		effect = {
+			if = {
+				limit = { has_country_flag = bka_poison }
+				add_country_modifier = {
+					name = mission_bka_poison_hunters
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = mission_bka_fire_hunters
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 2: Glenwood Springs
+#--------------------------------------
+fallout_bka_column_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = BKA
+	}
+
+	has_country_shield = yes
+
+	BKA_hot_springs = {
+		icon = mission_river
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			330 = {
+				owned_by = ROOT
+				development = 8
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 330
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_bka_hot_springs
+				duration = 7300
+			}
+		}
+	}
+
+	BKA_duchesne = {
+		icon = mission_ranch
+		position = 2
+
+		required_missions = {
+			BKA_hot_springs
+		}
+
+		trigger = {
+			343 = {
+				owned_by = ROOT
+				development = 7
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 343
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_bka_duchesne
+				duration = 7300
+			}
+		}
+	}
+
+	BKA_healing_waters = {
+		icon = mission_toxic_pool
+		position = 3
+
+		required_missions = {
+			BKA_duchesne
+		}
+
+		trigger = {
+			330 = {
+				owned_by = ROOT
+				development = 12
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 330
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_bka_healing_waters
+				duration = -1
+			}
+		}
+	}
+}
+
+#--------------------------------------
+# Column 3: The Western Slope
+#--------------------------------------
+fallout_bka_column_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+
+	potential = {
+		tag = BKA
+	}
+
+	has_country_shield = yes
+
+	BKA_delta = {
+		icon = mission_barbed_wall
+		position = 1
+
+		required_missions = { }
+
+		trigger = {
+			51 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 51
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_bka_delta
+				duration = 7300
+			}
+		}
+	}
+
+	BKA_railfel = {
+		icon = mission_bridge
+		position = 2
+
+		required_missions = {
+			BKA_delta
+		}
+
+		trigger = {
+			1499 = {
+				owned_by = ROOT
+				development = 7
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 1499
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_bka_railfel
+				duration = 7300
+			}
+		}
+	}
+
+	BKA_the_western_slope = {
+		icon = mission_valley
+		position = 3
+
+		required_missions = {
+			BKA_railfel
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 2
+				fort_level = 1
+			}
+			num_of_cities = 6
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = mission_bka_western_slope
+				duration = -1
+			}
+		}
+	}
+}

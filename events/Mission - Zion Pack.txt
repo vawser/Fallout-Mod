@@ -1,0 +1,265 @@
+namespace = fallout_mission_zion_pack
+
+#--------------------------------------
+# Zion pack mission events (design: .Claude/Plans/Design - Mission Trees - Zion Pack.md)
+# .1-.9    Zion trio (DED, WLS, SOR)
+# .10-.19  Northern Utah story events (BRK, EHT, CLI, BKA, RPC)
+# .20-.39  Other per-nation events
+# The existing Honest Hearts events are in events/Flavour - Zion.txt (namespace zion).
+#--------------------------------------
+
+# "A Fork in the Road" (DED_a_fork_in_the_road when Joshua Graham does not lead; zion.3 when he does)
+country_event = {
+	id = fallout_mission_zion_pack.1
+	title = fallout_mission_zion_pack.1.title
+	desc = fallout_mission_zion_pack.1.desc
+    picture = ENCAMPMENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_zion_pack.1" }
+        }
+	}
+
+    # War
+	option = {
+		name = fallout_mission_zion_pack.1.option.a
+        set_country_flag = ded_war_path
+        add_army_tradition = 10
+        ai_chance = { factor = 50 }
+	}
+
+    # Peace
+	option = {
+		name = fallout_mission_zion_pack.1.option.b
+        set_country_flag = non_combat_ded
+        add_mercantilism = 10
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "The Father in the Caves" (SOR_the_father_in_the_caves)
+country_event = {
+	id = fallout_mission_zion_pack.3
+	title = fallout_mission_zion_pack.3.title
+	desc = fallout_mission_zion_pack.3.desc
+    picture = WASTELAND_HILLS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_zion_pack.3" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_zion_pack.3.option.a
+        add_country_modifier = {
+            name = mission_sor_the_father
+            duration = 7300
+        }
+        ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = fallout_mission_zion_pack.3.option.b
+        add_prestige = 15
+        add_stability = 1
+        ai_chance = { factor = 40 }
+	}
+}
+
+#--------------------------------------
+# Northern Utah story events
+#--------------------------------------
+
+# "The Bear Dreams (BRK_the_bear_dreams)"
+country_event = {
+	id = fallout_mission_zion_pack.10
+	title = fallout_mission_zion_pack.10.title
+	desc = fallout_mission_zion_pack.10.desc
+    picture = WASTELAND_HILLS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_zion_pack.10" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_zion_pack.10.option.a
+        set_country_flag = brk_hunter
+        add_army_tradition = 10
+        ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = fallout_mission_zion_pack.10.option.b
+        set_country_flag = brk_guardian
+        add_stability = 1
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "The Flyboys (EHT_the_flyboys)"
+country_event = {
+	id = fallout_mission_zion_pack.11
+	title = fallout_mission_zion_pack.11.title
+	desc = fallout_mission_zion_pack.11.desc
+    picture = ENCAMPMENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_zion_pack.11" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_zion_pack.11.option.a
+        add_country_modifier = {
+            name = mission_eht_flyboys_raids
+            duration = 7300
+        }
+        ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = fallout_mission_zion_pack.11.option.b
+        add_country_modifier = {
+            name = mission_eht_flyboys_trade
+            duration = 7300
+        }
+        ai_chance = { factor = 40 }
+	}
+}
+
+# "Wanted: a Sheriff (CLI_wanted_a_sheriff)"
+country_event = {
+	id = fallout_mission_zion_pack.12
+	title = fallout_mission_zion_pack.12.title
+	desc = fallout_mission_zion_pack.12.desc
+    picture = ENCAMPMENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_zion_pack.12" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_zion_pack.12.option.a
+        set_country_flag = cli_sheriff_drifter
+        add_army_tradition = 10
+        ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = fallout_mission_zion_pack.12.option.b
+        set_country_flag = cli_sheriff_local
+        add_stability = 1
+        ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = fallout_mission_zion_pack.12.option.c
+        set_country_flag = cli_sheriff_ncr
+        add_prestige = 10
+        add_treasury = 50
+        ai_chance = { factor = 25 }
+	}
+}
+
+# "The Fletchers (BKA_the_fletchers)"
+country_event = {
+	id = fallout_mission_zion_pack.13
+	title = fallout_mission_zion_pack.13.title
+	desc = fallout_mission_zion_pack.13.desc
+    picture = ENCAMPMENT_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_zion_pack.13" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_zion_pack.13.option.a
+        set_country_flag = bka_poison
+        add_army_tradition = 5
+        ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = fallout_mission_zion_pack.13.option.b
+        set_country_flag = bka_fire
+        add_army_tradition = 5
+        ai_chance = { factor = 50 }
+	}
+}
+
+# "What Lies in the Bunkers (RPC_what_lies_in_the_bunkers)"
+country_event = {
+	id = fallout_mission_zion_pack.14
+	title = fallout_mission_zion_pack.14.title
+	desc = fallout_mission_zion_pack.14.desc
+    picture = WASTELAND_HILLS_eventPicture
+
+    is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {
+            if = { limit = { has_global_flag = enable_event_logging } log = "[Root.GetName] - fallout_mission_zion_pack.14" }
+        }
+	}
+
+	option = {
+		name = fallout_mission_zion_pack.14.option.a
+        if = {
+            limit = {
+                OR = {
+                    NOT = { has_global_flag = discovered_schematic_stealth_boy }
+                    NOT = { has_global_flag = discovered_schematic_flamer }
+                    NOT = { has_global_flag = discovered_schematic_incinerator }
+                }
+            }
+            random_list = {
+                1 = {
+                    trigger = { NOT = { has_global_flag = discovered_schematic_stealth_boy } }
+                    country_event = { id = fallout_schematic.47 }
+                }
+                1 = {
+                    trigger = { NOT = { has_global_flag = discovered_schematic_flamer } }
+                    country_event = { id = fallout_schematic.15 }
+                }
+                1 = {
+                    trigger = { NOT = { has_global_flag = discovered_schematic_incinerator } }
+                    country_event = { id = fallout_schematic.16 }
+                }
+            }
+        }
+        else = {
+            add_mil_power = 100
+        }
+        ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = fallout_mission_zion_pack.14.option.b
+        add_country_modifier = {
+            name = mission_rpc_gas_weapons
+            duration = 7300
+        }
+        ai_chance = { factor = 40 }
+	}
+}
